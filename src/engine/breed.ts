@@ -1,7 +1,8 @@
 import { buildCharacter, type Character, type CharacterSpec } from '../library/character'
 import { buildShape } from '../library/shapes'
 import { WEAR_FIT, wear } from './accessories'
-import { encodeGenes, type Genes } from './genes'
+import { GEAR_ROOM, type GearDesc, type GearId } from '../library/gear'
+import type { Genes } from './genes'
 import { BODIES, EYES, MOUTHS, PALETTES, TRIMS, type Body, type EyePair, type MouthShape } from './traits'
 
 /**
@@ -52,7 +53,18 @@ function eyeScale(s: Seats, eyes: EyePair, mouth: MouthShape) {
   return Math.max(0.55, k)
 }
 
-export function specOf(g: Genes): CharacterSpec {
+/** What this set of genes puts on, beyond the first generation's accessories. */
+const gearOf = (body: Body, ...ids: Array<GearId | undefined>): GearDesc[] =>
+  [...(body.gear ?? []), ...ids.flatMap((id) => (id ? [{ id }] : []))]
+
+/** −1 when companions sit on the right (the dot is on the left), so the body moves left. */
+const gapSide = (b: Body) => {
+  const { x0, x1 } = buildShape(b.shell).box
+  return b.spec.dot.cx < (x0 + x1) / 2 ? -1 : 1
+}
+
+/** `code` names the result; it plays no part in the look. */
+export function specOf(g: Genes, code = ''): CharacterSpec {
   const body = BODIES[g.body]
   const eyes = EYES[g.eyes]
   const mouth = MOUTHS[g.mouth]
@@ -61,9 +73,11 @@ export function specOf(g: Genes): CharacterSpec {
   const s = seatsOf(body)
   const e = s.u * eyeScale(s, eyes, mouth)
   const own = body.spec
-  const size = own.fit?.size ?? 1
+  const gear = gearOf(body, trim.gear, eyes.wear, mouth.wear)
+  // room for whatever sticks out furthest
+  const rooms = [trim.wear && WEAR_FIT, trim.gear && GEAR_ROOM[trim.gear], mouth.wear && GEAR_ROOM[mouth.wear]].filter((r) => !!r)
   return {
-    id: encodeGenes(g),
+    id: code,
     no: 0,
     name: { zh: 'Jojo 分身', en: 'Jojo variant' },
     persona: { zh: '', en: '' },
@@ -75,16 +89,22 @@ export function specOf(g: Genes): CharacterSpec {
     faceRotate: own.faceRotate,
     silhouette: own.silhouette,
     eyes: [
-      { cx: s.xl, cy: s.y, w: eyes.l.w * e, h: eyes.l.h * e, rot: eyes.l.rot },
-      { cx: s.xr, cy: s.y, w: eyes.r.w * e, h: eyes.r.h * e, rot: eyes.r.rot },
+      { cx: s.xl, cy: s.y, w: eyes.l.w * e, h: eyes.l.h * e, rot: eyes.l.rot, glyph: eyes.glyph },
+      { cx: s.xr, cy: s.y, w: eyes.r.w * e, h: eyes.r.h * e, rot: eyes.r.rot, glyph: eyes.glyph },
     ],
-    mouth: { cx: s.mouth.x + ((s.xr - s.xl) / 2) * mouth.side, cy: s.mouth.y, w: mouth.w * s.u, h: mouth.h * s.u },
+    mouth: { cx: s.mouth.x + ((s.xr - s.xl) / 2) * mouth.side, cy: s.mouth.y, w: mouth.w * s.u, h: mouth.h * s.u, glyph: mouth.glyph },
     dot: own.dot,
     notchDir: own.notchDir,
     gaugeHalfSpan: own.gaugeHalfSpan,
-    rig: { mouthCurve: TIGHT[body.from]?.mouthCurve ?? own.rig?.mouthCurve, feat: own.rig?.feat, gaze: own.rig?.gaze, arc: eyes.arc, mouthW: mouth.gain },
-    fit: trim.wear
-      ? { size: Math.min(size, WEAR_FIT.size), dx: own.fit?.dx, dy: Math.max(own.fit?.dy ?? 0, WEAR_FIT.dy) }
+    rig: { mouthCurve: TIGHT[body.from]?.mouthCurve ?? own.rig?.mouthCurve, feat: own.rig?.feat, gaze: own.rig?.gaze, arc: eyes.arc, mouthW: mouth.gain, rest: eyes.rest },
+    gear: gear.length ? gear : undefined,
+    fit: rooms.length
+      ? {
+        ...own.fit,
+        size: Math.min(own.fit?.size ?? 1, ...rooms.map((r) => r.size)),
+        dx: (own.fit?.dx ?? 0) + (gapSide(body) * Math.max(0, ...rooms.map((r) => r.dx ?? 0))),
+        dy: Math.max(own.fit?.dy ?? -Infinity, ...rooms.map((r) => r.dy)),
+      }
       : own.fit,
     palette: { ...colours, dot: trim.dot },
   }
@@ -94,8 +114,8 @@ export function specOf(g: Genes): CharacterSpec {
  * The character of a set of genes. `signals: false` is the cheap build for
  * drawing above 40 px without a status shape (see `buildCharacter`).
  */
-export function breed(g: Genes, opts: { signals?: boolean } = {}): Character {
-  const ch = buildCharacter(specOf(g), opts)
+export function breed(g: Genes, opts: { signals?: boolean; code?: string } = {}): Character {
+  const ch = buildCharacter(specOf(g, opts.code), opts)
   const worn = TRIMS[g.trim].wear
   return worn ? { ...ch, accessory: wear(ch, worn) } : ch
 }

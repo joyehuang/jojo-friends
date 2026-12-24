@@ -1,4 +1,5 @@
 import { shade, type Accessory, type AccessoryLayer, type Character } from '../library/character'
+import { place, SEAT_SCALE, sideSeat, topSeat } from '../library/gear'
 import type { AccessoryId } from './traits'
 
 /**
@@ -70,114 +71,13 @@ const ART: Record<AccessoryId, Art> = {
 }
 
 /** Size and room above the outline each item needs, in canvas units at scale 1. */
-export const WEAR_FIT = { size: 0.84, dy: 46 }
-
-/** Highest point of the outline at x (or its lowest y ≥ -∞ when x misses it). */
-function roofAt(poly: Character['shell']['poly'], x: number) {
-  let top = Infinity
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xa, ya] = poly[j], [xb, yb] = poly[i]
-    if (xa === xb || (xa - x) * (xb - x) > 0) continue
-    top = Math.min(top, ya + ((yb - ya) * (x - xa)) / (xb - xa))
-  }
-  return top
-}
-
-interface Seat {
-  x: number
-  y: number
-  /** tilt, deg */
-  rot: number
-  flip: boolean
-}
-
-const SCALE = 1.42
-const HALF = 62
-
-/** The flattest, highest stretch of the outline that is clear of the signal dot. */
-function topSeat(ch: Character): Seat {
-  const polys = ch.faceClip ? [ch.shell.poly] : [ch.shell.poly, ch.face.poly]
-  const roof = (x: number) => Math.min(...polys.map((p) => roofAt(p, x)))
-  const x0 = Math.min(...polys.flatMap((p) => p.map((q) => q[0])))
-  const x1 = Math.max(...polys.flatMap((p) => p.map((q) => q[0])))
-  let best: Seat = { x: (x0 + x1) / 2, y: roof((x0 + x1) / 2), rot: 0, flip: false }
-  let score = Infinity
-  for (let k = 0; k <= 40; k++) {
-    const x = x0 + HALF + ((x1 - x0 - 2 * HALF) * k) / 40
-    const a = roof(x - HALF * 0.7), b = roof(x + HALF * 0.7), y = roof(x)
-    const gap = Math.hypot(x - ch.dot.cx, y - ch.dot.cy)
-    const need = ch.dot.r * 2 + HALF * SCALE + 6
-    const crowd = Math.max(0, need - gap)
-    const s = crowd * 6 + Math.abs(a - b) * 1.6 + (y - ch.shell.box.y0) * 0.5 + Math.abs(x - (x0 + x1) / 2) * 0.16
-    if (s < score) {
-      score = s
-      const tilt = (Math.atan2(b - a, HALF * 1.4) * 180) / Math.PI
-      best = { x, y, rot: Math.max(-24, Math.min(24, tilt)), flip: ch.dot.cx > x }
-    }
-  }
-  return best
-}
-
-/** Halfway down the side away from the signal dot. */
-function sideSeat(ch: Character): Seat {
-  const right = ch.dot.cx < (ch.shell.box.x0 + ch.shell.box.x1) / 2
-  const y = (ch.face.box.y0 + ch.face.box.y1) / 2 - 10
-  let x = right ? -Infinity : Infinity
-  for (const p of ch.faceClip ? [ch.shell.poly] : [ch.shell.poly, ch.face.poly]) {
-    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-      const [xa, ya] = p[j], [xb, yb] = p[i]
-      if (ya === yb || (ya - y) * (yb - y) > 0) continue
-      const hit = xa + ((xb - xa) * (y - ya)) / (yb - ya)
-      x = right ? Math.max(x, hit) : Math.min(x, hit)
-    }
-  }
-  return { x, y, rot: 0, flip: !right }
-}
-
-/** Moves path data written with absolute M/L/C/Q/H/V/A and relative `a` arcs onto the seat. */
-function place(d: string, seat: Seat, k: number) {
-  const r = (seat.rot * Math.PI) / 180
-  const sx = seat.flip ? -k : k
-  const c = Math.cos(r), s = Math.sin(r)
-  const vec = (x: number, y: number) => [x * sx * c - y * k * s, x * sx * s + y * k * c]
-  const pt = (x: number, y: number) => {
-    const [a, b] = vec(x, y)
-    return `${f(a + seat.x)},${f(b + seat.y)}`
-  }
-  let x = 0, y = 0
-  return d.replace(/([MLCQHVAaZ])([^MLCQHVAaZ]*)/g, (_, cmd: string, args: string) => {
-    const n = (args.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
-    if (cmd === 'Z') return 'Z '
-    if (cmd === 'H' || cmd === 'V') {
-      if (cmd === 'H') x = n[0]
-      else y = n[0]
-      return `L${pt(x, y)} `
-    }
-    if (cmd === 'A' || cmd === 'a') {
-      let out = ''
-      for (let i = 0; i < n.length; i += 7) {
-        x = cmd === 'a' ? x + n[i + 5] : n[i + 5]
-        y = cmd === 'a' ? y + n[i + 6] : n[i + 6]
-        const sweep = seat.flip ? 1 - n[i + 4] : n[i + 4]
-        out += `A${f(n[i] * k)},${f(n[i + 1] * k)} 0 ${n[i + 3]} ${sweep} ${pt(x, y)} `
-      }
-      return out
-    }
-    const pts: string[] = []
-    for (let i = 0; i < n.length; i += 2) {
-      x = n[i]
-      y = n[i + 1]
-      pts.push(pt(x, y))
-    }
-    return `${cmd}${pts.join(' ')} `
-  }).trim()
-}
+export const WEAR_FIT: { size: number; dy: number; dx?: number } = { size: 0.84, dy: 46 }
 
 export function wear(ch: Character, id: AccessoryId): Accessory {
   const seat = id === 'headset' ? sideSeat(ch) : topSeat(ch)
   const shell = ch.palette.shell
   const art = ART[id](shade(shell, -0.12), ch.palette.dot)
-  const k = SCALE
+  const k = SEAT_SCALE
   const move = (l: AccessoryLayer): AccessoryLayer => ({ ...l, d: place(l.d, seat, k), strokeWidth: l.strokeWidth && l.strokeWidth * k })
   return { id, behind: (art.behind ?? []).map(move), front: (art.front ?? []).map(move) }
 }

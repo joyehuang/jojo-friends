@@ -5,5 +5,5 @@
  * tests/engine-types.ts keeps the two in step.
  */
 export {
-  createJojoAvatar, isJojoCode, JOJO_CLASSICS, JOJO_STATES, JOJO_VARIANTS, renderJojoPng, renderJojoSvg, resolveJojo,
+  createJojoAvatar, isJojoCode, JOJO_CLASSICS, JOJO_FAMILY, JOJO_STATES, JOJO_VARIANTS, JOJO_VARIANTS_2, renderJojoPng, renderJojoSvg, resolveJojo,
 } from './core'

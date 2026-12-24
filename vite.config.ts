@@ -12,8 +12,8 @@ export default defineConfig({
     assetsDir: 'assets',
     sourcemap: false,
     reportCompressedSize: true,
-    // two pages: the React showcase, and the wall (/pick), which runs on the avatar engine alone
-    rollupOptions: { input: ['index.html', 'pick.html'] },
+    // single fused SPA: home directory + /pick infinite wall + /c/:id + /about
+    rollupOptions: { input: ['index.html'] },
   },
   test: {
     environment: 'jsdom',

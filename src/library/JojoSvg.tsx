@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode, Ref } from 'react'
 import type { AccessoryLayer } from './character'
+import { EYE_GLYPHS, MOUTH_GLYPHS, type GearSlot } from './gear'
 import type { ResolvedConfig } from './config'
 import { EMOTIONS } from './emotions'
 import { CONFETTI, CONFETTI_TONE, TEAR_PATH, type Attrs, type Frame } from './frame'
@@ -96,6 +97,16 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
   const fr = ch.faceRotate
   const rotated = (node: ReactNode) =>
     fr ? <g transform={`rotate(${fr.deg} ${fr.cx} ${fr.cy})`}>{node}</g> : node
+  const gear = (slot: GearSlot) => {
+    const parts = (ch.gear ?? []).map((g, i) => (g.slot === slot && !(g.fine && cfg.frame.small) ? (
+      <g key={i} {...(g.act ? part(frame, `gear${i}`) : {})}>
+        {g.layers.map((l, k) => <path key={k} d={l.d} fill={l.fill ?? 'none'} stroke={l.stroke} strokeWidth={l.strokeWidth} opacity={l.opacity} />)}
+      </g>
+    ) : null)).filter(Boolean)
+    return parts.length ? <g data-layer={`gear-${slot}`} strokeLinecap='round' strokeLinejoin='round'>{parts}</g> : null
+  }
+  const glyphEye = (e: typeof ch.eyeL, name: string) =>
+    e.glyph ? <path {...part(frame, name)} d={EYE_GLYPHS[e.glyph]} fill={C.ink} fillRule='evenodd' stroke={C.ink} strokeWidth='14' strokeLinejoin='round' /> : null
   const a11y = decorative
     ? { 'aria-hidden': true as const }
     : { role: 'img', 'aria-label': title ?? accessibleName(cfg) }
@@ -171,11 +182,14 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
 
       <g {...part(frame, 'body')} data-layer='character'>
         {ch.accessory?.behind.length ? worn(ch.accessory.behind, 'behind') : null}
+        {gear('back')}
         <path d={ch.shell.d} fill={shellFill} data-layer='shell' />
+        {ch.gear?.some((g) => g.slot === 'shell') ? <g clipPath={`url(#${ids.shell})`}>{gear('shell')}</g> : null}
         <g clipPath={ch.faceClip ? `url(#${ids.shell})` : undefined}>
           {rotated(
             <g {...part(frame, 'face')} data-layer='face'>
               <path d={ch.face.d} fill={faceFill} />
+              {ch.gear?.some((g) => g.slot === 'plate') ? <g clipPath={`url(#${ids.face})`}>{gear('plate')}</g> : null}
               <g {...part(frame, 'blush')} fill={C.blush} data-layer='blush'>
                 <ellipse {...part(frame, 'blushL')} cx={ch.cheekL.cx} cy={ch.cheekL.cy} />
                 <ellipse {...part(frame, 'blushR')} cx={ch.cheekR.cx} cy={ch.cheekR.cy} />
@@ -196,18 +210,21 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
                   <g {...part(frame, 'eyeL')} data-layer='eye-left'>
                     <g clipPath={`url(#${ids.lidL})`}>
                       <path {...part(frame, 'eyeLPath')} fill='none' stroke={C.ink} strokeLinecap='round' strokeLinejoin='round' />
+                      {glyphEye(ch.eyeL, 'eyeLGlyph')}
                       <circle {...part(frame, 'shineL')} fill={C.shine} />
                     </g>
                   </g>
                   <g {...part(frame, 'eyeR')} data-layer='eye-right'>
                     <g clipPath={`url(#${ids.lidR})`}>
                       <path {...part(frame, 'eyeRPath')} fill='none' stroke={C.ink} strokeLinecap='round' strokeLinejoin='round' />
+                      {glyphEye(ch.eyeR, 'eyeRGlyph')}
                       <circle {...part(frame, 'shineR')} fill={C.shine} />
                     </g>
                   </g>
                 </g>
                 <g {...part(frame, 'mouth')} data-layer='mouth'>
                   <path {...part(frame, 'mouthPath')} fill={C.mouth} stroke={C.mouth} strokeLinejoin='round' />
+                  {ch.mouth.glyph ? <path {...part(frame, 'mouthGlyph')} d={MOUTH_GLYPHS[ch.mouth.glyph]} fill='none' stroke={C.mouth} strokeLinecap='round' strokeLinejoin='round' /> : null}
                   <g clipPath={`url(#${ids.mouth})`}>
                     <ellipse {...part(frame, 'tongue')} fill={C.tongue} />
                   </g>
@@ -236,6 +253,9 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
           )}
         </g>
 
+        {ch.gear?.some((g) => g.slot === 'eyes') ? rotated(<g {...part(frame, 'gearEyes')}>{gear('eyes')}</g>) : null}
+        {ch.gear?.some((g) => g.slot === 'mouth') ? rotated(<g {...part(frame, 'gearMouth')}>{gear('mouth')}</g>) : null}
+        {gear('front')}
         {ch.accessory?.front.length ? worn(ch.accessory.front, 'front') : null}
 
         {cfg.status === 'working' && (

@@ -1,15 +1,14 @@
-import { BODIES, EYES, MOODS, MOUTHS, PALETTES, TRIMS } from './traits'
+import { BODIES, EYES, GEN1, MOODS, MOUTHS, PALETTES, TRIMS } from './traits'
 
 /**
- * Identity protocol, version 1. Names, short codes and wall cells are three
- * spellings of the same thing — six gene indices — so each converts to the
- * others exactly.
+ * Identity protocols. Names, short codes and wall cells are three spellings of
+ * the same thing, six gene indices, so each converts to the others exactly.
  *
- * The version is frozen: changing a trait list's length or order, the hash or
- * the packing changes who every agent is, and needs a new prefix (`jj2-`).
+ * Both versions are frozen: changing a list's length or order, the hash or the
+ * packing changes who every agent is, and needs a new prefix. Version 2 lists
+ * start with the version 1 lists, so genes of either version index the same
+ * traits and every version 1 look is also a version 2 look.
  */
-export const CODE_PREFIX = 'jj1-'
-
 export interface Genes {
   mood: number
   eyes: number
@@ -19,18 +18,9 @@ export interface Genes {
   palette: number
 }
 
+export type Generation = 1 | 2
+
 const mod = (v: number, m: number) => ((v % m) + m) % m
-
-// One step sideways moves every face gene by one, one step down every look
-// gene. The sizes on an axis are pairwise coprime, so walking an axis visits
-// each combination exactly once before it repeats.
-export const COLS = MOODS.length * EYES.length * MOUTHS.length
-export const ROWS = BODIES.length * TRIMS.length * PALETTES.length
-export const VARIANTS = COLS * ROWS
-
-/** Sideways drift of colour and trim, so a row is one outline in many outfits. */
-const PALETTE_SKEW = 5
-const TRIM_SKEW = 4
 
 /** The x in 0..∏m with x ≡ rᵢ (mod mᵢ), for pairwise coprime mᵢ. */
 function crt(pairs: ReadonlyArray<readonly [r: number, m: number]>) {
@@ -43,28 +33,11 @@ function crt(pairs: ReadonlyArray<readonly [r: number, m: number]>) {
   return x
 }
 
-export function genesAt(col: number, row: number): Genes {
-  const i = mod(col, COLS)
-  const j = mod(row, ROWS)
-  return {
-    mood: i % MOODS.length,
-    eyes: i % EYES.length,
-    mouth: i % MOUTHS.length,
-    body: j % BODIES.length,
-    trim: (j + i * TRIM_SKEW) % TRIMS.length,
-    palette: (j + i * PALETTE_SKEW) % PALETTES.length,
-  }
-}
-
-/** Inverse of `genesAt`, with 0 ≤ col < COLS and 0 ≤ row < ROWS. */
-export function cellOfGenes(g: Genes): [col: number, row: number] {
-  const i = crt([[g.mood, MOODS.length], [g.eyes, EYES.length], [g.mouth, MOUTHS.length]])
-  const j = crt([
-    [g.body, BODIES.length],
-    [mod(g.trim - i * TRIM_SKEW, TRIMS.length), TRIMS.length],
-    [mod(g.palette - i * PALETTE_SKEW, PALETTES.length), PALETTES.length],
-  ])
-  return [i, j]
+/** x with a·x ≡ v (mod m), a coprime to m */
+const divide = (v: number, a: number, m: number) => {
+  let x = 0
+  while (mod(a * x - v, m) !== 0) x++
+  return x
 }
 
 /* ---------------- agent id → genes ---------------- */
@@ -86,40 +59,104 @@ export function hashId(s: string, seed = 0) {
 /** Ids that look the same are the same: Unicode NFC, outer spaces ignored. Case counts. */
 export const normalizeId = (id: string) => id.normalize('NFC').trim()
 
-export function genesOfId(id: string): Genes {
-  const n = hashId(normalizeId(id)) % VARIANTS
-  return genesAt(Math.floor(n / ROWS), n % ROWS)
-}
-
-/* ---------------- short codes ---------------- */
-
 // Crockford base32: no i, l, o, u, so a code survives being read aloud
 const ALPHABET = '0123456789abcdefghjkmnpqrstvwxyz'
-const SPACE = 2 ** 25
-// odd multiplier and its inverse mod 2^25: neighbouring cells get unrelated codes
-const MUL = 20588653
-const INV = 20455781
-const mulMod = (a: number, b: number) => Number((BigInt(a) * BigInt(b)) % BigInt(SPACE))
-
 const checkDigit = (payload: string) => ALPHABET[hashId(payload, 1) % 32]
 
-export function encodeGenes(g: Genes) {
-  const [i, j] = cellOfGenes(g)
-  let v = mulMod(i * ROWS + j, MUL)
-  let s = ''
-  for (let k = 0; k < 5; k++) {
-    s = ALPHABET[v % 32] + s
-    v = Math.floor(v / 32)
-  }
-  return CODE_PREFIX + s + checkDigit(s)
+interface Rules {
+  prefix: string
+  /** list lengths; pairwise coprime within the face axis and within the look axis */
+  sizes: Genes
+  /** how far one cell down / sideways moves a gene. Face genes ignore rows, bodies ignore columns. */
+  stride: { eyes: number; mouth: number; body: number; trim: readonly [row: number, col: number]; palette: readonly [row: number, col: number] }
+  /** base32 digits before the check digit */
+  digits: number
+  /** odd multiplier and its inverse mod 32^digits: neighbouring cells get unrelated codes */
+  mul: number
+  inv: number
 }
 
-/** Genes of a short code, or null when it is not one (wrong shape, typo, out of range). */
-export function decodeGenes(code: string): Genes | null {
-  const m = /^jj1-([0-9a-hjkmnp-tv-z]{5})([0-9a-hjkmnp-tv-z])$/.exec(code.trim().toLowerCase())
-  if (!m || checkDigit(m[1]) !== m[2]) return null
-  let v = 0
-  for (const c of m[1]) v = v * 32 + ALPHABET.indexOf(c)
-  const n = mulMod(v, INV)
-  return n < VARIANTS ? genesAt(Math.floor(n / ROWS), n % ROWS) : null
+export interface Protocol {
+  prefix: string
+  cols: number
+  rows: number
+  variants: number
+  genesAt(col: number, row: number): Genes
+  /** inverse of `genesAt`, with 0 ≤ col < cols and 0 ≤ row < rows */
+  cellOf(g: Genes): [col: number, row: number]
+  ofId(id: string): Genes
+  encode(g: Genes): string
+  /** genes of a short code, or null when it is not one (wrong shape, typo, out of range) */
+  decode(code: string): Genes | null
+}
+
+function protocol({ prefix, sizes: n, stride: s, digits, mul, inv }: Rules): Protocol {
+  const cols = n.mood * n.eyes * n.mouth
+  const rows = n.body * n.trim * n.palette
+  const variants = cols * rows
+  const space = 32 ** digits
+  const mulMod = (a: number, b: number) => Number((BigInt(a) * BigInt(b)) % BigInt(space))
+  const shape = new RegExp(`^${prefix}([0-9a-hjkmnp-tv-z]{${digits}})([0-9a-hjkmnp-tv-z])$`)
+
+  const genesAt = (col: number, row: number): Genes => {
+    const i = mod(col, cols)
+    const j = mod(row, rows)
+    return {
+      mood: i % n.mood,
+      eyes: (i * s.eyes) % n.eyes,
+      mouth: (i * s.mouth) % n.mouth,
+      body: (j * s.body) % n.body,
+      trim: (j * s.trim[0] + i * s.trim[1]) % n.trim,
+      palette: (j * s.palette[0] + i * s.palette[1]) % n.palette,
+    }
+  }
+  const cellOf = (g: Genes): [number, number] => {
+    const i = crt([[g.mood, n.mood], [divide(g.eyes, s.eyes, n.eyes), n.eyes], [divide(g.mouth, s.mouth, n.mouth), n.mouth]])
+    const j = crt([
+      [divide(g.body, s.body, n.body), n.body],
+      [divide(g.trim - i * s.trim[1], s.trim[0], n.trim), n.trim],
+      [divide(g.palette - i * s.palette[1], s.palette[0], n.palette), n.palette],
+    ])
+    return [i, j]
+  }
+  const nth = (k: number) => genesAt(Math.floor(k / rows), k % rows)
+
+  return {
+    prefix, cols, rows, variants, genesAt, cellOf,
+    ofId: (id) => nth(hashId(normalizeId(id)) % variants),
+    encode(g) {
+      const [i, j] = cellOf(g)
+      let v = mulMod(i * rows + j, mul)
+      let out = ''
+      for (let k = 0; k < digits; k++) {
+        out = ALPHABET[v % 32] + out
+        v = Math.floor(v / 32)
+      }
+      return prefix + out + checkDigit(out)
+    },
+    decode(code) {
+      const m = shape.exec(code.trim().toLowerCase())
+      if (!m || checkDigit(m[1]) !== m[2]) return null
+      let v = 0
+      for (const c of m[1]) v = v * 32 + ALPHABET.indexOf(c)
+      const k = mulMod(v, inv)
+      return k < variants ? nth(k) : null
+    },
+  }
+}
+
+export const PROTOCOLS: Record<Generation, Protocol> = {
+  1: protocol({
+    prefix: 'jj1-',
+    sizes: GEN1,
+    stride: { eyes: 1, mouth: 1, body: 1, trim: [1, 4], palette: [1, 5] },
+    digits: 5, mul: 20588653, inv: 20455781,
+  }),
+  // the strides scatter what version 2 added all over the wall instead of at the far end of each list
+  2: protocol({
+    prefix: 'jj2-',
+    sizes: { mood: MOODS.length, eyes: EYES.length, mouth: MOUTHS.length, body: BODIES.length, trim: TRIMS.length, palette: PALETTES.length },
+    stride: { eyes: 7, mouth: 4, body: 25, trim: [8, 11], palette: [12, 5] },
+    digits: 6, mul: 758734117, inv: 84506285,
+  }),
 }

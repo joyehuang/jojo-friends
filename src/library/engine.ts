@@ -1,6 +1,7 @@
 import { motionAmp, targetPose, type ResolvedConfig } from './config'
 import { EMOTIONS } from './emotions'
 import { FX_STATIC, framePose, type Frame, type Fx } from './frame'
+import { GEAR_STILL, type GearClock } from './gear'
 import { track } from './motion'
 import { addDelta, clamp, POSE_KEYS, type Pose } from './pose'
 import { STATUSES } from './status'
@@ -103,8 +104,12 @@ export function staticLook(p: Pose, cfg: ResolvedConfig) {
 }
 
 export function staticFx(cfg: ResolvedConfig): Fx {
-  return { ...FX_STATIC, ...STATUSES[cfg.status].still }
+  return { ...FX_STATIC, ...STATUSES[cfg.status].still, gear: gearRest(cfg) }
 }
+
+/** Where gear comes to rest: posed by the emotion, untouched by the status. */
+const gearRest = (cfg: ResolvedConfig): GearClock =>
+  ({ ...GEAR_STILL, think: cfg.emotion === 'think' ? 1 : 0, focus: cfg.emotion === 'focus' ? 1 : 0 })
 
 /** The exact frame a static render shows. Shared by SSR markup and the engine. */
 export function staticFrame(cfg: ResolvedConfig): Frame {
@@ -144,12 +149,14 @@ export class JojoEngine {
   private pointerBound = false
   private pointerDir = { x: 0, y: 0 }
   private rectAt = -1
+  private gear: GearClock
 
   constructor(private svg: SVGSVGElement, cfg: ResolvedConfig, seed = 1) {
     this.scan()
     this.cfg = cfg
     this.rng = mulberry32(seed)
     this.target = targetPose(cfg.emotion, cfg.intensity)
+    this.gear = gearRest(cfg)
     this.cur = { ...this.target }
     this.vel = Object.fromEntries(POSE_KEYS.map((k) => [k, 0])) as Pose
     this.blinkAt = 0.8 + this.rng() * 3
@@ -186,6 +193,8 @@ export class JojoEngine {
       }
     }
     const a = prev.frame, b = cfg.frame
+    // fine gear is mounted by size
+    if (a.small !== b.small) this.scan()
     if (a.small !== b.small || a.brows !== b.brows || a.shadow !== b.shadow || a.minStroke !== b.minStroke) {
       this.written.clear()
     }
@@ -276,6 +285,8 @@ export class JojoEngine {
     if (def.fx?.confettiPeriod && tE < 0.22 + 1.6 * FX_STATIC.burst) return false
     if (this.time - this.statusAt < 1) return false
     if (this.time - this.pokeAt < POKE.duration) return false
+    const g = gearRest(this.cfg)
+    if (this.cfg.character.gear && (Math.abs(this.gear.think - g.think) > 0.01 || Math.abs(this.gear.focus - g.focus) > 0.01)) return false
     for (const k of POSE_KEYS) {
       if (Math.abs(this.cur[k] - this.target[k]) > 0.02 || Math.abs(this.vel[k]) > 0.05) return false
     }
@@ -314,6 +325,7 @@ export class JojoEngine {
     this.time += dt
     this.step(dt)
     const full = this.cfg.motion === 'full'
+    this.advanceGear(dt, full)
     this.write(framePose(this.compose(dt, full), this.effects(full), this.cfg.frame))
     if (!full && this.settled()) {
       this.unsubscribe()
@@ -330,6 +342,20 @@ export class JojoEngine {
         this.vel[k] = v
         this.cur[k] += v * h
       }
+    }
+  }
+
+  /** The clock hurries while working and stops offline; weights ease, so habits never jump. */
+  private advanceGear(dt: number, full: boolean) {
+    const g = this.gear, to = gearRest(this.cfg)
+    const k = 1 - Math.exp(-dt * 7)
+    const busy = full && this.cfg.status === 'working' ? 1 : 0
+    const pace = !full || this.cfg.status === 'offline' ? 0 : 1 + 0.5 * g.work
+    this.gear = {
+      t: full ? g.t + dt * pace : 0,
+      work: g.work + (busy - g.work) * k,
+      think: g.think + (to.think - g.think) * k,
+      focus: g.focus + (to.focus - g.focus) * k,
     }
   }
 
@@ -447,6 +473,7 @@ export class JojoEngine {
     }
     const st = STATUSES[cfg.status]
     Object.assign(fx, st.still, st.live?.(this.time - this.statusAt, full))
+    fx.gear = this.gear
     return fx
   }
 

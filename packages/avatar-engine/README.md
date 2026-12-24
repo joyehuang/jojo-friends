@@ -8,7 +8,9 @@ An agent id in, a [Jojo & Friends](https://jojo-friends.vercel.app) avatar out: 
 
 - **挑一只 / Pick one:** https://jojo-friends.vercel.app/pick
 - **确定**：同一个 `agentId` 永远是同一只，任何机器、任何时候都一样。
-- **两种来源**：26 位经典角色，加上 4,764,760 种分身（49 种轮廓 × 17 套配色 × 13 种信号点与配饰 × 11 种眼睛 × 5 种嘴 × 8 种神情）。
+- **两代词库**：
+  - **Generation 1（默认，`jj1-`，已冻结）**：26 位初代经典角色 + 4,764,760 种分身（49 轮廓 × 17 配色 × 13 配饰 × 11 眼睛 × 5 嘴 × 8 神情）。
+  - **Generation 2（`generation: 2` / `jj2-`）**：全部 52 位家族成员 + 96,672,564 种分身（61 轮廓 × 29 配色 × 27 信号点与穿戴部件 × 23 眼睛 × 11 嘴 × 8 神情）。
 - **七种状态**：`idle` `working` `thinking` `needs-input` `success` `error` `offline`。
 
 ## 接入 / Use it
@@ -49,8 +51,9 @@ const svg = renderJojoSvg({ agentId: 'research-agent', state: 'thinking', size: 
 
 | 选项 | 默认 | 说明 |
 | --- | --- | --- |
-| `agentId` | `'Jojo'` | 任意字符串。经典角色的名字（`Mochi`、`麻薯`）就是角色本人 |
-| `code` | – | 短码，优先于 `agentId`；无效时退回 `agentId`，两者都没有则抛 `RangeError` |
+| `agentId` | `'Jojo'` | 任意字符串。家族成员的名字（`Mochi`、`麻薯`；`generation: 2` 含第二批 26 位）就是角色本人 |
+| `code` | – | 短码（`jj1-…` 或 `jj2-…`），优先于 `agentId`；无效时退回 `agentId`，两者都没有则抛 `RangeError` |
+| `generation` | `1` | `1`（冻结的初代 26 位 + 476 万分身）或 `2`（全部 52 位 + 9,667 万分身）；短码自带代数 |
 | `state` | `'idle'` | 上面七种之一 |
 | `size` | `96` | 像素。40 及以下自动简化细节 |
 | `emotion` | 随状态 | 指定 16 种表情之一，覆盖状态自带的神情 |
@@ -88,7 +91,7 @@ function AgentAvatar({ agentId, state, size = 40 }) {
 
 - `renderJojoPng(options) → Promise<Blob>`：同一张图的 PNG，仅浏览器。
 - `resolveJojo(idOrCode) → { code, kind, name, look }`：只问是谁，不画。
-- `isJojoCode(value)`、`JOJO_CLASSICS`、`JOJO_STATES`、`JOJO_VARIANTS`。
+- `isJojoCode(value)`、`JOJO_CLASSICS`（初代 26 位）、`JOJO_FAMILY`（全部 52 位）、`JOJO_STATES`、`JOJO_VARIANTS`、`JOJO_VARIANTS_2`。
 
 ## 状态 / States
 
@@ -104,16 +107,16 @@ function AgentAvatar({ agentId, state, size = 40 }) {
 
 `thinking` 和 `idle` 的信号点静止时一样；24px 静态图里需要明确区分时，请在旁边配文字。
 
-## 身份协议 v1 / Identity protocol
+## 身份协议 v1 / v2 / Identity protocol
 
 - 名字先做 Unicode NFC、去掉首尾空格；区分大小写。然后用 cyrb53 哈希，对分身总数取余。
-- 短码形如 `jj1-77sshm`：5 位 Crockford base32 加 1 位校验，可以完整还原这只形象。经典角色是 `jj1-mochi` 这样的名字。
-- `jj1-` 对应的映射已冻结。以后增加部件会使用新前缀，旧短码和旧名字的样子不变。
-- 名字比分身多，所以不保证互不相同：100 个 Agent 里出现任意两只相同的概率约 0.1%，1000 个约 10%。需要绝对不撞时，在选角墙挑好并保存短码。
+- 短码：`jj1-77sshm`（v1：5 位 Crockford base32 + 1 位校验）或 `jj2-…`（v2：6 位 Crockford base32 + 1 位校验），可完整还原形象。经典角色为 `jj1-mochi` / `jj2-impy`。
+- `jj1-` 映射已永久冻结；新增部件与角色走 `jj2-`，旧短码和默认 `generation: 1` 的名字外观不变。
+- 需要绝对不撞时，在选角墙挑好并保存短码。
 
 ## 许可证 / Licence
 
-代码 [MIT](LICENSE)。形象（26 位角色和所有分身）[CC BY 4.0](LICENSE-ART)，使用时请署名：
+代码 [MIT](LICENSE)。形象（52 位角色和所有分身）[CC BY 4.0](LICENSE-ART)，使用时请署名：
 
 > Avatars: Jojo & Friends by Joye Huang (https://github.com/joyehuang/jojo-friends), CC BY 4.0.
 

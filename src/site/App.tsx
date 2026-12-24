@@ -1,27 +1,47 @@
 import { useEffect } from 'react'
-import { CHARACTERS } from '../library'
+import { CHARACTER_LIST, CHARACTERS } from '../library'
 import { LookProvider } from './look'
+import { About } from './pages/About'
 import { CharacterPage } from './pages/CharacterPage'
 import { Home } from './pages/Home'
-import { About } from './pages/About'
 import { NotFound } from './pages/NotFound'
 import { Link, navigate, useLocation } from './router'
 import { AUTHOR, LICENSE, REPO } from './site-config'
+import { ThemeProvider, useTheme } from './theme'
 
-function Header({ path }: { path: string }) {
-  const on = (p: string) => (path === p || (p === '/' && path.startsWith('/c/')) ? 'page' : undefined)
+function Header({ path, studio }: { path: string; studio: boolean }) {
+  const { theme, toggle } = useTheme()
+  const on = (p: string) => {
+    if (p === '/') return path === '/' || path === '' || path.startsWith('/c/') ? 'page' : undefined
+    if (p === '/pick') return path === '/pick' || path === '/pick/' ? 'page' : undefined
+    return path === p || path === `${p}/` ? 'page' : undefined
+  }
   return (
-    <header className='top'>
+    <header className={`top${studio ? ' top-studio' : ''}`}>
       <Link to='/' className='wordmark' aria-label='Jojo & Friends 首页'>
         <span className='wm-jojo'>Jojo</span>
         <span className='wm-amp'>&amp;</span>
         <span className='wm-friends'>Friends</span>
       </Link>
-      <nav aria-label='主导航'>
-        <Link to='/' aria-current={on('/')}>角色</Link>
-        <a href='/pick'>选头像</a>
-        <Link to='/about' aria-current={on('/about')}>关于</Link>
-      </nav>
+      <div className='top-right'>
+        <nav aria-label='主导航'>
+          <Link to='/' aria-current={on('/')}>图鉴</Link>
+          <Link to='/pick' aria-current={on('/pick')}>画板</Link>
+          <Link to='/about' aria-current={on('/about')}>关于</Link>
+        </nav>
+        <button
+          type='button'
+          className='icon-btn theme-btn'
+          onClick={toggle}
+          aria-label={theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'}
+          title={theme === 'dark' ? '切换浅色主题' : '切换深色主题'}
+        >
+          <svg viewBox='0 0 24 24' aria-hidden='true'>
+            <circle cx='12' cy='12' r='8.2' />
+            <path d='M12 3.8a8.2 8.2 0 0 1 0 16.4z' className='half' />
+          </svg>
+        </button>
+      </div>
     </header>
   )
 }
@@ -46,34 +66,50 @@ function Footer() {
   )
 }
 
-export function App() {
+function Shell() {
   const { path } = useLocation()
   const m = /^\/c\/([a-z0-9-]+)\/?$/.exec(path)
   const ch = m ? CHARACTERS[m[1]] : undefined
+  const isHome = path === '/' || path === ''
+  const isPick = path === '/pick' || path === '/pick/'
+  const isStudio = isHome || isPick
 
   useEffect(() => {
     document.title = ch
       ? `${ch.name.en} ${ch.name.zh} · Jojo & Friends`
-      : path === '/about' ? '关于 · Jojo & Friends' : 'Jojo & Friends · 26 位角色的家族'
-  }, [ch, path])
+      : isPick
+        ? '无限选角墙 · Jojo & Friends'
+        : path === '/about' || path === '/about/'
+          ? '关于 · Jojo & Friends'
+          : `Jojo & Friends · ${CHARACTER_LIST.length} 位角色的家族与无限选角墙`
+  }, [ch, isPick, path])
 
-  // the old /spec page is now /about (the host redirects too; this covers in-app history)
   useEffect(() => {
     if (path === '/spec' || path === '/spec/') navigate('/about', { replace: true })
   }, [path])
 
   let page
-  if (path === '/' || path === '') page = <Home />
+  if (isStudio) page = <Home key='studio' routeMode={isPick ? 'wall' : 'directory'} />
   else if (path === '/about' || path === '/about/') page = <About />
   else if (ch) page = <CharacterPage key='character' character={ch} />
   else page = <NotFound />
 
   return (
-    <LookProvider>
+    <div className={`app-shell${isStudio ? ' shell-studio' : ''}`}>
       <a className='skip' href='#main'>跳到正文</a>
-      <Header path={path} />
-      <main id='main'>{page}</main>
-      <Footer />
-    </LookProvider>
+      <Header path={path} studio={isStudio} />
+      <main id='main' className={isStudio ? 'main-studio' : undefined}>{page}</main>
+      {!isStudio && <Footer />}
+    </div>
+  )
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <LookProvider>
+        <Shell />
+      </LookProvider>
+    </ThemeProvider>
   )
 }

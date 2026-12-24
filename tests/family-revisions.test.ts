@@ -27,7 +27,7 @@ describe('every character renders exactly its approved revision', () => {
     })
   }
 
-  it('only Pocket, Mino and Dotty are revised; Jojo and the other 22 are still the redraws of their sources', () => {
+  it('only Pocket, Mino and Dotty are revised; everyone else is still their first drawing', () => {
     expect(CHARACTER_LIST.filter((c) => designRevision(c).revision > 1).map((c) => c.id).sort()).toEqual([...REVISED].sort())
     expect(designRevision(JOJO)).toEqual({ revision: 1, fromSource: true, changes: [] })
     expect(JOJO.spec.design).toBeUndefined()
@@ -51,7 +51,7 @@ describe('revised characters keep an honest record of what they were', () => {
       expect(d.reason!.zh.length).toBeGreaterThan(10)
       expect(d.changes.length).toBeGreaterThanOrEqual(2)
       // the original AI source stays the historical reference, byte for byte
-      expect(sha(ch.source.file)).toBe(ch.source.sha256)
+      expect(sha(ch.source!.file)).toBe(ch.source!.sha256)
       // the superseded vector is kept and hashed
       expect(existsSync(d.previous!.file)).toBe(true)
       expect(sha(d.previous!.file)).toBe(d.previous!.sha256)

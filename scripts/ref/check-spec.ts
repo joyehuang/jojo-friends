@@ -11,7 +11,7 @@ import type { Character } from '../../src/library/character'
 import { plateViolations, statusViolations, tearViolations } from '../../tests/helpers/geo'
 import { characterSheetSvg } from '../character-sheet'
 import { svgToPng } from '../sheet'
-import { identity } from './identity'
+import { identity, type Sourced } from './identity'
 
 const args = process.argv.slice(2)
 const oi = args.indexOf('--out')
@@ -31,8 +31,10 @@ const g = ch.signal.gauge
 console.log(`  gauge ${r2(g.from)}→${r2(g.to)} full ${g.full.gap}/${g.full.width} small ${g.small.gap}/${g.small.width}; bubble tail ${ch.signal.bubble.tail}; small badge boost ${ch.signal.checkBoostSmall}`)
 console.log(`  brows L ${r2(ch.browL.cx)},${r2(ch.browL.cy)} len ${r2(ch.browL.len)}  R ${r2(ch.browR.cx)},${r2(ch.browR.cy)} len ${r2(ch.browR.len)}; cheeks ${r2(ch.cheekL.cx)},${r2(ch.cheekL.cy)} / ${r2(ch.cheekR.cx)},${r2(ch.cheekR.cy)}`)
 
-const id = await identity(ch, out)
-console.log(`  identity mean IoU ${id.mean}  ${Object.entries(id.iou).map(([k, v]) => `${k}:${v}`).join('  ')}  → ${join(out, `${ch.id}-identity.png`)}`)
+if (ch.source) {
+  const id = await identity(ch as Sourced, out)
+  console.log(`  identity mean IoU ${id.mean}  ${Object.entries(id.iou).map(([k, v]) => `${k}:${v}`).join('  ')}  → ${join(out, `${ch.id}-identity.png`)}`)
+}
 
 const summarise = (name: string, bad: string[]) => {
   const by: Record<string, number> = {}

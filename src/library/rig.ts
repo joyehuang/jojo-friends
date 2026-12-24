@@ -1,5 +1,26 @@
 import type { Character } from './character'
-import { clamp, type Pose } from './pose'
+import { clamp, type Pose, type PoseKey } from './pose'
+
+/** 1 while the eye keeps its own shape, 0 once an emotion has bent it into an arc or chevron. */
+export const eyeKept = (p: Pose, s: 'l' | 'r') => 1 - clamp(Math.max(Math.abs(p[`${s}Rot`]) / 90, Math.abs(p[`${s}Bend`]) / 26), 0, 1)
+
+/** 1 while the mouth is near its resting line, 0 once it curves or opens. */
+export const mouthKept = (p: Pose) => 1 - clamp((Math.max(Math.abs(p.mU1), Math.abs(p.mU2), Math.abs(p.mL1), Math.abs(p.mL2)) - 3) / 11, 0, 1)
+
+/** Lids close as far as the lower of the two asks; everything else adds up. */
+const LIDS: readonly string[] = ['lLidTop', 'rLidTop', 'lLidBot', 'rLidBot'] satisfies PoseKey[]
+
+function withRest(p: Pose, rest: NonNullable<NonNullable<Character['rig']>['rest']>): Pose {
+  const w = Math.min(eyeKept(p, 'l'), eyeKept(p, 'r'), mouthKept(p))
+  if (w <= 0) return p
+  const out = { ...p }
+  for (const k in rest) {
+    const key = k as PoseKey
+    const v = rest[key]! * w
+    out[key] = LIDS.includes(k) ? Math.max(p[key], v) : p[key] + v
+  }
+  return out
+}
 
 /**
  * Maps a pose written in Jojo units onto a character.
@@ -20,6 +41,7 @@ import { clamp, type Pose } from './pose'
 export function rigPose(p: Pose, ch: Character, out: Pose = { ...p }, small = false): Pose {
   const r = ch.rig
   if (!r) return p
+  if (r.rest) p = withRest(p, r.rest)
   if (out !== p) Object.assign(out, p)
   // tiny avatars: the signal dot (and every status shape built on it) is drawn
   // larger so status still reads at 24 px — as far as this character's plate allows

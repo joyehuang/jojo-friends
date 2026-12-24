@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 import { breed } from '../src/engine/breed'
-import { genesAt, type Genes } from '../src/engine/genes'
+import { PROTOCOLS, type Genes } from '../src/engine/genes'
 import { BODIES, EYES, MOODS, MOUTHS, PALETTES, TRIMS } from '../src/engine/traits'
 import { toMarkup } from '../src/engine/markup'
 import { resolveConfig } from '../src/library/config'
@@ -11,6 +11,7 @@ import { staticFrame } from '../src/library/engine'
 import { JojoSvg, makeIds } from '../src/library/JojoSvg'
 import { STATUS_IDS } from '../src/library/status'
 
+const { genesAt } = PROTOCOLS[2]
 const [out = 'out/variants.png', axis = 'wall', sizeArg = '130'] = process.argv.slice(2)
 const size = Number(sizeArg)
 const base: Genes = { mood: 0, eyes: 0, mouth: 0, body: 0, trim: 0, palette: 0 }

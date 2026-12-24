@@ -16,10 +16,9 @@ describe('public site build', () => {
   }, 120_000)
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
-  it('ships only the two pages, their JS/CSS/fonts, the engine module, the 404 page and the favicon', () => {
+  it('ships only the fused site shell, its JS/CSS/fonts, the engine module, the 404 page and the favicon', () => {
     expect(checkPublicDist(out)).toEqual([])
     expect(existsSync(join(out, 'index.html'))).toBe(true)
-    expect(existsSync(join(out, 'pick.html'))).toBe(true)
     expect(existsSync(join(out, '404.html'))).toBe(true)
   })
 

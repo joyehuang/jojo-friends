@@ -1,4 +1,4 @@
-// Guards the public build: it may contain the two pages, their JS/CSS/fonts, the
+// Guards the public build: it may contain the site shell, its JS/CSS/fonts, the
 // favicon, the avatar engine module and the display copy of each static identity
 // look (one WebP each) — never asset kits, source art, vector masters or source maps.
 //   pnpm exec tsx scripts/check-public-dist.ts [dist]      (runs at the end of `pnpm build`)
@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url'
 /** Everything a public build is allowed to contain, by path. */
 const ALLOWED = [
   /^index\.html$/,
-  /^pick\.html$/,
   /^404\.html$/,
   /^engine\/v1\/jojo-avatar\.js$/,
   /^favicon\.svg$/,
