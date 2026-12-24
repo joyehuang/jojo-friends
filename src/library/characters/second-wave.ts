@@ -1,0 +1,580 @@
+import { buildCharacter, type CharacterSpec } from '../character'
+import { box, ellipse, type GearDesc, type GearPart } from '../gear'
+import type { NotchDesc } from '../shapes'
+
+/**
+ * No.27–52: the second wave. Designed directly as vectors in a 512 px frame,
+ * each around one idea that changes the outline, the face and what it does
+ * while idle, thinking or working (see gear.ts for the acts).
+ */
+
+const art = (...parts: GearPart[]): GearDesc => ({ id: 'art', parts })
+const puffs = (x: number, y: number, stroke: string, gap = 26): GearPart[] =>
+  [0, 1, 2].map((i) => ({
+    slot: 'front', act: 'steam', i, fine: true, pivot: [x + i * gap, y],
+    layers: [{ d: `M${x + i * gap},${y} C${x + i * gap - 13},${y - 13} ${x + i * gap + 13},${y - 22} ${x + i * gap},${y - 38}`, stroke, strokeWidth: 8 }],
+  }))
+
+/** Outline of overlapping circles, seen from a point inside them. */
+const cloud = (lobes: ReadonlyArray<readonly [x: number, y: number, r: number]>, cx: number, cy: number) =>
+  Array.from({ length: 60 }, (_, i) => {
+    const a = (i / 60) * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a)
+    const reach = Math.max(...lobes.map(([x, y, r]) => {
+      const along = (x - cx) * ux + (y - cy) * uy
+      const off = (x - cx) * uy - (y - cy) * ux
+      return Math.abs(off) < r ? along + Math.sqrt(r * r - off * off) : 0
+    }))
+    return [Math.round((cx + ux * reach) * 10) / 10, Math.round((cy + uy * reach) * 10) / 10, 40] as const
+  })
+
+/** Points round a centre, alternating far and near: a star. */
+const ring = (cx: number, cy: number, n: number, far: number, near: number, rFar: number, rNear: number, turn = -90) =>
+  Array.from({ length: n * 2 }, (_, i) => {
+    const a = ((turn + (i * 180) / n) * Math.PI) / 180
+    const r = i % 2 ? near : far
+    return [Math.round((cx + Math.cos(a) * r) * 10) / 10, Math.round((cy + Math.sin(a) * r) * 10) / 10, i % 2 ? rNear : rFar] as const
+  })
+
+/** Perforations of a stamp: small bites along each edge, none where the signal dot's notch goes. */
+function perforate(x: number, y: number, w: number, h: number, nx: number, ny: number, r: number, skip: (x: number, y: number) => boolean): NotchDesc[] {
+  const out: NotchDesc[] = []
+  for (let i = 1; i < nx; i++) for (const yy of [y, y + h]) out.push({ cx: x + (w * i) / nx, cy: yy, r, fillet: 4 })
+  for (let i = 1; i < ny; i++) for (const xx of [x, x + w]) out.push({ cx: xx, cy: y + (h * i) / ny, r, fillet: 4 })
+  return out.filter((n) => !skip(n.cx, n.cy))
+}
+
+const SPECS: CharacterSpec[] = [
+  {
+    id: 'n01', no: 27, name: { en: 'Stacky', zh: '叠叠' },
+    persona: { zh: '头顶住着一只小的。大的负责稳，小的负责看热闹。', en: 'Has a smaller one living on its head. The big one keeps steady, the small one keeps watch.' },
+    quirk: { zh: '工作时，头顶的小家伙会一蹦一蹦地催进度', en: 'The little one on top hops while it works' },
+    form: '双层叠叠乐：靛蓝宽身在下，头顶叠着一只蜜桃色小方块，小方块有自己的脸；信号点在左上缺口。',
+    shell: { type: 'rect', x: 62, y: 216, w: 388, h: 256, r: [76, 76, 92, 92], notches: [{ cx: 134, cy: 226, r: 42, fillet: 12 }] },
+    face: { type: 'rect', x: 96, y: 276, w: 320, h: 172, r: 66 },
+    eyes: [{ cx: 194, cy: 350, w: 34, h: 68 }, { cx: 318, cy: 350, w: 34, h: 68 }],
+    mouth: { cx: 256, cy: 412, w: 48, h: 18 },
+    dot: { cx: 134, cy: 224, r: 25 }, notchDir: -90,
+    fit: { box: [44, 40, 468, 478] },
+    gear: [art({
+      slot: 'back', act: 'hop', pivot: [300, 222], layers: [
+        { d: box(204, 62, 192, 178, 58), fill: '#ff9a78' },
+        { d: box(226, 100, 148, 104, 42), fill: '#fff0dc' },
+        { d: 'M262,152 Q274,138 286,152 M314,152 Q326,138 338,152', stroke: '#2d3272', strokeWidth: 11 },
+        { d: 'M291,170 Q300,179 309,170', stroke: '#2d3272', strokeWidth: 8 },
+        { d: `${ellipse(250, 172, 10, 6)} ${ellipse(350, 172, 10, 6)}`, fill: '#ff9a86' },
+        { d: ellipse(236, 74, 12), fill: '#2d3272' },
+      ],
+    })],
+    palette: { shell: '#3a45a0', face: '#d5f3ea', ink: '#2d3272', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n02', no: 28, name: { en: 'Miso', zh: '味噌' },
+    persona: { zh: '装作没听见，其实耳朵早就转过来了。', en: 'Pretends not to hear you. The ears have already turned.' },
+    quirk: { zh: '耳朵会突然抖一下；思考时一只耳朵耷下来', en: 'Ears flick out of nowhere; one drops when it thinks' },
+    form: '橘猫：两只尖耳夹着正中的缺口，青绿信号点像铃铛；猫嘴、胡须、额头虎斑，身后翘着尾巴。',
+    shell: { type: 'rect', x: 66, y: 126, w: 380, h: 340, r: [112, 112, 128, 128], notches: [{ cx: 256, cy: 134, r: 42, fillet: 12 }] },
+    face: { type: 'rect', x: 98, y: 206, w: 316, h: 232, r: [104, 104, 112, 112] },
+    eyes: [{ cx: 190, cy: 306, w: 46, h: 74 }, { cx: 322, cy: 306, w: 46, h: 74 }],
+    mouth: { cx: 256, cy: 380, w: 60, h: 18, glyph: 'cat' },
+    dot: { cx: 256, cy: 132, r: 25 }, notchDir: -90,
+    fit: { box: [40, 34, 494, 476] },
+    gear: [art(
+      { slot: 'back', act: 'wag', pivot: [420, 430], layers: [{ d: 'M410,430 C480,430 500,360 470,316', stroke: '#e58a3c', strokeWidth: 40 }, { d: 'M481,340 C480,330 476,323 470,316', stroke: '#fff0d8', strokeWidth: 40 }] },
+      { slot: 'back', act: 'earL', pivot: [140, 170], layers: [{ d: 'M78,214 L84,72 Q90,40 118,58 L222,136 L200,220 Z', fill: '#f39a4a' }, { d: 'M106,170 L110,104 Q113,88 126,97 L176,136 Z', fill: '#ffc6b0' }] },
+      { slot: 'back', act: 'earR', pivot: [372, 170], layers: [{ d: 'M434,214 L428,72 Q422,40 394,58 L290,136 L312,220 Z', fill: '#f39a4a' }, { d: 'M406,170 L402,104 Q399,88 386,97 L336,136 Z', fill: '#ffc6b0' }] },
+      { slot: 'shell', layers: [{ d: 'M66,270 L92,276 M66,312 L92,312 M446,270 L420,276 M446,312 L420,312 M176,128 L184,176 M336,128 L328,176', stroke: '#d9742a', strokeWidth: 15 }] },
+      { slot: 'plate', fine: true, layers: [{ d: 'M112,352 L146,356 M116,384 L148,378 M400,352 L366,356 M396,384 L364,378', stroke: '#e9b98a', strokeWidth: 7 }] },
+    )],
+    palette: { shell: '#f39a4a', face: '#fff3dd', ink: '#53301c', dot: '#24a582' },
+  },
+  {
+    id: 'n03', no: 29, name: { en: 'Lapin', zh: '折耳' },
+    persona: { zh: '两只耳朵两种意见：一只在听，一只在走神。', en: 'Two ears, two opinions: one listens, one daydreams.' },
+    quirk: { zh: '思考时，折着的那只耳朵会慢慢转过来', en: 'The folded ear swings round when it thinks' },
+    form: '玫瑰色长耳兔：左耳笔直、右耳对折，占掉近一半身高；信号点挂在左脸侧边。',
+    shell: { type: 'rect', x: 108, y: 226, w: 296, h: 250, r: [112, 112, 118, 118], notches: [{ cx: 114, cy: 356, r: 38, fillet: 10 }] },
+    face: { type: 'rect', x: 158, y: 268, w: 226, h: 186, r: [84, 84, 92, 92] },
+    eyes: [{ cx: 226, cy: 346, w: 36, h: 62 }, { cx: 320, cy: 346, w: 36, h: 62 }],
+    mouth: { cx: 273, cy: 402, w: 30, h: 17 },
+    dot: { cx: 112, cy: 356, r: 23 }, notchDir: 180,
+    fit: { box: [40, 22, 452, 482] },
+    gear: [art(
+      { slot: 'back', act: 'earL', pivot: [188, 250], layers: [{ d: 'M148,270 C126,180 124,42 178,34 C232,36 236,180 232,262 Z', fill: '#ee91a8' }, { d: 'M170,250 C156,180 156,78 180,72 C206,78 210,180 206,246 Z', fill: '#ffd3da' }] },
+      { slot: 'back', act: 'earR', pivot: [324, 250], layers: [{ d: 'M282,262 C274,180 280,110 322,100 C366,96 372,180 366,270 Z', fill: '#e07f98' }, { d: 'M286,150 C296,90 356,78 404,112 C444,142 450,196 428,214 C396,226 358,176 300,172 C284,170 282,162 286,150 Z', fill: '#ee91a8' }, { d: 'M340,128 C374,120 414,152 418,186 C396,178 372,152 340,148 Z', fill: '#ffd3da' }] },
+    )],
+    palette: { shell: '#ee91a8', face: '#fff5ee', ink: '#6b2440', dot: '#ff6a3d' },
+  },
+  {
+    id: 'n04', no: 30, name: { en: 'Impy', zh: '小恶' },
+    persona: { zh: '坏主意很多，执行力为零。', en: 'Full of wicked plans, none of them carried out.' },
+    quirk: { zh: '一有活干，箭头尾巴就甩个不停', en: 'The arrow tail lashes as soon as there is work' },
+    form: '酒红小恶魔：一对弯角、一颗虎牙、箭头尾巴；内八斜眼，信号点在右侧边。',
+    shell: { type: 'rect', x: 84, y: 128, w: 344, h: 336, r: [92, 92, 126, 126], notches: [{ cx: 420, cy: 250, r: 40, fillet: 12 }] },
+    face: { type: 'poly', pts: [[104, 236, 44], [178, 200, 30], [236, 236, 30], [294, 200, 30], [366, 236, 40], [366, 442, 98], [104, 442, 98]] },
+    eyes: [{ cx: 182, cy: 318, w: 38, h: 80, rot: 0 }, { cx: 290, cy: 318, w: 38, h: 80, rot: 0 }],
+    mouth: { cx: 236, cy: 394, w: 72, h: 18 },
+    dot: { cx: 422, cy: 250, r: 24 }, notchDir: 0,
+    fit: { box: [4, 36, 472, 470] },
+    rig: { rest: { lLidTop: 0.24, rLidTop: 0.24, lLidTilt: 0.34, rLidTilt: 0.34, mU1: 2, mL1: 2, mRot: -5 } },
+    gear: [
+      { id: 'fang' },
+      art(
+        { slot: 'back', act: 'wag', pivot: [110, 424], layers: [{ d: 'M116,424 C40,440 22,380 46,334', stroke: '#8f2450', strokeWidth: 17 }, { d: 'M50,276 L86,344 L46,330 L10,352 Z', fill: '#ff7d5c', stroke: '#ff7d5c', strokeWidth: 10 }] },
+        { slot: 'back', act: 'earL', pivot: [142, 160], layers: [{ d: 'M104,190 C96,128 96,84 60,46 C132,44 190,98 194,168 Z', fill: '#ff7d5c' }, { d: 'M100,140 C124,118 158,112 182,122 L190,150 C160,136 128,144 104,166 Z', fill: '#d95a40' }] },
+        { slot: 'back', act: 'earR', pivot: [370, 160], layers: [{ d: 'M408,190 C416,128 416,84 452,46 C380,44 322,98 318,168 Z', fill: '#ff7d5c' }, { d: 'M412,140 C388,118 354,112 330,122 L322,150 C352,136 384,144 408,166 Z', fill: '#d95a40' }] },
+      ),
+    ],
+    palette: { shell: '#8f2450', face: '#ffd9cf', ink: '#5a1433', dot: '#ffb020' },
+  },
+  {
+    id: 'n05', no: 31, name: { en: 'Cosmo', zh: '宇宇' },
+    persona: { zh: '头盔从来不摘，因为“万一呢”。', en: 'Never takes the helmet off. “Just in case.”' },
+    quirk: { zh: '一直在失重里慢慢飘；头盔上偶尔划过反光', en: 'Always adrift in zero gravity; light slides over the visor' },
+    form: '宇航员：圆身体装在一整只玻璃头盔里，白色颈环上有两颗按钮；信号点是头盔顶上的信标灯。',
+    shell: { type: 'rect', x: 104, y: 134, w: 304, h: 290, r: [122, 122, 130, 130] },
+    face: { type: 'rect', x: 132, y: 184, w: 248, h: 206, r: [88, 88, 98, 98] },
+    eyes: [{ cx: 206, cy: 272, w: 42, h: 76 }, { cx: 306, cy: 272, w: 42, h: 76 }],
+    mouth: { cx: 256, cy: 340, w: 44, h: 18 },
+    dot: { cx: 256, cy: 42, r: 24 }, notchDir: -90, hover: 9,
+    fit: { box: [20, 0, 492, 504] },
+    gear: [art(
+      { slot: 'back', layers: [{ d: 'M256,86 L256,52', stroke: '#8b9ac8', strokeWidth: 14 }, { d: ellipse(256, 280, 204), fill: '#9cc6f5', opacity: 0.42 }] },
+      { slot: 'back', act: 'twinkle', i: 1, fine: true, pivot: [92, 214], layers: [{ d: 'M92,196 C94,208 98,212 110,214 C98,216 94,220 92,232 C90,220 86,216 74,214 C86,212 90,208 92,196 Z', fill: '#ffffff' }] },
+      { slot: 'front', layers: [
+        { d: ellipse(256, 280, 204), stroke: '#ffffff', strokeWidth: 19 }, { d: ellipse(256, 280, 214), stroke: '#8b9ac8', strokeWidth: 5 },
+        { d: box(118, 434, 276, 58, 29), fill: '#ffffff', stroke: '#8b9ac8', strokeWidth: 5 },
+        { d: ellipse(166, 463, 10), fill: '#fe6a4a' }, { d: ellipse(196, 463, 10), fill: '#5fc4a6' }, { d: 'M300,463 L352,463', stroke: '#c3cce6', strokeWidth: 9 },
+      ] },
+      { slot: 'front', act: 'glint', layers: [{ d: 'M352,136 A176,176 0 0 1 424,232', stroke: '#ffffff', strokeWidth: 17 }, { d: ellipse(430, 262, 8), fill: '#ffffff' }] },
+    )],
+    palette: { shell: '#2b3274', face: '#ffeccb', ink: '#2b3274', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n06', no: 32, name: { en: 'Stampy', zh: '邮邮' },
+    persona: { zh: '一直在路上，明信片上总写“下周到”。', en: 'Always in transit. The postcard says “arriving next week”.' },
+    quirk: { zh: '工作时，角上的邮戳会“咚”地盖下来', en: 'The postmark thumps down while it works' },
+    form: '邮票：四边一圈齿孔，信号点咬掉左上一段；朱红大脸板带细边框，右下角压着波浪邮戳。',
+    shell: { type: 'rect', x: 78, y: 62, w: 356, h: 392, r: 12, notches: [{ cx: 168, cy: 70, r: 44, fillet: 6 }, ...perforate(78, 62, 356, 392, 8, 9, 13, (x, y) => y < 70 && Math.abs(x - 168) < 66)] },
+    face: { type: 'rect', x: 116, y: 132, w: 280, h: 284, r: 30 },
+    eyes: [{ cx: 202, cy: 252, w: 40, h: 92 }, { cx: 306, cy: 252, w: 56, h: 100 }],
+    mouth: { cx: 256, cy: 350, w: 74, h: 21 },
+    dot: { cx: 168, cy: 68, r: 25 }, notchDir: -90,
+    fit: { box: [66, 40, 462, 474] },
+    gear: [art(
+      { slot: 'plate', fine: true, layers: [{ d: box(130, 146, 252, 256, 20), stroke: '#f9b29c', strokeWidth: 6 }] },
+      { slot: 'front', act: 'thump', pivot: [392, 404], layers: [
+        { d: ellipse(392, 404, 52), stroke: '#2d3272', strokeWidth: 9, opacity: 0.85 },
+        { d: 'M352,390 C366,378 378,378 392,390 C406,402 418,402 432,390 M352,416 C366,404 378,404 392,416 C406,428 418,428 432,416', stroke: '#2d3272', strokeWidth: 8, opacity: 0.85 },
+      ] },
+    )],
+    palette: { shell: '#fff3da', face: '#e8553c', ink: '#fff3da', dot: '#2f8f7c' },
+  },
+  {
+    id: 'n07', no: 33, name: { en: 'Dogear', zh: '折角' },
+    persona: { zh: '重要的那一页，它替你折好了。', en: 'Folds down the page that matters, so you don’t have to.' },
+    quirk: { zh: '折角自己会一掀一掀，像在翻页', en: 'The folded corner lifts by itself, as if turning the page' },
+    form: '便笺纸：右上角翻折下来露出背面，左上缺口托信号点；脸板像贴在纸上的薄荷标签，底下透出横线。',
+    shell: { type: 'poly', pts: [[86, 62, 40], [318, 62, 10], [430, 174, 10], [430, 460, 44], [86, 460, 44]], notches: [{ cx: 172, cy: 72, r: 43, fillet: 12 }] },
+    face: { type: 'poly', pts: [[112, 208, 40], [404, 196, 40], [404, 384, 52], [112, 396, 52]] },
+    eyes: [{ cx: 200, cy: 284, w: 46, h: 46 }, { cx: 318, cy: 279, w: 46, h: 46 }],
+    mouth: { cx: 260, cy: 342, w: 78, h: 19 },
+    dot: { cx: 172, cy: 70, r: 25 }, notchDir: -90,
+    rig: { mouthCurve: 0.88 },
+    gear: [art(
+      { slot: 'shell', fine: true, layers: [{ d: 'M126,420 L330,420 M126,440 L270,440 M126,176 L236,176', stroke: '#d9a92c', strokeWidth: 9 }] },
+      { slot: 'front', act: 'flap', pivot: [374, 118], layers: [{ d: 'M318,62 L430,174 L352,174 Q318,174 318,140 Z', fill: '#fff1b8', stroke: '#fff1b8', strokeWidth: 8 }, { d: 'M326,82 L410,166', stroke: '#e7bd4a', strokeWidth: 6 }] },
+    )],
+    palette: { shell: '#ffcf4d', face: '#2f6f63', ink: '#e9fbe9', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n08', no: 34, name: { en: 'Beats', zh: '节拍' },
+    persona: { zh: '耳机里放什么，今天就是什么节奏。', en: 'Today runs at whatever tempo is in the headphones.' },
+    quirk: { zh: '工作时音符越冒越快，耳机跟着点头', en: 'Notes come faster and the cups nod while it works' },
+    form: '头戴式大耳机：炭黑圆身、荧光黄绿脸；信号点就嵌在左耳罩的正中，像一盏录音灯。',
+    shell: { type: 'rect', x: 102, y: 128, w: 308, h: 334, r: [124, 124, 108, 108] },
+    face: { type: 'rect', x: 138, y: 194, w: 236, h: 232, r: [84, 84, 84, 84] },
+    eyes: [{ cx: 208, cy: 296, w: 26, h: 60, rot: 90 }, { cx: 304, cy: 296, w: 26, h: 60, rot: 90 }],
+    mouth: { cx: 256, cy: 364, w: 58, h: 20 },
+    dot: { cx: 74, cy: 306, r: 23 }, notchDir: 180,
+    rig: { arc: 1.25 },
+    fit: { box: [6, 32, 500, 474] },
+    gear: [art(
+      { slot: 'back', act: 'beat', pivot: [256, 300], layers: [{ d: 'M84,300 L84,250 C84,20 428,20 428,250 L428,300', stroke: '#ff5d73', strokeWidth: 30 }] },
+      { slot: 'front', layers: [{ d: box(36, 228, 80, 156, 36), fill: '#ff5d73' }, { d: ellipse(74, 306, 32), fill: '#262733' }] },
+      { slot: 'front', layers: [{ d: box(396, 228, 80, 156, 36), fill: '#ff5d73' }, { d: box(396, 252, 30, 108, 15), fill: '#c93d55' }] },
+      ...[0, 1, 2].map((i): GearPart => ({ slot: 'front', act: 'note', i, fine: true, pivot: [[438, 476, 402][i], [132, 176, 92][i]], layers: [{ d: `${ellipse([430, 468, 394][i], [136, 180, 96][i], 12, 10)} M${[439, 477, 403][i]},${[136, 180, 96][i]} L${[439, 477, 403][i]},${[100, 144, 60][i]} L${[460, 498, 424][i]},${[92, 136, 52][i]} L${[460, 498, 424][i]},${[104, 148, 64][i]} L${[446, 484, 410][i]},${[110, 154, 70][i]} L${[446, 484, 410][i]},${[136, 180, 96][i]} Z`, fill: ['#ff5d73', '#7c6cf0', '#24a582'][i] }] })),
+    )],
+    palette: { shell: '#2a2b3a', face: '#d9f26b', ink: '#262733', dot: '#ff6a4a' },
+  },
+  {
+    id: 'n09', no: 35, name: { en: 'Rivet', zh: '铆铆' },
+    persona: { zh: '护目镜一戴，谁也别跟它说话。', en: 'Goggles down means do not disturb.' },
+    quirk: { zh: '开工（专注）时，护目镜会从额头滑下来罩住眼睛', en: 'The goggles slide down over the eyes when it gets to work' },
+    form: '小工匠：额头架着一副黄铜护目镜，黑色绑带绕过石青色身体；四角铆钉，信号点在右上缺口。',
+    shell: { type: 'rect', x: 66, y: 76, w: 380, h: 392, r: [104, 104, 84, 84], notches: [{ cx: 372, cy: 92, r: 42, fillet: 12 }] },
+    face: { type: 'rect', x: 100, y: 230, w: 312, h: 212, r: [70, 70, 64, 64] },
+    eyes: [{ cx: 196, cy: 318, w: 40, h: 76 }, { cx: 316, cy: 318, w: 40, h: 76 }],
+    mouth: { cx: 256, cy: 394, w: 76, h: 20 },
+    dot: { cx: 374, cy: 90, r: 25 }, notchDir: -56,
+    gear: [art(
+      { slot: 'shell', layers: [{ d: `${ellipse(94, 420, 10)} ${ellipse(418, 420, 10)}`, fill: '#0f4550' }] },
+      { slot: 'front', act: 'drop', drop: 138, pivot: [256, 180], layers: [
+        { d: 'M74,180 L438,180', stroke: '#23243a', strokeWidth: 26 },
+        { d: `${ellipse(196, 180, 52)} ${ellipse(316, 180, 52)}`, fill: '#c9efff', opacity: 0.72 },
+        { d: `${ellipse(196, 180, 52)} ${ellipse(316, 180, 52)}`, stroke: '#ffb84a', strokeWidth: 16 },
+        { d: 'M170,176 A28,28 0 0 1 190,154 M290,176 A28,28 0 0 1 310,154', stroke: '#ffffff', strokeWidth: 9 },
+      ] },
+    )],
+    palette: { shell: '#1c6f7f', face: '#ffe6ad', ink: '#17424d', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n10', no: 36, name: { en: 'Luna', zh: '月月' },
+    persona: { zh: '自己就是半个月亮，还养了一颗小行星。', en: 'Half a moon by itself, with a small planet for a pet.' },
+    quirk: { zh: '小行星一直绕着它飘，干活时飘得更远', en: 'The little planet drifts around it, further when busy' },
+    form: '圆月：深紫圆身露出一弯月牙，奶黄圆脸偏右；右上方浮着一颗带光环、会眨眼的迷你行星伴侣。',
+    shell: { type: 'rect', x: 40, y: 90, w: 382, h: 382, r: 191, notches: [{ cx: 116, cy: 138, r: 42, fillet: 12 }] },
+    face: { type: 'circle', cx: 256, cy: 302, r: 144 },
+    eyes: [{ cx: 208, cy: 290, w: 38, h: 84 }, { cx: 308, cy: 290, w: 54, h: 92 }],
+    mouth: { cx: 262, cy: 374, w: 58, h: 20 },
+    dot: { cx: 114, cy: 136, r: 25 }, notchDir: -128,
+    fit: { box: [26, 24, 500, 478] },
+    gear: [art(
+      { slot: 'shell', layers: [{ d: `${ellipse(76, 300, 13)} ${ellipse(96, 356, 8)} ${ellipse(250, 118, 10)}`, fill: '#5b44a8' }] },
+      { slot: 'front', act: 'float', pivot: [434, 104], layers: [
+        { d: ellipse(434, 104, 44), fill: '#ff9a78' },
+        { d: 'M396,122 C366,146 380,152 434,128 C492,102 506,82 472,86', stroke: '#ffd97a', strokeWidth: 11 },
+        { d: `${ellipse(420, 96, 5.5, 9)} ${ellipse(446, 96, 5.5, 9)}`, fill: '#3b2a78' }, { d: 'M428,110 Q433,115 438,110', stroke: '#3b2a78', strokeWidth: 5 },
+      ] },
+      { slot: 'back', act: 'twinkle', i: 1, fine: true, pivot: [340, 58], layers: [{ d: 'M340,38 C342,52 346,56 360,58 C346,60 342,64 340,78 C338,64 334,60 320,58 C334,56 338,52 340,38 Z', fill: '#ffc93c' }] },
+    )],
+    palette: { shell: '#43308f', face: '#ffeaa6', ink: '#3b2a78', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n11', no: 37, name: { en: 'Ace', zh: '酷盖' },
+    persona: { zh: '室内也戴墨镜。问就是“光线问题”。', en: 'Shades indoors, always. Blames the lighting.' },
+    quirk: { zh: '惊讶时墨镜滑到鼻尖，露出一双圆眼睛', en: 'Startle it and the shades slip, showing very round eyes' },
+    form: '墨镜酷哥：整个身体向右斜切的平行四边形，大黑墨镜横穿出脸板，歪嘴一笑，胸前一条金链子。',
+    shell: { type: 'poly', pts: [[126, 66, 74], [462, 66, 74], [414, 460, 74], [66, 460, 74]], notches: [{ cx: 206, cy: 76, r: 43, fillet: 12 }] },
+    face: { type: 'poly', pts: [[128, 158, 56], [424, 158, 56], [398, 390, 66], [102, 390, 66]] },
+    eyes: [{ cx: 200, cy: 250, w: 44, h: 72 }, { cx: 326, cy: 250, w: 44, h: 72 }],
+    mouth: { cx: 280, cy: 336, w: 74, h: 21 },
+    dot: { cx: 206, cy: 74, r: 25 }, notchDir: -90,
+    rig: { rest: { mRot: -9, mU2: 3, mL2: 3 } },
+    gear: [
+      art(
+        { slot: 'eyes', act: 'slip', drop: 66, pivot: [263, 246], layers: [
+          { d: 'M92,214 L446,214', stroke: '#1d1e2e', strokeWidth: 18 },
+          { d: 'M130,212 L256,212 L248,258 C240,306 150,306 140,258 Z M270,212 L398,212 L388,258 C378,306 288,306 278,258 Z', fill: '#1d1e2e', stroke: '#1d1e2e', strokeWidth: 12 },
+          { d: 'M160,268 L186,226 M302,268 L328,226', stroke: '#ffffff', strokeWidth: 11, opacity: 0.8 }, { d: 'M186,272 L206,240 M328,272 L348,240', stroke: '#ffffff', strokeWidth: 5, opacity: 0.6 },
+        ] },
+        { slot: 'shell', layers: [{ d: 'M120,410 C180,440 320,440 380,410', stroke: '#ffd23f', strokeWidth: 13 }, { d: ellipse(250, 438, 15), fill: '#ffd23f' }] },
+      ),
+    ],
+    palette: { shell: '#f0563b', face: '#ffe7cf', ink: '#33202a', dot: '#ffd23f' },
+  },
+  {
+    id: 'n12', no: 38, name: { en: 'Dozy', zh: '半半' },
+    persona: { zh: '永远处在“刚醒”和“快睡”的正中间。', en: 'Forever exactly halfway between just up and nearly asleep.' },
+    quirk: { zh: '睡帽尖一直晃；鼻涕泡一鼓一缩，笑起来就破了', en: 'The nightcap sways and a snooze bubble swells and shrinks' },
+    form: '半睡眯眯眼：矮胖布丁形身体，睡帽歪到一边挂着绒球，眼皮只睁一半，鼻尖吹着泡泡。',
+    shell: { type: 'rect', x: 48, y: 196, w: 416, h: 268, r: [150, 150, 96, 96], notches: [{ cx: 372, cy: 218, r: 40, fillet: 12 }] },
+    face: { type: 'rect', x: 88, y: 258, w: 336, h: 184, r: [82, 82, 76, 76] },
+    eyes: [{ cx: 192, cy: 340, w: 58, h: 76 }, { cx: 320, cy: 340, w: 58, h: 76 }],
+    mouth: { cx: 256, cy: 402, w: 34, h: 18 },
+    dot: { cx: 375, cy: 214, r: 24 }, notchDir: -62,
+    rig: { rest: { lLidTop: 0.5, rLidTop: 0.54, lLidTilt: -0.05, rLidTilt: -0.05 } },
+    fit: { box: [30, 42, 482, 476] },
+    gear: [art(
+      { slot: 'back', act: 'sway', pivot: [206, 200], layers: [
+        { d: 'M96,236 C112,120 196,40 286,64 C330,76 352,116 352,160 C330,132 302,122 286,130 C300,154 304,180 304,226 Z', fill: '#ffc94d' },
+        { d: 'M140,150 C164,112 196,88 228,78 C252,104 266,140 270,210 L214,206 C210,172 184,152 140,150 Z', fill: '#ffe49a' },
+        { d: ellipse(352, 168, 23), fill: '#ffffff' },
+      ] },
+      { slot: 'front', layers: [{ d: 'M98,228 C150,192 250,184 304,204', stroke: '#ffffff', strokeWidth: 34 }] },
+      { slot: 'mouth', act: 'puff', pivot: [30, -16], layers: [{ d: ellipse(52, -10, 26), fill: '#bfe3ff', opacity: 0.85 }, { d: ellipse(52, -10, 26), stroke: '#7fb8ea', strokeWidth: 4 }, { d: 'M38,-18 Q42,-27 50,-28', stroke: '#ffffff', strokeWidth: 6 }] },
+    )],
+    palette: { shell: '#7c8ce6', face: '#f3f1ff', ink: '#353c86', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n13', no: 39, name: { en: 'Stella', zh: '星仔' },
+    persona: { zh: '看什么都“哇——”。', en: 'Everything is a “whoa”.' },
+    quirk: { zh: '星星眼一直亮着；身边的小星星会一闪一闪', en: 'Stars in its eyes, and more of them twinkling around it' },
+    form: '胖五角星：圆润的星形剪影，圆脸上一对星星眼；信号点正好落在右上两个角之间的天然凹口里。',
+    shell: { type: 'poly', pts: ring(256, 276, 5, 262, 158, 62, 40) },
+    face: { type: 'circle', cx: 256, cy: 290, r: 128 },
+    eyes: [{ cx: 204, cy: 280, w: 76, h: 76, glyph: 'star' }, { cx: 308, cy: 280, w: 76, h: 76, glyph: 'star' }],
+    mouth: { cx: 256, cy: 356, w: 58, h: 19 },
+    dot: { cx: 368, cy: 124, r: 25 }, notchDir: -54,
+    rig: { rest: { mU1: 3, mU2: 3, mL1: 3, mL2: 3, blush: 0.4 }, arc: 0.95 },
+    fit: { box: [6, 26, 506, 498] },
+    gear: [art(
+      { slot: 'back', act: 'twinkle', i: 1, fine: true, pivot: [92, 116], layers: [{ d: 'M92,82 C96,106 102,112 126,116 C102,120 96,126 92,150 C88,126 82,120 58,116 C82,112 88,106 92,82 Z', fill: '#ff9a4a' }] },
+      { slot: 'back', act: 'twinkle', i: 2, fine: true, pivot: [450, 410], layers: [{ d: 'M450,384 C453,402 458,407 476,410 C458,413 453,418 450,436 C447,418 442,413 424,410 C442,407 447,402 450,384 Z', fill: '#ff9a4a' }] },
+    )],
+    palette: { shell: '#ffc22e', face: '#fff7dc', ink: '#d8432b', mouth: '#8a4a12', dot: '#5b6ee0' },
+  },
+  {
+    id: 'n14', no: 40, name: { en: 'Phew', zh: '汗汗' },
+    persona: { zh: '嘴上说“没问题没问题”，头巾已经湿了。', en: 'Says “no problem, no problem”. The headband is soaked.' },
+    quirk: { zh: '越忙，额角那滴汗滑得越快', en: 'The busier it gets, the faster that drop of sweat slides' },
+    form: '汗颜选手：上窄下宽的梯形身体，绑着写了红圆点的加油头带，尴尬波浪嘴，额角挂一滴大汗。',
+    shell: { type: 'poly', pts: [[132, 66, 86], [380, 66, 86], [446, 460, 92], [66, 460, 92]], notches: [{ cx: 182, cy: 74, r: 41, fillet: 12 }] },
+    face: { type: 'poly', pts: [[130, 214, 50], [382, 214, 50], [410, 434, 70], [102, 434, 70]] },
+    eyes: [{ cx: 196, cy: 312, w: 38, h: 48 }, { cx: 316, cy: 312, w: 38, h: 48 }],
+    mouth: { cx: 256, cy: 380, w: 92, h: 18, glyph: 'wavy' },
+    dot: { cx: 182, cy: 72, r: 24 }, notchDir: -90,
+    rig: { rest: { brow: 1, lBrowRot: -20, rBrowRot: -20, lBrowDy: -2, rBrowDy: -2 } },
+    fit: { box: [42, 44, 494, 474] },
+    gear: [art(
+      { slot: 'back', act: 'sway', pivot: [412, 172], layers: [{ d: 'M404,166 L470,130 L484,158 L416,180 Z M406,174 L476,196 L464,224 L404,190 Z', fill: '#ffffff', stroke: '#ffffff', strokeWidth: 8 }] },
+      { slot: 'shell', layers: [{ d: 'M60,172 L452,172', stroke: '#ffffff', strokeWidth: 46 }, { d: ellipse(262, 172, 17), fill: '#e8553c' }] },
+      { slot: 'front', act: 'sweat', pivot: [404, 254], layers: [{ d: 'M404,214 C416,240 430,254 430,272 A26,26 0 0 1 378,272 C378,254 392,240 404,214 Z', fill: '#69b8f2' }, { d: 'M392,272 Q393,284 402,287', stroke: '#e3f4ff', strokeWidth: 7 }] },
+    )],
+    palette: { shell: '#58b795', face: '#fffbef', ink: '#1f4d42', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n15', no: 41, name: { en: 'Pupu', zh: '噗噗' },
+    persona: { zh: '什么都没做错，但表情像做错了什么。', en: 'Did nothing wrong, looks as if it did.' },
+    quirk: { zh: '一思考，耷拉的耳朵就翘起来', en: 'The droopy ears lift when it thinks' },
+    form: '委屈小狗：两只大耳朵从头顶耷到腮边，泪汪汪的下垂眼和倒八眉；信号点挂在项圈上当狗牌。',
+    shell: { type: 'rect', x: 98, y: 56, w: 316, h: 372, r: [128, 128, 108, 108] },
+    face: { type: 'rect', x: 134, y: 126, w: 244, h: 226, r: [92, 92, 96, 96] },
+    eyes: [{ cx: 206, cy: 232, w: 54, h: 76 }, { cx: 306, cy: 232, w: 54, h: 76 }],
+    mouth: { cx: 256, cy: 304, w: 44, h: 17 },
+    dot: { cx: 256, cy: 434, r: 25 }, notchDir: 90,
+    rig: { rest: { shine: 1, lLidTop: 0.14, rLidTop: 0.14, lLidTilt: -0.3, rLidTilt: -0.3, brow: 1, lBrowRot: -20, rBrowRot: -20, mU1: -2.5, mU2: -2.5, mL1: -2.5, mL2: -2.5 }, arc: 0.95 },
+    fit: { box: [30, 36, 482, 500] },
+    gear: [art(
+      { slot: 'front', layers: [{ d: 'M106,386 C160,414 352,414 406,386', stroke: '#e14b4b', strokeWidth: 27 }] },
+      { slot: 'front', act: 'flopL', pivot: [146, 104], layers: [{ d: 'M172,64 C120,50 66,76 48,156 C36,216 46,288 86,290 C126,292 124,214 146,176 C164,146 196,112 172,64 Z', fill: '#8a5630' }] },
+      { slot: 'front', act: 'flopR', pivot: [366, 104], layers: [{ d: 'M340,64 C392,50 446,76 464,156 C476,216 466,288 426,290 C386,292 388,214 366,176 C348,146 316,112 340,64 Z', fill: '#8a5630' }] },
+    )],
+    palette: { shell: '#cf9360', face: '#fff0db', ink: '#43261a', dot: '#ffb020' },
+  },
+  {
+    id: 'n16', no: 42, name: { en: 'Scribble', zh: '涂涂' },
+    persona: { zh: '草稿比成品多十倍，都舍不得扔。', en: 'Ten drafts for every finished thing, and can’t bin any of them.' },
+    quirk: { zh: '铅笔一直咬在嘴里，干活时上下乱晃', en: 'Chews its pencil, and wags it hard while working' },
+    form: '咬铅笔的画家：红贝雷帽歪戴，嘴里横叼一支黄铅笔，两头都伸出脸外；蓝紫色方身，脸上蹭了一道颜料。',
+    shell: { type: 'rect', x: 76, y: 128, w: 360, h: 336, r: [92, 92, 92, 92], notches: [{ cx: 128, cy: 152, r: 41, fillet: 12 }] },
+    face: { type: 'rect', x: 112, y: 206, w: 290, h: 228, r: [80, 80, 80, 80] },
+    eyes: [{ cx: 200, cy: 298, w: 34, h: 72 }, { cx: 314, cy: 298, w: 46, h: 46 }],
+    mouth: { cx: 256, cy: 376, w: 76, h: 20 },
+    dot: { cx: 126, cy: 150, r: 25 }, notchDir: -122,
+    fit: { box: [42, 36, 474, 474] },
+    gear: [
+      { id: 'pencil' },
+      art(
+        { slot: 'plate', fine: true, layers: [{ d: 'M338,346 L368,334 M344,362 L376,350', stroke: '#ff9a78', strokeWidth: 9 }] },
+        { slot: 'front', act: 'sway', pivot: [310, 140], layers: [
+          { d: 'M322,70 L332,44', stroke: '#a83232', strokeWidth: 13 },
+          { d: 'M196,130 C196,72 288,50 358,64 C426,78 450,120 428,158 C392,178 214,172 196,130 Z', fill: '#e14b4b' },
+          { d: 'M232,146 C290,160 360,164 416,154 C416,170 408,176 396,178 C350,184 290,180 246,168 C236,164 232,156 232,146 Z', fill: '#a83232' },
+        ] },
+      ),
+    ],
+    palette: { shell: '#5a62d8', face: '#fff4e2', ink: '#2c2f6e', dot: '#ffb020' },
+  },
+  {
+    id: 'n17', no: 43, name: { en: 'Haru', zh: '阿春' },
+    persona: { zh: '急什么，先看看今天的云。', en: 'What’s the rush. Look at the clouds first.' },
+    quirk: { zh: '嘴里那根草随风摇；思考时会翘起来', en: 'The stalk of grass sways, and tips up when it thinks' },
+    form: '叼草的田园派：宽檐草帽系珊瑚色帽带，嘴角斜叼一根麦穗；抹茶绿圆身，信号点别在帽檐上。',
+    shell: { type: 'rect', x: 92, y: 168, w: 328, h: 296, r: [96, 96, 120, 120] },
+    face: { type: 'rect', x: 122, y: 218, w: 268, h: 218, r: [60, 60, 100, 100] },
+    eyes: [{ cx: 200, cy: 312, w: 24, h: 56, rot: 90 }, { cx: 312, cy: 312, w: 24, h: 56, rot: 90 }],
+    mouth: { cx: 262, cy: 376, w: 64, h: 19 },
+    dot: { cx: 116, cy: 146, r: 24 }, notchDir: -90,
+    rig: { arc: 1.3 },
+    fit: { box: [24, 40, 488, 474] },
+    gear: [
+      { id: 'grass' },
+      art({ slot: 'front', layers: [
+        { d: 'M162,180 C154,90 196,58 256,58 C316,58 358,90 350,180 Z', fill: '#f3d287' },
+        { d: 'M160,146 C220,168 292,168 352,146 L353,186 L159,186 Z', fill: '#fe6a4a' },
+        { d: 'M36,190 C86,152 426,152 476,190 C484,214 370,232 256,232 C142,232 28,214 36,190 Z', fill: '#e6bd66' },
+        { d: 'M88,204 C190,186 322,186 424,204', stroke: '#c9973c', strokeWidth: 6 },
+      ] }),
+    ],
+    palette: { shell: '#7fb05f', face: '#fff6d9', ink: '#33502a', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n18', no: 44, name: { en: 'Bit', zh: '像素' },
+    persona: { zh: '分辨率不高，但每一格都很认真。', en: 'Low resolution, but every pixel means it.' },
+    quirk: { zh: '光标一直在闪，等你下一条指令', en: 'A cursor keeps blinking, waiting for the next line' },
+    form: '像素复古机：轮廓是一阶一阶的锯齿台阶，液晶绿屏幕脸上一对像素方块眼；信号点落在左上的方形缺口里。',
+    shell: { type: 'poly', pts: [
+      [104, 104, 5], [136, 104, 5], [136, 72, 5], [136, 72, 0], [146, 72, 5], [146, 118, 16], [230, 118, 16], [230, 72, 5], [376, 72, 5], [376, 104, 5], [408, 104, 5], [408, 136, 5], [440, 136, 5], [440, 400, 5], [408, 400, 5], [408, 432, 5], [376, 432, 5], [376, 464, 5],
+      [136, 464, 5], [136, 432, 5], [104, 432, 5], [104, 400, 5], [72, 400, 5], [72, 136, 5], [104, 136, 5],
+    ] },
+    face: { type: 'poly', pts: [[136, 176, 4], [376, 176, 4], [376, 200, 4], [400, 200, 4], [400, 376, 4], [376, 376, 4], [376, 400, 4], [136, 400, 4], [136, 376, 4], [112, 376, 4], [112, 200, 4], [136, 200, 4]] },
+    eyes: [{ cx: 196, cy: 272, w: 66, h: 66, glyph: 'pixel' }, { cx: 316, cy: 272, w: 66, h: 66, glyph: 'pixel' }],
+    mouth: { cx: 256, cy: 346, w: 76, h: 20 },
+    dot: { cx: 188, cy: 78, r: 25 }, notchDir: -90,
+    gear: [art(
+      { slot: 'plate', fine: true, layers: [{ d: 'M112,226 L400,226 M112,260 L400,260 M112,294 L400,294 M112,328 L400,328 M112,362 L400,362', stroke: '#8fdc9d', strokeWidth: 5 }] },
+      { slot: 'plate', act: 'caret', layers: [{ d: 'M336,372 L366,372 L366,384 L336,384 Z', fill: '#241c7a' }] },
+      { slot: 'shell', fine: true, layers: [{ d: 'M280,96 L360,96 M168,432 L200,432 M216,432 L248,432', stroke: '#8d84ff', strokeWidth: 10 }] },
+    )],
+    palette: { shell: '#4a3fd0', face: '#b6f5bf', ink: '#241c7a', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n19', no: 45, name: { en: 'Latte', zh: '拿铁' },
+    persona: { zh: '早上不冒气之前，请不要跟它谈需求。', en: 'No requirements before it steams, please.' },
+    quirk: { zh: '热气一直飘，忙起来冒得更凶', en: 'Always steaming, harder when it’s busy' },
+    form: '咖啡杯：右侧一只圆把手，杯口盛着深色咖啡和一颗拉花爱心，热气往上飘；信号点浮在杯沿上。',
+    shell: { type: 'poly', pts: [[70, 162, 26], [400, 162, 26], [382, 466, 88], [88, 466, 88]] },
+    face: { type: 'rect', x: 108, y: 226, w: 254, h: 208, r: [58, 58, 78, 78] },
+    eyes: [{ cx: 184, cy: 314, w: 36, h: 80 }, { cx: 286, cy: 314, w: 52, h: 88 }],
+    mouth: { cx: 236, cy: 388, w: 54, h: 19 },
+    dot: { cx: 112, cy: 140, r: 24 }, notchDir: -90,
+    fit: { box: [44, 46, 500, 478] },
+    gear: [art(
+      { slot: 'back', layers: [{ d: 'M392,222 C500,204 500,392 384,376', stroke: '#e6d5b8', strokeWidth: 38 }] },
+      { slot: 'front', layers: [{ d: ellipse(235, 166, 170, 36), fill: '#e6d5b8' }, { d: ellipse(235, 167, 148, 25), fill: '#7a4a30' }, { d: 'M272,184 C250,176 244,168 250,161 C256,155 268,157 272,163 C276,157 288,155 294,161 C300,168 294,176 272,184 Z', fill: '#ffe9cb' }] },
+      ...puffs(214, 122, '#c5b9ab', 32),
+    )],
+    palette: { shell: '#fbf0dc', face: '#8a5638', ink: '#fff0d6', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n20', no: 46, name: { en: 'Boo', zh: '飘飘' },
+    persona: { zh: '想吓你一跳，又怕真的吓到你。', en: 'Wants to scare you, worries it might actually work.' },
+    quirk: { zh: '永远离地三寸，飘上飘下', en: 'Hovers just off the ground, up and down, always' },
+    form: '小幽灵：圆拱头顶、波浪裙摆，两只小短手；深紫脸板上是空心猫头鹰圆眼，信号点在左上缺口。',
+    shell: { type: 'poly', pts: [[92, 60, 160], [420, 60, 160], [420, 476, 34], [365, 420, 28], [311, 476, 38], [256, 420, 28], [201, 476, 38], [147, 420, 28], [92, 476, 34]], notches: [{ cx: 158, cy: 98, r: 40, fillet: 12 }] },
+    face: { type: 'rect', x: 130, y: 156, w: 252, h: 212, r: [98, 98, 96, 96] },
+    eyes: [{ cx: 204, cy: 250, w: 76, h: 76, glyph: 'ring' }, { cx: 308, cy: 250, w: 76, h: 76, glyph: 'ring' }],
+    mouth: { cx: 256, cy: 326, w: 26, h: 24 },
+    dot: { cx: 156, cy: 94, r: 24 }, notchDir: -125, hover: 12,
+    fit: { box: [36, 40, 476, 484] },
+    gear: [art(
+      { slot: 'back', act: 'wag', pivot: [104, 300], layers: [{ d: 'M104,300 L58,274', stroke: '#d8d2ff', strokeWidth: 42 }] },
+      { slot: 'back', act: 'wag', i: 1, pivot: [408, 300], layers: [{ d: 'M408,300 L454,274', stroke: '#d8d2ff', strokeWidth: 42 }] },
+    )],
+    palette: { shell: '#e6e1ff', face: '#453a86', ink: '#f2efff', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n21', no: 47, name: { en: 'Toasty', zh: '吐司' },
+    persona: { zh: '外酥内软，两面都很好说话。', en: 'Crisp outside, soft inside, easy to talk to on both sides.' },
+    quirk: { zh: '头上的黄油一点点往下化', en: 'The pat of butter on its head slowly melts' },
+    form: '切片吐司：上宽下窄的面包轮廓，焦糖色吐司边，脸就是整片面包芯；额头一块正在融化的黄油，右上被咬了一口。',
+    shell: { type: 'poly', pts: [[62, 72, 84], [450, 72, 84], [450, 236, 60], [416, 262, 24], [416, 462, 44], [96, 462, 44], [96, 262, 24], [62, 236, 60]], notches: [{ cx: 400, cy: 96, r: 46, fillet: 10 }] },
+    face: { type: 'poly', pts: [[96, 112, 58], [330, 112, 40], [368, 172, 40], [416, 196, 30], [416, 222, 30], [384, 250, 24], [384, 430, 30], [128, 430, 30], [128, 250, 24], [96, 222, 40]] },
+    eyes: [{ cx: 200, cy: 286, w: 48, h: 62 }, { cx: 312, cy: 286, w: 48, h: 62 }],
+    mouth: { cx: 256, cy: 366, w: 58, h: 20 },
+    dot: { cx: 404, cy: 92, r: 25 }, notchDir: -45,
+    fit: { size: 0.92, dy: 10 },
+    rig: { rest: { blush: 0.7 } },
+    gear: [art(
+      { slot: 'front', act: 'melt', pivot: [210, 110], layers: [
+        { d: 'M150,128 C140,206 178,204 180,182 C184,166 196,170 198,188 C202,214 232,208 232,180 C234,164 250,166 258,176 C274,192 286,170 276,128 Z', fill: '#ffe066' },
+        { d: 'M158,92 L262,84 L276,138 L148,146 Z', fill: '#fff0a0', stroke: '#fff0a0', strokeWidth: 14 },
+        { d: 'M170,100 L214,97', stroke: '#ffffff', strokeWidth: 10 },
+      ] },
+    )],
+    palette: { shell: '#c27a3a', face: '#ffe9bd', ink: '#6a3b18', dot: '#e8425a' },
+  },
+  {
+    id: 'n22', no: 48, name: { en: 'Cumulo', zh: '云朵' },
+    persona: { zh: '心情预报：多云转晴。', en: 'Mood forecast: cloudy, turning sunny.' },
+    quirk: { zh: '一开工就下小雨；想到点子时太阳会变大', en: 'Drizzles while it works; the sun swells when it has an idea' },
+    form: '一团云：八瓣蓬松轮廓，身后探出半个小太阳；白脸上一对大圆眼，工作时脚下会下雨。',
+    shell: { type: 'poly', pts: cloud([[122, 352, 88], [204, 252, 100], [322, 240, 108], [398, 340, 98], [256, 366, 90]], 256, 320) },
+    face: { type: 'rect', x: 120, y: 208, w: 284, h: 212, r: [96, 96, 92, 92] },
+    eyes: [{ cx: 206, cy: 298, w: 50, h: 58 }, { cx: 318, cy: 298, w: 50, h: 58 }],
+    mouth: { cx: 262, cy: 366, w: 56, h: 19 },
+    dot: { cx: 70, cy: 236, r: 24 }, notchDir: -140, hover: 6,
+    rig: { rest: { shine: 1, mU1: 2.5, mU2: 2.5, mL1: 2.5, mL2: 2.5 } },
+    fit: { box: [24, 34, 500, 480] },
+    gear: [art(
+      { slot: 'back', act: 'glow', pivot: [408, 122], layers: [{ d: ellipse(408, 122, 84), fill: '#ffe08a', opacity: 0.55 }] },
+      { slot: 'back', layers: [{ d: ellipse(408, 122, 60), fill: '#ffb72e' }] },
+      ...[0, 1, 2].map((i): GearPart => ({ slot: 'back', act: 'rain', i, fine: true, layers: [{ d: `M${168 + i * 88},448 L${160 + i * 88},472`, stroke: '#4a90e0', strokeWidth: 12 }] })),
+    )],
+    palette: { shell: '#a9d3f8', face: '#ffffff', ink: '#2b4a7c', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n23', no: 49, name: { en: 'Telly', zh: '电电' },
+    persona: { zh: '只有三个台，每个台都是它自己。', en: 'Gets three channels, all of them itself.' },
+    quirk: { zh: '天线转来转去找信号；屏幕上有扫描线', en: 'Swings its aerial around for a signal' },
+    form: '老式电视：横宽莓红机身、薄荷荧光屏脸、右侧两颗旋钮，头顶 V 字天线，信号点就是右边那根的天线头；两只小短脚。',
+    shell: { type: 'rect', x: 44, y: 158, w: 424, h: 276, r: 68 },
+    face: { type: 'rect', x: 74, y: 188, w: 294, h: 216, r: 54 },
+    eyes: [{ cx: 168, cy: 278, w: 36, h: 72 }, { cx: 274, cy: 278, w: 36, h: 72 }],
+    mouth: { cx: 221, cy: 352, w: 66, h: 19 },
+    dot: { cx: 366, cy: 62, r: 24 }, notchDir: -90,
+    fit: { box: [30, 20, 482, 476] },
+    gear: [art(
+      { slot: 'back', layers: [{ d: 'M258,164 L366,62', stroke: '#6b4a78', strokeWidth: 14 }, { d: 'M130,430 L112,464 M382,430 L400,464', stroke: '#6b4a78', strokeWidth: 24 }] },
+      { slot: 'back', act: 'whirl', pivot: [250, 166], layers: [{ d: 'M250,166 L156,66', stroke: '#6b4a78', strokeWidth: 14 }, { d: ellipse(156, 66, 17), fill: '#6b4a78' }] },
+      { slot: 'shell', layers: [{ d: `${ellipse(420, 230, 21)} ${ellipse(420, 292, 21)}`, fill: '#fff3f7' }, { d: 'M420,216 L420,230 M409,300 L420,292', stroke: '#6b4a78', strokeWidth: 8 }, { d: 'M402,346 L438,346 M402,364 L438,364 M402,382 L438,382', stroke: '#8f2049', strokeWidth: 7 }] },
+      { slot: 'plate', fine: true, layers: [{ d: 'M74,212 L368,212 M74,240 L368,240 M74,268 L368,268 M74,296 L368,296 M74,324 L368,324 M74,352 L368,352 M74,380 L368,380', stroke: '#aeeadc', strokeWidth: 6 }] },
+    )],
+    palette: { shell: '#c93a6c', face: '#c9f7ec', ink: '#472347', dot: '#ffb020' },
+  },
+  {
+    id: 'n24', no: 50, name: { en: 'Gumi', zh: '泡泡糖' },
+    persona: { zh: '憋着一个大的。', en: 'Working up to a really big one.' },
+    quirk: { zh: '想得越久，泡泡吹得越大；一笑就瘪了', en: 'The longer it thinks, the bigger the bubble; laughing deflates it' },
+    form: '丸子头女孩：头顶两颗丸子夹着正中信号点，青绿菱形圆身，嘴里吹着一个粉色大泡泡。',
+    shell: { type: 'poly', pts: [[256, 78, 150], [462, 292, 118], [256, 492, 150], [50, 292, 118]], notches: [{ cx: 256, cy: 118, r: 40, fillet: 12 }] },
+    face: { type: 'rect', x: 122, y: 184, w: 268, h: 218, r: [96, 96, 100, 100] },
+    eyes: [{ cx: 196, cy: 276, w: 36, h: 68 }, { cx: 316, cy: 276, w: 36, h: 68 }],
+    rig: { feat: 0.85 },
+    mouth: { cx: 256, cy: 328, w: 44, h: 20 },
+    dot: { cx: 256, cy: 114, r: 24 }, notchDir: -90,
+    fit: { box: [40, 48, 472, 470] },
+    gear: [
+      art(
+        { slot: 'back', act: 'earL', pivot: [150, 156], layers: [{ d: ellipse(128, 128, 60), fill: '#1f8f86' }, { d: 'M100,120 C108,98 128,92 144,100', stroke: '#6fdccb', strokeWidth: 9 }] },
+        { slot: 'back', act: 'earR', pivot: [362, 156], layers: [{ d: ellipse(384, 128, 60), fill: '#1f8f86' }, { d: 'M356,120 C364,98 384,92 400,100', stroke: '#6fdccb', strokeWidth: 9 }] },
+        { slot: 'eyes', fine: true, layers: [{ d: 'M184,246 L162,232 M180,262 L154,256 M328,246 L350,232 M332,262 L358,256', stroke: '#1d4f4c', strokeWidth: 9 }] },
+      ),
+      { id: 'gum', tone: '#ff86b4' },
+    ],
+    palette: { shell: '#35b8a8', face: '#fff1ee', ink: '#1d4f4c', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n25', no: 51, name: { en: 'Bulby', zh: '灯灯' },
+    persona: { zh: '灵感来的时候，整个房间都知道。', en: 'When it has an idea, the whole room knows.' },
+    quirk: { zh: '一思考就发亮，光圈越来越大', en: 'Lights up when it thinks' },
+    form: '灯泡：大圆脑袋向下收成灯颈，底下是灰色螺口；身后一圈光晕，信号点在左上。',
+    shell: { type: 'poly', pts: [[92, 48, 158], [420, 48, 158], [420, 268, 110], [336, 372, 40], [326, 432, 14], [186, 432, 14], [176, 372, 40], [92, 268, 110]], notches: [{ cx: 154, cy: 92, r: 39, fillet: 12 }] },
+    face: { type: 'circle', cx: 268, cy: 232, r: 116 },
+    eyes: [{ cx: 220, cy: 220, w: 36, h: 68 }, { cx: 316, cy: 220, w: 36, h: 68 }],
+    mouth: { cx: 268, cy: 292, w: 50, h: 19 },
+    dot: { cx: 152, cy: 88, r: 24 }, notchDir: -126,
+    fit: { box: [36, 18, 476, 502] },
+    gear: [art(
+      { slot: 'back', act: 'glow', pivot: [256, 210], layers: [{ d: ellipse(256, 210, 206), fill: '#ffe27a', opacity: 0.42 }] },
+      { slot: 'back', layers: [{ d: box(192, 412, 128, 78, 22), fill: '#8c8fa8' }, { d: 'M228,494 L284,494', stroke: '#55586f', strokeWidth: 15 }] },
+      { slot: 'front', layers: [{ d: 'M194,440 L318,432 M196,464 L316,456', stroke: '#c6c8d8', strokeWidth: 10 }] },
+    )],
+    palette: { shell: '#ffcb2b', face: '#fffbe2', ink: '#5f430c', dot: '#fe6a4a' },
+  },
+  {
+    id: 'n26', no: 52, name: { en: 'Fishy', zh: '缸缸' },
+    persona: { zh: '记忆只有七秒，所以每次见你都很高兴。', en: 'Seven-second memory, so it’s delighted to meet you every time.' },
+    quirk: { zh: '脑门上的小金鱼一直游来游去，忙时游得飞快', en: 'A goldfish swims across its forehead, faster when busy' },
+    form: '金鱼缸：敞口圆底玻璃缸，额头那一截是水，一条小金鱼在里面来回游；信号点搭在缸沿左边。',
+    shell: { type: 'poly', pts: [[92, 72, 26], [420, 72, 26], [462, 210, 90], [452, 476, 150], [60, 476, 150], [50, 210, 90]], notches: [{ cx: 150, cy: 80, r: 41, fillet: 10 }] },
+    face: { type: 'rect', x: 106, y: 246, w: 300, h: 194, r: [82, 82, 94, 94] },
+    eyes: [{ cx: 198, cy: 326, w: 48, h: 56 }, { cx: 314, cy: 326, w: 48, h: 56 }],
+    mouth: { cx: 256, cy: 388, w: 30, h: 26 },
+    dot: { cx: 150, cy: 78, r: 25 }, notchDir: -90,
+    rig: { rest: { shine: 1 }, mouthW: 1.3 },
+    gear: [art(
+      { slot: 'shell', layers: [
+        { d: 'M40,150 C76,134 112,134 148,150 C184,166 220,166 256,150 C292,134 328,134 364,150 C400,166 436,166 480,150 L480,480 L40,480 Z', fill: '#56b4e6' },
+        { d: 'M80,452 L78,480 L440,480 L436,452 C330,440 190,440 80,452 Z', fill: '#f3d9a0' },
+      ] },
+      { slot: 'shell', act: 'swim', pivot: [262, 206], layers: [
+        { d: 'M298,206 C286,180 244,178 222,206 C244,234 286,232 298,206 Z', fill: '#ff7a3d' }, { d: 'M228,206 L192,184 Q200,206 192,228 Z', fill: '#ff9d5c', stroke: '#ff9d5c', strokeWidth: 6 }, { d: ellipse(280, 200, 5), fill: '#23243a' },
+      ] },
+      ...[0, 1].map((i): GearPart => ({ slot: 'shell', act: 'steam', i, fine: true, pivot: [424 - i * 340, 250], layers: [{ d: ellipse(424 - i * 340, 262, 9), stroke: '#ffffff', strokeWidth: 5 }] })),
+    )],
+    palette: { shell: '#d9f0fb', face: '#f7fdff', ink: '#1c4f73', dot: '#fe6a4a', track: '#2d3272' },
+  },
+]
+
+export const SECOND_WAVE = SPECS.map((s) => buildCharacter(s))

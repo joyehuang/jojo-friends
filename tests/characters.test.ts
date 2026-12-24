@@ -2,11 +2,12 @@
 // Family-wide contract: every character, every emotion, every status.
 // Run one character while authoring:  CHAR=o07 pnpm exec vitest run tests/characters.test.ts
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { describe, expect, it } from 'vitest'
-import { AvatarStatic, CHARACTER_LIST, EMOTION_IDS, EMOTION_LIST, STATUS_IDS, type Character } from '../src/library'
+import { AvatarStatic, CHARACTER_LIST, EMOTION_IDS, STATUS_IDS, type Character } from '../src/library'
+import { FIRST_WAVE } from '../src/library/characters'
 import { discOutside, rotateShape, buildShape } from '../src/library/shapes'
 import type { StatusId } from '../src/library/status'
 import { plateViolations, statusViolations, tearViolations } from './helpers/geo'
@@ -15,28 +16,27 @@ const ONLY = process.env.CHAR?.split(',')
 const LIST = ONLY ? CHARACTER_LIST.filter((c) => ONLY.includes(c.id)) : CHARACTER_LIST
 
 describe('catalogue', () => {
-  it.skipIf(!!ONLY)('has 26 characters with unique stable ids, numbers and names', () => {
-    expect(CHARACTER_LIST.length).toBe(26)
+  it.skipIf(!!ONLY)('has unique stable ids, consecutive numbers and unique names', () => {
     const uniq = (xs: unknown[]) => new Set(xs).size === xs.length
     expect(uniq(CHARACTER_LIST.map((c) => c.id))).toBe(true)
-    expect(CHARACTER_LIST.map((c) => c.no)).toEqual(Array.from({ length: 26 }, (_, i) => i + 1))
+    expect(CHARACTER_LIST.map((c) => c.no)).toEqual(CHARACTER_LIST.map((_, i) => i + 1))
     expect(uniq(CHARACTER_LIST.map((c) => c.name.en.toLowerCase()))).toBe(true)
     expect(uniq(CHARACTER_LIST.map((c) => c.name.zh))).toBe(true)
     for (const c of CHARACTER_LIST) expect(c.id).toMatch(/^[a-z][a-z0-9-]*$/)
     expect(CHARACTER_LIST[0].id).toBe('jojo')
   })
 
-  it.skipIf(!!ONLY)('maps one-to-one onto the 26 authorised sources (hero + h-family 02–06 + options 01–20)', () => {
+  it.skipIf(!!ONLY)('the first wave maps one-to-one onto the 26 authorised sources (hero + h-family 02–06 + options 01–20)', () => {
     const want = ['reference/hero-h.png', ...['02', '03', '04', '05', '06'].map((n) => `reference/h-family/${n}.png`),
       ...Array.from({ length: 20 }, (_, i) => `reference/options-20/${String(i + 1).padStart(2, '0')}.png`)]
-    expect(CHARACTER_LIST.map((c) => c.source.file).sort()).toEqual(want.sort())
+    expect(CHARACTER_LIST.flatMap((c) => c.source?.file ?? []).sort()).toEqual(want.sort())
+    expect(FIRST_WAVE.every((c) => c.source)).toBe(true)
   })
 
   for (const ch of LIST) {
-    it(`${ch.id}: source file exists, hash recorded, persona and form written`, () => {
-      expect(existsSync(ch.source.file)).toBe(true)
-      const h = createHash('sha256').update(readFileSync(ch.source.file)).digest('hex')
-      expect(ch.source.sha256, `${ch.id} sha256 of the public copy`).toBe(h)
+    it(`${ch.id}: persona and form written; a source, where there is one, matches its recorded hash`, () => {
+      if (ch.source) expect(createHash('sha256').update(readFileSync(ch.source.file)).digest('hex')).toBe(ch.source.sha256)
+      else expect(ch.spec.quirk?.zh.length, 'a small habit in words').toBeGreaterThan(6)
       expect(ch.persona.zh.length).toBeGreaterThan(6)
       expect(ch.persona.en.length).toBeGreaterThan(10)
       expect(ch.form.length).toBeGreaterThan(10)
@@ -145,10 +145,6 @@ describe('status never changes the face; the face never hides the status', () =>
       }
     })
   }
-})
-
-it.skipIf(!!ONLY)('covers 26 × 16 × 6 combinations', () => {
-  expect(CHARACTER_LIST.length * EMOTION_LIST.length * STATUS_IDS.length).toBe(26 * 16 * 6)
 })
 
 describe('solved placement cache', () => {

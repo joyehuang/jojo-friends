@@ -25,6 +25,7 @@ import { O17 } from './o17'
 import { O18 } from './o18'
 import { O19 } from './o19'
 import { O20 } from './o20'
+import { SECOND_WAVE } from './second-wave'
 
 /**
  * The registry: every character in catalogue order. Ids are stable machine
@@ -32,7 +33,11 @@ import { O20 } from './o20'
  */
 export const CHARACTER_LIST: readonly Character[] = [
   JOJO, H02, H03, H04, H05, H06, O01, O02, O03, O04, O05, O06, O07, O08, O09, O10, O11, O12, O13, O14, O15, O16, O17, O18, O19, O20,
+  ...SECOND_WAVE,
 ]
+
+/** The first 26: what a name can resolve to in the avatar engine's frozen first generation. */
+export const FIRST_WAVE: readonly Character[] = CHARACTER_LIST.slice(0, CHARACTER_LIST.length - SECOND_WAVE.length)
 
 export const CHARACTERS: Readonly<Record<string, Character>> = Object.fromEntries(CHARACTER_LIST.map((c) => [c.id, c]))
 
@@ -48,4 +53,4 @@ export function getCharacter(id: string): Character | undefined {
   return isCharacterId(id) ? CHARACTERS[id] : undefined
 }
 
-export { JOJO }
+export { JOJO, SECOND_WAVE }

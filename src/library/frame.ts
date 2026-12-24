@@ -1,8 +1,9 @@
 import type { Character } from './character'
 import { JOJO } from './characters/jojo'
+import { gearAttrs, GEAR_STILL, type GearClock } from './gear'
 import { COLORS } from './geometry'
 import { clamp, type Pose } from './pose'
-import { rigPose } from './rig'
+import { eyeKept, mouthKept, rigPose } from './rig'
 import { badgeShift, dotScale, signalFrame } from './signals'
 
 /**
@@ -41,12 +42,14 @@ export interface Fx {
   check: number
   checkDraw: number
   spark: number
+  /** what the character's gear is up to */
+  gear: GearClock
 }
 
 export const FX_STATIC: Fx = {
   dropL: 0.52, dropR: 0.3, flow: 0, burst: 0.5, z: 0.45,
   ringGrow: 0, ring: 0, mark: 0, sigY: 0, sigX: 0, sigS: 1, sigGlow: 0,
-  gauge: 0, gaugeTail: 0, gaugeHead: 0, bubble: 0, bubbleS: 1, ask: 0, check: 0, checkDraw: 1, spark: 0,
+  gauge: 0, gaugeTail: 0, gaugeHead: 0, bubble: 0, bubbleS: 1, ask: 0, check: 0, checkDraw: 1, spark: 0, gear: GEAR_STILL,
 }
 
 export interface FrameOptions {
@@ -83,6 +86,8 @@ export const CONFETTI_TONE = [0, 1, 2, 3, 0, 1, 2, 3, 3] as const
 
 const TEAR_DROP = 'M0,-36 C10,-18 22,-5 22,10 A22,22 0 0 1 -22,10 C-22,-5 -10,-18 0,-36 Z'
 export const TEAR_PATH = TEAR_DROP
+
+const f3 = (n: number) => String(Math.round(n * 1e4) / 1e4)
 
 interface EyeGeo {
   d: string
@@ -213,6 +218,7 @@ export function framePose(pose: Pose, fx: Fx, opts: FrameOptions): Frame {
       `translate(${-PIVOT.x},${-PIVOT.y})`,
   }
   const lift = Math.max(0, -p.ty)
+  if (ch.hover) out.body.transform = `translate(0,${f(ch.hover * Math.sin((fx.gear.t / 3.6) * Math.PI * 2))}) ${out.body.transform}`
   out.shadow = {
     transform: `translate(${f(ch.shadowOffset.x + p.tx * 0.6)},${ch.shadowOffset.y})`,
     opacity: f(opts.shadow ? 0.1 * (1 - Math.min(0.7, lift / (140 * kb))) : 0),
@@ -234,6 +240,16 @@ export function framePose(pose: Pose, fx: Fx, opts: FrameOptions): Frame {
   out.eyeRPath = R.path
   out.lidR = R.clip
   out.shineR = R.shine
+  for (const [s, base, g] of [['l', ch.eyeL, L], ['r', ch.eyeR, R]] as const) {
+    if (!base.glyph) continue
+    const S = s === 'l' ? 'L' : 'R'
+    const own = eyeKept(pose, s)
+    const on = clamp((own - 0.4) * 5, 0, 1)
+    const k = (Number(g.path['stroke-width']) / 2 / 100) * (0.4 + 0.6 * own)
+    out[`eye${S}Glyph`] = { transform: `scale(${f3(k)})`, opacity: f(on) }
+    out[`eye${S}Path`] = { ...g.path, opacity: f(1 - on) }
+    out[`shine${S}`] = { ...g.shine, opacity: '0' }
+  }
 
   const browOn = opts.brows && !opts.small ? clamp(p.brow, 0, 1) : 0
   const BL = ch.browL, BR = ch.browR
@@ -249,6 +265,13 @@ export function framePose(pose: Pose, fx: Fx, opts: FrameOptions): Frame {
   const md = mouthPath(p)
   out.mouthPath = { d: md, 'stroke-width': f(mThick) }
   out.mouthClip = { d: md }
+  if (ch.mouth.glyph) {
+    const on = clamp((mouthKept(pose) - 0.3) * 5, 0, 1)
+    out.mouthPath.opacity = f(1 - on)
+    // a stroke in a ±100 box: undo the scale so it stays as thick as the bar it replaces
+    const k = (p.mW + mThick) / 200
+    out.mouthGlyph = { transform: `scale(${f3(k)})`, 'stroke-width': f((mThick * 0.72) / k), opacity: f(on) }
+  }
   const upMid = 0.375 * (p.mU1 + p.mU2)
   const loMid = 0.375 * (p.mL1 + p.mL2)
   const gap = Math.max(0, loMid - upMid)
@@ -258,6 +281,14 @@ export function framePose(pose: Pose, fx: Fx, opts: FrameOptions): Frame {
     rx: f(Math.max(1, p.mW * 0.3)),
     ry: f(Math.max(1, gap * 0.42)),
     opacity: f(gap > 14 * kf ? clamp(p.tongue, 0, 1) : 0),
+  }
+
+  if (ch.gear) {
+    out.gearEyes = { transform: `translate(${f(fX + eX)},${f(fY + eY)})` }
+    out.gearMouth = { transform: `translate(${f(ch.mouth.cx + p.mDx + mX + fX)},${f(ch.mouth.cy + p.mDy + mY + fY)}) rotate(${f(p.mRot)})` }
+    ch.gear.forEach((g, i) => {
+      if (g.act) out[`gear${i}`] = gearAttrs(g, fx.gear, pose)
+    })
   }
 
   // blush grows rather than fades: coral at low alpha over mint turns grey

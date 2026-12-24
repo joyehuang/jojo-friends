@@ -21,7 +21,11 @@ export interface IdentityResult {
   mean: number
 }
 
-export function sourceFrameSvg(ch: Character, size: number) {
+/** a character that was redrawn from a bitmap */
+export type Sourced = Character & { source: NonNullable<Character['source']> }
+export const SOURCED = CHARACTER_LIST.filter((c): c is Sourced => c.source !== undefined)
+
+export function sourceFrameSvg(ch: Sourced, size: number) {
   const s = ch.fit.s
   const vb = `${ch.fit.tx} ${ch.fit.ty} ${ch.source.size * s} ${ch.source.size * s}`
   const svg = renderSvg({ character: ch, emotion: 'calm', size: 900, flat: true, shadow: false, brows: false, framing: 'full', xmlDeclaration: false, decorative: true })
@@ -30,7 +34,7 @@ export function sourceFrameSvg(ch: Character, size: number) {
     .replace(/ width="900" height="900"/, ` width="${size}" height="${size}"`)
 }
 
-export async function identity(ch: Character, outDir?: string): Promise<IdentityResult> {
+export async function identity(ch: Sourced, outDir?: string): Promise<IdentityResult> {
   const file = ch.source.file
   const m = await measure(file)
   const src = await loadRgb(file)
@@ -119,7 +123,7 @@ if (process.argv[1]?.endsWith('identity.tsx')) {
   const oi = args.indexOf('--out')
   const out = oi >= 0 ? args[oi + 1] : 'out/identity'
   const ids = args.filter((a, i) => !a.startsWith('--') && (oi < 0 || i !== oi + 1))
-  const list = ids.length ? CHARACTER_LIST.filter((c) => ids.includes(c.id)) : CHARACTER_LIST
+  const list = ids.length ? SOURCED.filter((c) => ids.includes(c.id)) : SOURCED
   ;(async () => {
     const all: IdentityResult[] = []
     for (const ch of list) {

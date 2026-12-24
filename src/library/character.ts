@@ -14,6 +14,8 @@
  */
 import { SOLVED } from './characters/solved.generated'
 import { EMOTION_LIST } from './emotions'
+import { dress, type EyeGlyph, type GearDesc, type GearPart, type MouthGlyph } from './gear'
+import type { PoseDelta } from './pose'
 import {
   buildShape, discInside, discOutside, pointInPoly, rotateShape, transformShape,
   type Affine, type Built, type Pt, type ShapeDesc,
@@ -30,6 +32,8 @@ export interface EyeDesc {
   w: number
   h: number
   rot?: number
+  /** draw this shape instead of the capsule while the eye keeps its own form */
+  glyph?: EyeGlyph
 }
 
 /** Mouth capsule at rest; `w === h` is a round dot mouth. `rot`: tilt in the world (deg, + = clockwise), default level. */
@@ -39,6 +43,8 @@ export interface MouthDesc {
   w: number
   h: number
   rot?: number
+  /** a resting mouth that is not a bar */
+  glyph?: MouthGlyph
 }
 
 export interface PaletteDesc {
@@ -80,12 +86,13 @@ export interface BubbleDesc {
 export interface CharacterSpec {
   /** stable machine id — never changes when the display name does */
   id: string
-  /** catalogue number 1..26 */
+  /** catalogue number, from 1 */
   no: number
   name: { en: string; zh: string }
   /** one light, fictional line — not a job title, not a real capability */
   persona: { en: string; zh: string }
-  source: {
+  /** the bitmap this character was redrawn from; absent when it was designed directly as vectors */
+  source?: {
     /** path inside reference/ */
     file: string
     sha256: string
@@ -134,8 +141,18 @@ export interface CharacterSpec {
   /** tear drift direction per eye: -1 = towards viewer-left, 1 = right, 0 = straight down */
   tearDrift?: readonly [number, number]
   rig?: RigOverrides
-  /** normalisation override: target box size on the shared canvas, and a nudge (canvas units, + = right / down) */
-  fit?: { size?: number; dx?: number; dy?: number }
+  /** what it wears or carries, and hand-drawn extras in source px (see gear.ts) */
+  gear?: readonly GearDesc[]
+  /** the small habit to watch for, in words */
+  quirk?: { en: string; zh: string }
+  /** drifts up and down by this many source px while animated */
+  hover?: number
+  /**
+   * normalisation override: target box size on the shared canvas, a nudge (canvas
+   * units, + = right / down), and the source-px box to fit when gear reaches
+   * beyond shell and dot
+   */
+  fit?: { size?: number; dx?: number; dy?: number; box?: readonly [x0: number, y0: number, x1: number, y1: number] }
 }
 
 /** A deliberate redesign away from the source art (see docs/SPEC.md, "Design revisions"). */
@@ -169,12 +186,12 @@ export interface DesignRevision {
   previous?: DesignRevisionDesc['previous']
 }
 
-/** The design revision of a character: 1 (redrawn from its source) unless its spec records a revision. */
+/** The design revision of a character: 1 (its first drawing) unless its spec records a revision. */
 export function designRevision(ch: Pick<Character, 'spec'>): DesignRevision {
   const d = ch.spec.design
   return d
     ? { revision: d.revision, fromSource: false, date: d.date, reason: d.reason, changes: d.changes, previous: d.previous }
-    : { revision: 1, fromSource: true, changes: [] }
+    : { revision: 1, fromSource: ch.spec.source !== undefined, changes: [] }
 }
 
 export interface RigOverrides {
@@ -192,6 +209,8 @@ export interface RigOverrides {
   mouthThick?: number
   /** parallax/gaze travel relative to default */
   gaze?: number
+  /** a resting face other than Jojo's, in shared pose units: shown by the quiet emotions, gone once eyes or mouth are reshaped */
+  rest?: PoseDelta
 }
 
 /* ------------------------------------------------------------------ */
@@ -203,6 +222,7 @@ export interface Eye {
   cy: number
   w: number
   h: number
+  glyph?: EyeGlyph
 }
 
 export interface Palette {
@@ -279,6 +299,7 @@ export interface Rig {
   dot: number
   eye: readonly [EyeRig, EyeRig]
   mouth: { w0: number; t0: number; kW: number; kT: number; kC: number; rot0: number }
+  rest?: PoseDelta
 }
 
 export interface Character {
@@ -286,7 +307,7 @@ export interface Character {
   no: number
   name: { en: string; zh: string }
   persona: { en: string; zh: string }
-  source: CharacterSpec['source']
+  source?: CharacterSpec['source']
   form: string
   cleanup: readonly string[]
   spec: CharacterSpec
@@ -301,7 +322,7 @@ export interface Character {
   silhouette: string
   eyeL: Eye
   eyeR: Eye
-  mouth: Eye
+  mouth: Omit<Eye, 'glyph'> & { glyph?: MouthGlyph }
   dot: { cx: number; cy: number; r: number }
   browL: { cx: number; cy: number; len: number }
   browR: { cx: number; cy: number; len: number }
@@ -337,8 +358,12 @@ export interface Character {
   rig: Rig | null
   /** the solved placements (what scripts/gen-solved.ts caches); null for Jojo */
   solved: Solved | null
-  /** worn items, drawn on the body in shell space; none of the 26 characters has any */
+  /** worn items of first-generation avatars, drawn on the body in shell space */
   accessory?: Accessory
+  /** ears, hats, glasses, companions…, placed on this character */
+  gear?: readonly GearPart[]
+  /** animated drift, canvas units */
+  hover?: number
 }
 
 export interface AccessoryLayer {
@@ -568,7 +593,8 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
   const rawShell = buildShape(spec.shell)
   const rawFace = buildShape(spec.face)
   const dotBox = { x0: spec.dot.cx - spec.dot.r, y0: spec.dot.cy - spec.dot.r, x1: spec.dot.cx + spec.dot.r, y1: spec.dot.cy + spec.dot.r }
-  const ub = unionBox(spec.faceClip === 'none' ? [rawShell.box, rawFace.box, dotBox] : [rawShell.box, dotBox])
+  const fb = spec.fit?.box
+  const ub = fb ? { x0: fb[0], y0: fb[1], x1: fb[2], y1: fb[3] } : unionBox(spec.faceClip === 'none' ? [rawShell.box, rawFace.box, dotBox] : [rawShell.box, dotBox])
   const bw = ub.x1 - ub.x0, bh = ub.y1 - ub.y0
   const target = spec.fit?.size ?? 1
   const s = round2(Math.min(CANVAS.size.w / bw, CANVAS.size.h / bh) * target * 1000) / 1000
@@ -652,6 +678,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
       // a mouth keeps its world angle on a tilted plate (like the eyes do)
       rot0: (spec.mouth.rot ?? 0) - (spec.faceRotate ?? 0),
     },
+    ...(ro.rest ? { rest: ro.rest } : {}),
   }
 
   // --- clearance helpers (plate space / world space) ------------------------
@@ -699,13 +726,15 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
   }
   const browFor = (e: typeof eL, i: 0 | 1) => {
     const h = spec.brows?.[i]
+    // glyph eyes are wide: a brow as long as the eye would meet its twin
+    const glyph = spec.eyes[i].glyph !== undefined
     if (h) {
       const [x, y] = unrot(X(h.cx), Y(h.cy))
       return { cx: round2(x), cy: round2(y), len: round2(S(h.len)) }
     }
     const extent = Math.abs(Math.sin(rad(e.rot))) * e.h + Math.abs(Math.cos(rad(e.rot))) * e.w
     const vext = Math.abs(Math.cos(rad(e.rot))) * e.h + Math.abs(Math.sin(rad(e.rot))) * e.w
-    const len0 = Math.max(extent * 0.9, 48 * kFeat)
+    const len0 = Math.max(extent * (glyph ? 0.6 : 0.9), 48 * kFeat)
     const top = e.cy - vext / 2
     const toward = Math.sign(plateCx - e.cx)
     let fallback = { cx: e.cx, cy: round2(top - 27 * kFeat), len: round2(len0 * 0.55) }
@@ -1019,7 +1048,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
   const silhouette =
     spec.silhouette === 'shell+face' ? `${shell.d} ${faceWorld.d}` : shell.d
 
-  return {
+  const built: Character = {
     id: spec.id,
     no: spec.no,
     name: spec.name,
@@ -1034,9 +1063,9 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
     faceClip: spec.faceClip !== 'none',
     faceRotate,
     silhouette,
-    eyeL: { cx: eL.cx, cy: eL.cy, w: eL.w, h: eL.h },
-    eyeR: { cx: eR.cx, cy: eR.cy, w: eR.w, h: eR.h },
-    mouth,
+    eyeL: { cx: eL.cx, cy: eL.cy, w: eL.w, h: eL.h, ...(spec.eyes[0].glyph ? { glyph: spec.eyes[0].glyph } : {}) },
+    eyeR: { cx: eR.cx, cy: eR.cy, w: eR.w, h: eR.h, ...(spec.eyes[1].glyph ? { glyph: spec.eyes[1].glyph } : {}) },
+    mouth: spec.mouth.glyph ? { ...mouth, glyph: spec.mouth.glyph } : mouth,
     dot,
     browL,
     browR,
@@ -1071,6 +1100,9 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
       signal: solved,
     },
   }
+  if (spec.gear) built.gear = dress(built, spec.gear, fit)
+  if (spec.hover) built.hover = S(spec.hover)
+  return built
 }
 
 /** Is a point (plate space) on the visible plate? (plate ∩ shell when clipped) */

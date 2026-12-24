@@ -1,12 +1,14 @@
 // Writes reference/characters-source-manifest.json and docs/CHARACTERS.md from
-// the registry, and verifies the sources: 26 files, unique hashes, no two
+// the registry (the second wave has no source images and appears in the document
+// only), and verifies the sources: 26 files, unique hashes, no two
 // images near-duplicates of each other, every hash matching the file on disk.
 //   pnpm exec tsx scripts/gen-manifest.ts
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
-import { CHARACTER_LIST, designRevision } from '../src/library'
-import { identity } from './ref/identity'
+import { SECOND_WAVE } from '../src/library/characters'
+import { designRevision } from '../src/library'
+import { identity, SOURCED } from './ref/identity'
 
 /** 32 × 32 greyscale thumbnail of the non-background content, for duplicate detection. */
 async function thumb(file: string) {
@@ -17,7 +19,7 @@ async function thumb(file: string) {
 async function main() {
   const rows = []
   const thumbs: number[][] = []
-  for (const ch of CHARACTER_LIST) {
+  for (const ch of SOURCED) {
     const bytes = readFileSync(ch.source.file)
     const sha = createHash('sha256').update(bytes).digest('hex')
     if (sha !== ch.source.sha256) throw new Error(`${ch.id}: sha256 mismatch for ${ch.source.file}`)
@@ -94,9 +96,9 @@ async function main() {
   writeFileSync('reference/characters-source-manifest.json', JSON.stringify(manifest, null, 2) + '\n')
 
   const md = [
-    '# The 26 characters',
+    `# The ${rows.length + SECOND_WAVE.length} characters`,
     '',
-    '中文说明：26 位角色的名字、稳定 id、来源与造型要点。本文件由 `scripts/gen-manifest.ts` 从注册表生成，请勿手改。',
+    '中文说明：全部角色的名字、稳定 id、来源与造型要点。No.27 起的第二批直接以矢量设计，没有位图来源。本文件由 `scripts/gen-manifest.ts` 从注册表生成，请勿手改。',
     '',
     'Generated from the registry by `scripts/gen-manifest.ts` — do not edit by hand. Machine ids are stable; display names may change. Personas are light fiction, not capabilities.',
     '',
@@ -115,6 +117,15 @@ async function main() {
       `- Traits: ${r.traits.eyeLayout} eyes (${r.traits.eyes.join(' + ')}), ${r.traits.mouth} mouth, notch ${r.traits.notchDir}°, plate ${r.traits.plate}${r.traits.plateClip === 'overhangs' ? ' (overhangs the shell)' : ''}${r.traits.plateRotate ? `, tilted ${r.traits.plateRotate}°` : ''}`,
       ...(r.cleanup.length ? [`- Cleaned while redrawing: ${r.cleanup.join('; ')}`] : []),
       ...(r.design.revision > 1 && r.design.previous!.cleanup?.length ? [`- Cleaned while redrawing r${r.design.previous!.revision} (superseded): ${r.design.previous!.cleanup.join('; ')}`] : []),
+      '',
+    ].join('\n')),
+    ...SECOND_WAVE.map((c) => [
+      `## No.${c.no} ${c.name.en} · ${c.name.zh} — \`${c.id}\``,
+      '',
+      `- ${c.persona.zh} / ${c.persona.en}`,
+      `- 造型：${c.form}`,
+      `- 小动作：${c.spec.quirk!.zh} / ${c.spec.quirk!.en}`,
+      '- Designed directly as vectors (no source image)',
       '',
     ].join('\n')),
   ].join('\n')

@@ -1,12 +1,12 @@
 import type { Character } from '../library/character'
-import { CHARACTER_LIST } from '../library/characters'
+import { CHARACTER_LIST, FIRST_WAVE } from '../library/characters'
 import { resolveConfig, type GazeInput, type MotionPref, type ResolvedConfig } from '../library/config'
 import { isEmotionId, type EmotionId } from '../library/emotions'
 import { JojoEngine, staticFrame } from '../library/engine'
 import { JojoSvg, makeIds } from '../library/JojoSvg'
 import type { StatusId } from '../library/status'
 import { breed } from './breed'
-import { CODE_PREFIX, decodeGenes, encodeGenes, genesOfId, hashId, normalizeId, VARIANTS, type Genes } from './genes'
+import { hashId, normalizeId, PROTOCOLS, type Generation, type Genes } from './genes'
 import { escapeXml, toMarkup } from './markup'
 import { BODIES, EYES, MOODS, MOUTHS, PALETTES, TRIMS } from './traits'
 
@@ -33,8 +33,10 @@ const isState = (v: unknown): v is JojoState => typeof v === 'string' && Object.
 export interface JojoIdentityInput {
   /** any string: an agent id, a name. A family member's own name (“Mochi”, “麻薯”) is that member. */
   agentId?: string
-  /** short code (`jj1-…`); wins over `agentId` */
+  /** short code (`jj1-…`, `jj2-…`); wins over `agentId` */
   code?: string
+  /** which avatars `agentId` draws from. 1 (default): the first 26 members and their kin, as ever. 2: all 52, with the new outlines, faces and gear. Codes carry their own. */
+  generation?: Generation
 }
 
 export interface JojoIdentity {
@@ -46,16 +48,18 @@ export interface JojoIdentity {
 }
 
 export interface Resolved extends JojoIdentity {
-  /** null for the 26 family members */
+  /** null for family members */
   genes: Genes | null
   classic: Character | null
   rest: EmotionId
 }
 
-const CLASSIC_BY_KEY = new Map<string, Character>()
-for (const c of CHARACTER_LIST) for (const k of [c.id, c.name.en, c.name.zh]) CLASSIC_BY_KEY.set(k.toLowerCase(), c)
+/** Names of the second wave mean themselves only in generation 2: in generation 1 they were ordinary ids. */
+const nameIndex = (list: readonly Character[]) =>
+  new Map(list.flatMap((c) => [c.id, c.name.en, c.name.zh].map((k) => [k.toLowerCase(), c] as const)))
+const MEMBERS: Record<Generation, Map<string, Character>> = { 1: nameIndex(FIRST_WAVE), 2: nameIndex(CHARACTER_LIST) }
 
-export const classicCode = (c: Character) => CODE_PREFIX + c.name.en.toLowerCase()
+export const classicCode = (c: Character) => PROTOCOLS[FIRST_WAVE.includes(c) ? 1 : 2].prefix + c.name.en.toLowerCase()
 
 export function resolveClassic(c: Character): Resolved {
   return {
@@ -63,12 +67,12 @@ export function resolveClassic(c: Character): Resolved {
   }
 }
 
-export function resolveGenes(g: Genes): Resolved {
+export function resolveGenes(g: Genes, generation: Generation): Resolved {
   const part = (k: 'zh' | 'en', sep: string) =>
     [PALETTES[g.palette], MOODS[g.mood], EYES[g.eyes], MOUTHS[g.mouth], TRIMS[g.trim]].map((t) => t[k]).join(sep)
   const body = BODIES[g.body]
   return {
-    code: encodeGenes(g), kind: 'variant',
+    code: PROTOCOLS[generation].encode(g), kind: 'variant',
     name: { zh: `${body.zh}的${body.mirrored ? '镜像' : ''}分身`, en: `${body.mirrored ? 'Mirrored kin' : 'Kin'} of ${body.en}` },
     look: { zh: part('zh', ' · '), en: part('en', ', ') },
     genes: g, classic: null, rest: MOODS[g.mood].emotion,
@@ -78,17 +82,21 @@ export function resolveGenes(g: Genes): Resolved {
 /** The avatar behind a short code, or null when it is not a valid one. */
 export function resolveCode(code: string): Resolved | null {
   const s = code.trim().toLowerCase()
-  if (!s.startsWith(CODE_PREFIX)) return null
-  const classic = CLASSIC_BY_KEY.get(s.slice(CODE_PREFIX.length))
-  if (classic && classicCode(classic) === s) return resolveClassic(classic)
-  const g = decodeGenes(s)
-  return g && resolveGenes(g)
+  for (const v of [1, 2] as const) {
+    const { prefix, decode } = PROTOCOLS[v]
+    if (!s.startsWith(prefix)) continue
+    const member = MEMBERS[v].get(s.slice(prefix.length))
+    if (member && classicCode(member) === s) return resolveClassic(member)
+    const g = decode(s)
+    return g && resolveGenes(g, v)
+  }
+  return null
 }
 
-export function resolveAgent(id: string): Resolved {
+export function resolveAgent(id: string, generation: Generation = 1): Resolved {
   const key = normalizeId(id)
-  const classic = CLASSIC_BY_KEY.get(key.toLowerCase())
-  return classic ? resolveClassic(classic) : resolveGenes(genesOfId(key))
+  const member = MEMBERS[generation].get(key.toLowerCase())
+  return member ? resolveClassic(member) : resolveGenes(PROTOCOLS[generation].ofId(key), generation)
 }
 
 function resolve(o: JojoIdentityInput): Resolved {
@@ -97,7 +105,7 @@ function resolve(o: JojoIdentityInput): Resolved {
     if (r) return r
     if (o.agentId === undefined) throw new RangeError(`[jojo] not a Jojo code: ${JSON.stringify(o.code)}`)
   }
-  return resolveAgent(o.agentId ?? 'jojo')
+  return resolveAgent(o.agentId ?? 'jojo', o.generation === 2 ? 2 : 1)
 }
 
 const pub = ({ code, kind, name, look }: Resolved): JojoIdentity => ({ code, kind, name, look })
@@ -108,10 +116,15 @@ export const resolveJojo = (input: JojoIdentityInput | string): JojoIdentity =>
 
 export const isJojoCode = (v: string) => resolveCode(v) !== null
 
-export const JOJO_CLASSICS: readonly JojoIdentity[] = CHARACTER_LIST.map((c) => pub(resolveClassic(c)))
+export const JOJO_CLASSICS: readonly JojoIdentity[] = FIRST_WAVE.map((c) => pub(resolveClassic(c)))
 
-/** How many different variants the current protocol can produce, the 26 family members not counted. */
-export const JOJO_VARIANTS = VARIANTS
+/** All members, the first 26 included. */
+export const JOJO_FAMILY: readonly JojoIdentity[] = CHARACTER_LIST.map((c) => pub(resolveClassic(c)))
+
+/** How many different variants generation 1 can produce, family members not counted. */
+export const JOJO_VARIANTS = PROTOCOLS[1].variants
+/** The same for generation 2. */
+export const JOJO_VARIANTS_2 = PROTOCOLS[2].variants
 
 /* ---------------- characters, built once ---------------- */
 
@@ -127,7 +140,7 @@ export function characterOf(r: Resolved, signals: boolean): Character {
   const cache = signals ? full : quick
   let ch = cache.get(r.code)
   if (!ch) {
-    ch = breed(r.genes!, { signals })
+    ch = breed(r.genes!, { signals, code: r.code })
     if (cache.size >= LIMIT) cache.delete(cache.keys().next().value!)
     cache.set(r.code, ch)
   }

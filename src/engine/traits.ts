@@ -1,14 +1,18 @@
 import type { CharacterSpec, PaletteDesc } from '../library/character'
 import { CHARACTERS } from '../library/characters'
 import type { EmotionId } from '../library/emotions'
+import type { EyeGlyph, GearDesc, GearId, MouthGlyph } from '../library/gear'
+import type { PoseDelta } from '../library/pose'
 import type { ShapeDesc } from '../library/shapes'
 
 /**
  * The gene lists. A variant is one entry from each: outlines come from the
  * family itself, everything else is recombined on top.
  *
- * Append-free by contract: see the version note in genes.ts.
+ * Append-free by contract: see the version note in genes.ts. Each list opens
+ * with the entries of the first generation, as many as `GEN1` says.
  */
+export const GEN1 = { mood: 8, eyes: 11, mouth: 5, body: 49, trim: 13, palette: 17 } as const
 
 export interface Label {
   zh: string
@@ -46,6 +50,11 @@ export interface EyePair extends Label {
   r: EyeShape
   /** arc size of the happy / laughing eyes, for eyes too small to be bent as they are */
   arc?: number
+  /** drawn instead of the capsules */
+  glyph?: EyeGlyph
+  /** how they rest: lids, brows, shine */
+  rest?: PoseDelta
+  wear?: GearId
 }
 
 export const EYES: readonly EyePair[] = [
@@ -60,6 +69,18 @@ export const EYES: readonly EyePair[] = [
   { zh: '大圆眼', en: 'big rounds', l: { w: 0.62, h: 0.68 }, r: { w: 0.62, h: 0.68 } },
   { zh: '外八眼', en: 'leaning out', l: { w: 0.36, h: 0.92, rot: -11 }, r: { w: 0.36, h: 0.92, rot: 11 } },
   { zh: '细长眼', en: 'slim', l: { w: 0.26, h: 1 }, r: { w: 0.26, h: 1 } },
+  { zh: '星星眼', en: 'star eyes', l: { w: 0.72, h: 0.72 }, r: { w: 0.72, h: 0.72 }, glyph: 'star', rest: { blush: 0.4 } },
+  { zh: '墨镜', en: 'shades', l: { w: 0.4, h: 0.7 }, r: { w: 0.4, h: 0.7 }, wear: 'shades' },
+  { zh: '半睁眼', en: 'half asleep', l: { w: 0.54, h: 0.74 }, r: { w: 0.54, h: 0.74 }, rest: { lLidTop: 0.5, rLidTop: 0.54 } },
+  { zh: '像素眼', en: 'pixel eyes', l: { w: 0.64, h: 0.64 }, r: { w: 0.64, h: 0.64 }, glyph: 'pixel' },
+  { zh: '圆框眼镜', en: 'round glasses', l: { w: 0.36, h: 0.5 }, r: { w: 0.36, h: 0.5 }, wear: 'specs' },
+  { zh: '泪汪汪', en: 'puppy eyes', l: { w: 0.56, h: 0.74 }, r: { w: 0.56, h: 0.74 }, rest: { shine: 1, lLidTilt: -0.3, rLidTilt: -0.3, lLidTop: 0.14, rLidTop: 0.14, brow: 1, lBrowRot: -20, rBrowRot: -20 } },
+  { zh: '猫头鹰眼', en: 'owl rings', l: { w: 0.72, h: 0.72 }, r: { w: 0.72, h: 0.72 }, glyph: 'ring' },
+  { zh: '睫毛眼', en: 'lashes', l: { w: 0.4, h: 0.86 }, r: { w: 0.4, h: 0.86 }, wear: 'lashes' },
+  { zh: '发光面罩', en: 'glowing visor', l: { w: 0.4, h: 0.6 }, r: { w: 0.4, h: 0.6 }, wear: 'visor' },
+  { zh: '爱心眼', en: 'heart eyes', l: { w: 0.7, h: 0.7 }, r: { w: 0.7, h: 0.7 }, glyph: 'heart', rest: { blush: 0.5 } },
+  { zh: '海盗眼罩', en: 'eye patch', l: { w: 0.44, h: 0.8 }, r: { w: 0.44, h: 0.8 }, wear: 'patch' },
+  { zh: '闪光眼', en: 'sparkle eyes', l: { w: 0.74, h: 0.86 }, r: { w: 0.74, h: 0.86 }, glyph: 'spark' },
 ]
 
 /* ---------------- mouth ---------------- */
@@ -71,6 +92,9 @@ export interface MouthShape extends Label {
   side: number
   /** width gain for mouths too narrow to smile as they are */
   gain?: number
+  glyph?: MouthGlyph
+  /** held in the mouth */
+  wear?: GearId
 }
 
 export const MOUTHS: readonly MouthShape[] = [
@@ -79,6 +103,12 @@ export const MOUTHS: readonly MouthShape[] = [
   { zh: '偏嘴', en: 'side dash', w: 0.7, h: 0.22, side: 0.85 },
   { zh: '嘟嘟嘴', en: 'pout', w: 0.42, h: 0.4, side: 0, gain: 2 },
   { zh: '宽嘴', en: 'wide bar', w: 1.05, h: 0.23, side: 0 },
+  { zh: '猫猫嘴', en: 'cat mouth', w: 0.66, h: 0.2, side: 0, glyph: 'cat' },
+  { zh: '叼着麦穗', en: 'chewing a stalk', w: 0.66, h: 0.2, side: 0, wear: 'grass' },
+  { zh: '波浪嘴', en: 'wobbly mouth', w: 0.95, h: 0.19, side: 0, glyph: 'wavy' },
+  { zh: '咬着铅笔', en: 'biting a pencil', w: 0.7, h: 0.22, side: 0, wear: 'pencil' },
+  { zh: '小虎牙', en: 'one fang', w: 0.76, h: 0.22, side: 0, wear: 'fang' },
+  { zh: '吹泡泡糖', en: 'blowing gum', w: 0.4, h: 0.24, side: 0, gain: 2, wear: 'gum' },
 ]
 
 /* ---------------- outline ---------------- */
@@ -90,6 +120,8 @@ export interface Body extends Label {
   shell: ShapeDesc
   face: ShapeDesc
   spec: CharacterSpec
+  /** parts that belong to the outline itself */
+  gear?: readonly GearDesc[]
 }
 
 // Jojo's own outline is a frozen path; this is the same silhouette as a descriptor
@@ -139,10 +171,26 @@ export function mirrorSpec(s: CharacterSpec): CharacterSpec {
   }
 }
 
+/**
+ * Second-generation outlines, with the parts that belong to the outline (the
+ * folded corner of a page, the cap of a bulb) and the box they need.
+ */
+const DONORS_2: ReadonlyArray<readonly [id: string, parts?: readonly number[], fit?: CharacterSpec['fit']]> = [
+  ['n13'], ['n22'], ['n07', [1]], ['n20'], ['n18'], ['n11'], ['n10', [0]], ['n21'], ['n25', [1, 2], { box: [92, 20, 420, 502] }], ['n12'], ['n06'], ['n24'],
+]
+
+const bodyOf2 = ([id, parts = [], fit]: (typeof DONORS_2)[number]): Body => {
+  const b = bodyOf(id, false)
+  const own = (b.spec.gear ?? []).flatMap((g) => (g.id === 'art' ? g.parts : []))
+  const { size, dx, dy } = b.spec.fit ?? {}
+  return { ...b, spec: { ...b.spec, fit: fit ?? { size, dx, dy } }, gear: parts.length ? [{ id: 'art', parts: parts.map((k) => own[k]) }] : undefined }
+}
+
 // Mino is symmetric, so it has no mirror twin. Twins sit half the list apart.
 export const BODIES: readonly Body[] = [
   ...DONORS.map((id) => bodyOf(id, false)),
   ...DONORS.filter((id) => id !== 'o16').map((id) => bodyOf(id, true)),
+  ...DONORS_2.map(bodyOf2),
 ]
 
 /* ---------------- signal dot colour / something worn ---------------- */
@@ -153,6 +201,7 @@ export type AccessoryId = (typeof ACCESSORY_IDS)[number]
 export interface Trim extends Label {
   dot: string
   wear?: AccessoryId
+  gear?: GearId
 }
 
 const CORAL = '#fe6a4a'
@@ -171,6 +220,20 @@ export const TRIMS: readonly Trim[] = [
   { zh: '紫藤信号点', en: 'wisteria dot', dot: '#9273dd' },
   { zh: '小花', en: 'flower', dot: '#eea02f', wear: 'flower' },
   { zh: '小皇冠', en: 'crown', dot: CORAL, wear: 'crown' },
+  { zh: '猫耳', en: 'cat ears', dot: '#35ad86', gear: 'cat' },
+  { zh: '宇航头盔', en: 'space helmet', dot: CORAL, gear: 'helmet' },
+  { zh: '护目镜', en: 'goggles', dot: CORAL, gear: 'goggles' },
+  { zh: '一杯咖啡', en: 'a mug of coffee', dot: '#eea02f', gear: 'coffee' },
+  { zh: '兔耳朵', en: 'bunny ears', dot: '#f99a86', gear: 'bunny' },
+  { zh: '迷你伙伴', en: 'a tiny companion', dot: CORAL, gear: 'buddy' },
+  { zh: '大耳机', en: 'headphones', dot: '#3f8fe0', gear: 'headphones' },
+  { zh: '小恶魔角', en: 'little horns', dot: '#eea02f', gear: 'horns' },
+  { zh: '草帽', en: 'straw hat', dot: CORAL, gear: 'straw' },
+  { zh: '竹蜻蜓', en: 'propeller cap', dot: '#eea02f', gear: 'propeller' },
+  { zh: '光环', en: 'halo', dot: '#9273dd', gear: 'halo' },
+  { zh: '狗狗耳朵', en: 'floppy ears', dot: '#eea02f', gear: 'puppy' },
+  { zh: '贝雷帽', en: 'beret', dot: '#35ad86', gear: 'beret' },
+  { zh: '睡帽', en: 'nightcap', dot: CORAL, gear: 'nightcap' },
 ]
 
 /* ---------------- colour ---------------- */
@@ -195,4 +258,16 @@ export const PALETTES: readonly Palette[] = [
   { zh: '薄荷天蓝', en: 'mint & sky', shell: '#cdf0e7', face: '#8cc1ed', ink: '#272e71', tear: '#2f6fd0', tearLift: '#eaf6ff' },
   { zh: '石青月白', en: 'teal & moon', shell: '#1e6775', face: '#dcf0f2', ink: '#17505b' },
   { zh: '奶油天蓝', en: 'cream & sky', shell: '#f5e9d6', face: '#99c5f1', ink: '#2d2f71', tear: '#3b79d0' },
+  { zh: '番茄奶油', en: 'tomato & cream', shell: '#ee5a3c', face: '#ffeed6', ink: '#4a1f1c' },
+  { zh: '芒果靛蓝', en: 'mango & indigo', shell: '#ffbf2e', face: '#33307a', ink: '#ffe9a8' },
+  { zh: '泡泡糖粉', en: 'bubblegum', shell: '#ff8fb5', face: '#fff3f0', ink: '#6b1f49' },
+  { zh: '电光紫柠', en: 'violet & lime', shell: '#5a43d6', face: '#def57a', ink: '#2b1f78' },
+  { zh: '湖水蜜桃', en: 'lagoon & peach', shell: '#1f9e98', face: '#ffdcc4', ink: '#134d4c' },
+  { zh: '炭黑荧光', en: 'charcoal & neon', shell: '#262734', face: '#33364a', ink: '#8dfbd0' },
+  { zh: '草莓牛奶', en: 'strawberry milk', shell: '#fff0ec', face: '#e8557a', ink: '#fff0ec' },
+  { zh: '海盐蓝', en: 'sea salt', shell: '#2f78d8', face: '#e9f5ff', ink: '#173d7a' },
+  { zh: '橘子汽水', en: 'orange soda', shell: '#ff9142', face: '#fff3d9', ink: '#5e2c10' },
+  { zh: '葡萄冰沙', en: 'grape slush', shell: '#a56be0', face: '#f4e8ff', ink: '#43206e' },
+  { zh: '薄荷巧克力', en: 'mint chocolate', shell: '#7fdcbc', face: '#4a2c28', ink: '#c8f7e6' },
+  { zh: '柠檬云', en: 'lemon cloud', shell: '#f7e463', face: '#ffffff', ink: '#3c4a1c' },
 ]

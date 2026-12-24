@@ -10,14 +10,16 @@ export type JojoEmotion =
 export interface JojoIdentityInput {
   /** Any string: an agent id, a name. A family member's own name ("Mochi", "麻薯") is that member. */
   agentId?: string
-  /** Short code (`jj1-…`); wins over `agentId`. An invalid code falls back to `agentId`, or throws RangeError without one. */
+  /** Short code (`jj1-…`, `jj2-…`); wins over `agentId`. An invalid code falls back to `agentId`, or throws RangeError without one. */
   code?: string
+  /** Which avatars `agentId` draws from. 1 (default): the first 26 members and their kin, unchanged for ever. 2: all 52, with the new outlines, faces and gear. Codes carry their own. */
+  generation?: 1 | 2
 }
 
 export interface JojoIdentity {
   /** Restores exactly this avatar */
   code: string
-  /** `classic`: one of the 26 family members. `variant`: generated from the id. */
+  /** `classic`: a family member. `variant`: generated from the id. */
   kind: 'classic' | 'variant'
   name: { zh: string; en: string }
   /** One line on what it looks like */
@@ -79,7 +81,11 @@ export function resolveJojo(input: JojoIdentityInput | string): JojoIdentity
 export function isJojoCode(value: string): boolean
 
 export const JOJO_STATES: readonly JojoState[]
-/** The 26 family members */
+/** The first 26 family members */
 export const JOJO_CLASSICS: readonly JojoIdentity[]
-/** How many variants protocol v1 has, family members not counted */
+/** All family members, the first 26 included */
+export const JOJO_FAMILY: readonly JojoIdentity[]
+/** How many variants generation 1 has, family members not counted */
 export const JOJO_VARIANTS: number
+/** The same for generation 2 */
+export const JOJO_VARIANTS_2: number

@@ -77,9 +77,9 @@ async function main() {
     writeFileSync(join(dir, `${ch.id}-emotions.svg`), sheet)
 
     const rev = designRevision(ch)
-    const readme = rev.fromSource ? LICENSE_NOTE : LICENSE_NOTE +
+    const readme = rev.revision === 1 ? LICENSE_NOTE : LICENSE_NOTE +
       `\nDesign: ${ch.name.en} (${ch.id}) is design revision ${rev.revision} (${rev.date}), deliberately revised away from its source image\n` +
-      `(${ch.source.file}, kept as a historical reference). Every file in this kit is revision ${rev.revision}.\n`
+      `(${ch.source?.file}, kept as a historical reference). Every file in this kit is revision ${rev.revision}.\n`
     const kit: Zippable = {
       'README.txt': strToU8(readme),
       [`${ch.id}.svg`]: strToU8(master),
@@ -97,8 +97,8 @@ async function main() {
     const design = rev
     manifest.push({
       id: ch.id, no: ch.no, name: ch.name, persona: ch.persona, source: ch.source,
-      design: design.fromSource
-        ? { revision: 1, basis: 'redrawn from source' }
+      design: design.revision === 1
+        ? { revision: 1, basis: design.fromSource ? 'redrawn from source' : 'designed directly as vectors' }
         : { revision: design.revision, basis: 'revised away from source; source is a historical reference', date: design.date, previous: design.previous?.file },
       files: Object.keys(kit).length,
     })
