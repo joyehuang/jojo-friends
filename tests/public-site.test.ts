@@ -1,9 +1,6 @@
 // @vitest-environment node
-// The public showcase is Joye's personal character IP on display, not a
-// component library or asset store: a real production build must contain no
-// downloads, asset kits, source art, vector masters, source maps, exporter
-// chunk, copy-code snippet or repository links. This is a real `vite build`,
-// not a check that some button is hidden with CSS.
+// A real production build must contain the pages and the avatar engine, and no
+// asset kits, source art, vector masters or source maps.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,9 +16,10 @@ describe('public site build', () => {
   }, 120_000)
   afterAll(() => rmSync(out, { recursive: true, force: true }))
 
-  it('ships only the page, its JS/CSS/fonts, the 404 page and the favicon', () => {
+  it('ships only the two pages, their JS/CSS/fonts, the engine module, the 404 page and the favicon', () => {
     expect(checkPublicDist(out)).toEqual([])
     expect(existsSync(join(out, 'index.html'))).toBe(true)
+    expect(existsSync(join(out, 'pick.html'))).toBe(true)
     expect(existsSync(join(out, '404.html'))).toBe(true)
   })
 
@@ -53,24 +51,23 @@ describe('checkPublicDist', () => {
       mkdirSync(join(bad, 'assets'))
       mkdirSync(join(bad, 'downloads/jojo'), { recursive: true })
       mkdirSync(join(bad, 'reference/revisions'), { recursive: true })
-      writeFileSync(join(bad, 'index.html'), '<a href="https://github.com/joyehuang/jojo-friends">GitHub</a>')
+      writeFileSync(join(bad, 'index.html'), '<a href="/downloads/kit">kit</a>')
       writeFileSync(join(bad, 'downloads/jojo/jojo-kit.zip'), 'PK')
       writeFileSync(join(bad, 'reference/revisions/o05-r1.svg'), '<svg/>')
       writeFileSync(join(bad, 'assets/index-abc.js'), 'x()\n//# sourceMappingURL=index-abc.js.map')
       writeFileSync(join(bad, 'assets/index-abc.js.map'), '{}')
-      writeFileSync(join(bad, 'assets/exporter-abc.js'), 'renderToStaticMarkup(a);c.toBlob(ok)')
+      writeFileSync(join(bad, 'assets/exporter-abc.js'), 'renderToStaticMarkup(a)')
       writeFileSync(join(bad, 'notes.txt'), 'private')
       writeFileSync(join(bad, 'assets/filo-ops-avatar.private.svg'), '<svg/>')
       writeFileSync(join(bad, 'assets/filo-on-duty-abc.png'), 'png')
       const problems = checkPublicDist(bad).join('\n')
       for (const want of [
-        'index.html: contains link to the source repository',
+        'index.html: contains path into the retired /downloads tree',
         'downloads/jojo/jojo-kit.zip: must not be published',
         'reference/revisions/o05-r1.svg: must not be published',
         'assets/index-abc.js: contains source map reference',
         'assets/index-abc.js.map: must not be published',
-        'assets/exporter-abc.js: contains server renderer',
-        'assets/exporter-abc.js: contains in-browser PNG/WebP exporter',
+        'assets/exporter-abc.js: contains React server renderer',
         'notes.txt: not on the public allowlist',
         'assets/filo-ops-avatar.private.svg: not on the public allowlist',
         'assets/filo-on-duty-abc.png: not on the public allowlist',
@@ -98,7 +95,7 @@ describe('public build configuration', () => {
 
   it('the host has no catch-all rewrite, so retired URLs 404 instead of serving the app', () => {
     const sources: string[] = vercel.rewrites.map((r: { source: string }) => r.source)
-    expect(sources.sort()).toEqual(['/about', '/c/:id'])
+    expect(sources.sort()).toEqual(['/about', '/c/:id', '/pick'])
     expect(vercel.redirects).toEqual([{ source: '/spec', destination: '/about', permanent: true }])
   })
 

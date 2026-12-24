@@ -7,7 +7,14 @@ export default defineConfig({
   base: '/',
   plugins: [react()],
   cacheDir: 'node_modules/.vite',
-  build: { outDir: 'dist', assetsDir: 'assets', sourcemap: false, reportCompressedSize: true },
+  build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+    sourcemap: false,
+    reportCompressedSize: true,
+    // two pages: the React showcase, and the wall (/pick), which runs on the avatar engine alone
+    rollupOptions: { input: ['index.html', 'pick.html'] },
+  },
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx}'],
