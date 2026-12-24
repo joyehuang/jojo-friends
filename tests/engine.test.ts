@@ -10,9 +10,11 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
+import { breed } from '../src/engine/breed'
 import { PROTOCOLS } from '../src/engine/genes'
 import { BODIES, EYES, GEN1, MOODS, MOUTHS, PALETTES, TRIMS } from '../src/engine/traits'
 import { AvatarStatic, CHARACTER_LIST, EMOTION_IDS, type StatusId } from '../src/library'
+import { pointInPoly } from '../src/library/shapes'
 import { at, cellOf } from '../src/pick/grid'
 
 const bundle = '../packages/avatar-engine/dist/jojo-avatar.js'
@@ -189,6 +191,37 @@ describe('drawing', () => {
     expect(px(50, 50)).not.toEqual([0, 255, 0, 255])
   })
 
+  it('goggles stay anchored to every outline and clear of the signal dot', () => {
+    const gTrim = TRIMS.findIndex((t) => t.gear === 'goggles')
+    const problems: string[] = []
+    BODIES.forEach((b, body) => {
+      const ch = breed({ mood: 0, eyes: 0, mouth: 0, body, trim: gTrim, palette: 0 }, { signals: false })
+      const gp = ch.gear?.find((g) => g.act === 'drop')
+      if (!gp) {
+        problems.push(`${b.from}: missing goggles`)
+        return
+      }
+      const polys = ch.faceClip ? [ch.shell.poly] : [ch.shell.poly, ch.face.poly]
+      const inside = (x: number, y: number) => polys.some((p) => pointInPoly(x, y, p))
+      for (const l of gp.layers) {
+        if (l.stroke === '#23243a') {
+          const [x0, y0, x1, y1] = (l.d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
+          for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+            const x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t
+            if (!inside(x, y)) problems.push(`${b.from}${b.mirrored ? 'M' : ''}: strap floats at t=${t}`)
+            if (Math.hypot(ch.dot.cx - x, ch.dot.cy - y) < ch.dot.r + 13) problems.push(`${b.from}: strap covers dot`)
+          }
+        }
+        if (l.fill === '#bfe9ff') {
+          const nums = (l.d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)
+          const cx = nums[0] + nums[2], cy = nums[1], R = nums[2]
+          if (Math.hypot(ch.dot.cx - cx, ch.dot.cy - cy) < ch.dot.r + R + 10) problems.push(`${b.from}: lens covers dot`)
+        }
+      }
+    })
+    expect(problems).toEqual([])
+  })
+
   it('nothing worn sticks out of the picture, so exports are never cut', () => {
     BODIES.forEach((b, body) => TRIMS.forEach((t, trim) => {
       if (!t.wear && !t.gear) return
@@ -200,7 +233,7 @@ describe('drawing', () => {
         expect(pixels[(y * size + x) * 4 + 3], `${b.from} ${t.wear ?? t.gear} at ${x},${y}`).toBe(0)
       }
     }))
-  }, 60_000)
+  }, 120_000)
 })
 
 describe('the committed bundle', () => {

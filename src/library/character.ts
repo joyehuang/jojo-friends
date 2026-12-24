@@ -799,7 +799,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
     let drift = dir * Math.min(70 * k, room * 0.35)
     // keep the lane end on the plate
     const endY = bottom + room - 48 * k
-    for (let i = 0; i < 20 && !discInside(x0 + drift, endY, 26 * k, face.poly); i++) drift *= 0.8
+    for (let i = 0; i < 20 && (!discInside(x0 + drift, endY, 26 * k, face.poly) || !discInside(x0 + drift, endY + 8 * k, 10, face.poly)); i++) drift *= 0.8
     return {
       pool: [dir * e.w * 0.3, 16 * k],
       poolScale: 0.78 * k,
@@ -881,6 +881,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
     let gaugeCentre = inDeg
     let half = spans[0]
     let ringFull = { gap: 20, width: 20 }
+    let ringFound = false
     full: for (const centre of [inDeg, outward]) {
       for (const h of spans) {
         // a side only counts if the small ring fits there too
@@ -890,13 +891,32 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
             gaugeCentre = centre
             half = h
             ringFull = { gap: g, width: w }
+            ringFound = true
             break full
+          }
+        }
+      }
+    }
+    if (!ringFound) {
+      const extraSpans = spec.gaugeHalfSpan !== undefined ? [spec.gaugeHalfSpan] : [110, 100, 90, 80, 70, 60]
+      const extraSmall = [...RINGS.small, [2, 18] as const]
+      fallbackRing: for (const centre of [inDeg, outward]) {
+        for (const h of extraSpans) {
+          if (!extraSmall.some(([g, w]) => ringClear(centre, h, g, w, vb.tight, 1, 8))) continue
+          for (const [g, w] of RINGS.full) {
+            if (ringClear(centre, h, g, w, vb.full)) {
+              gaugeCentre = centre
+              half = h
+              ringFull = { gap: g, width: w }
+              break fallbackRing
+            }
           }
         }
       }
     }
     const smallRing = (sd: number) => {
       for (const [g, w] of RINGS.small) if (ringClear(gaugeCentre, half, g, w, vb.tight, sd, 8)) return { gap: g, width: w }
+      if (!ringFound && ringClear(gaugeCentre, half, 2, 18, vb.tight, sd, 8)) return { gap: 2, width: 18 }
       return null
     }
 
@@ -927,7 +947,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
         : tail === 'down' ? { x: dot.cx + 14 * kDot, y: dot.cy - reach }
           : { x: dot.cx + reach, y: dot.cy + 14 * kDot }
     }
-    const boxOk = (b: Bubble, tail: TailSide, frame: Frame, top: number, sd = 1) => {
+    const boxOk = (b: Bubble, tail: TailSide, frame: Frame, top: number, sd = 1, slack = 0) => {
       if (b.x < frame.x + 26 || b.x + b.w > frame.x + frame.w - 26 || b.y < frame.y + top || b.y + b.h > frame.y + frame.h - 26) return false
       const tip = tipFor(tail, sd)
       // every corner stays in frame for every pose, including the pop-in overshoot
@@ -940,7 +960,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
       }
       if (tail === 'left' && (b.x < tip.x + 16 * kDot || tip.y < b.y + b.rx * 0.6 || tip.y > b.y + b.h - b.rx * 0.2 + 30 * kDot)) return false
       if (tail === 'right' && (b.x + b.w > tip.x - 16 * kDot || tip.y < b.y + b.rx * 0.6 || tip.y > b.y + b.h - b.rx * 0.2 + 30 * kDot)) return false
-      if (tail === 'down' && (b.y + b.h > tip.y - 16 * kDot || tip.x < b.x + 10 * kDot || tip.x > b.x + b.w - 10 * kDot)) return false
+      if (tail === 'down' && (b.y + b.h > tip.y - 16 * kDot || tip.x < b.x + (10 - slack) * kDot || tip.x > b.x + b.w - (10 - slack) * kDot)) return false
       for (let i = 0; i <= 6; i++) {
         const t = i / 6
         for (const [x, y] of [[b.x + b.w * t, b.y], [b.x + b.w * t, b.y + b.h], [b.x, b.y + b.h * t], [b.x + b.w, b.y + b.h * t]] as Pt[]) {
@@ -967,11 +987,12 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
     })
     // candidate positions: as placed, then nudged towards the frame centre (a bubble
     // pressed against an edge swings out of frame when the body tilts)
-    const nudges = (b: Bubble, frame: Frame, top: number): Bubble[] => {
+    const nudges = (b: Bubble, frame: Frame, top: number, extraDy = false): Bubble[] => {
       const cx = frame.x + frame.w / 2
       const dir = Math.sign(cx - (b.x + b.w / 2)) || 1
       const out: Bubble[] = []
-      for (const dy of [0, 24, 48]) for (const k of [0, 1, 2, 3, 4, 5]) out.push(fitIn({ ...b, x: b.x + dir * k * 28, y: b.y + dy }, frame, top))
+      const dys = extraDy ? [0, 24, 48, -24, -48, -96, -144] : [0, 24, 48]
+      for (const dy of dys) for (const k of [0, 1, 2, 3, 4, 5]) out.push(fitIn({ ...b, x: b.x + dir * k * 28, y: b.y + dy }, frame, top))
       return out
     }
     const sideFirst: TailSide = dot.cx < (sb.x0 + sb.x1) / 2 ? 'left' : 'right'
@@ -996,11 +1017,12 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
     if (!fullBubble) fullBubble = fitIn(place(fullTail, 150 * kDot, 108 * kDot, 1), vb.full, 52)
     // small bubble: its own search (bigger and borderless when there is room),
     // preferring the full-size bubble's side so the two read as one design
-    const smallBubble = (sd: number) => {
+    const smallBubble = (sd: number, slack = 0) => {
+      const grows = slack > 0 ? [1.35, 1.2, 1.05, 0.95, 0.85, 0.75, 0.65, 0.58, 0.52] : [1.35, 1.2, 1.05, 0.95, 0.85, 0.75, 0.65, 0.58]
       for (const tail of [fullTail, ...tails.filter((t) => t !== fullTail)]) {
-        for (const grow of [1.35, 1.2, 1.05, 0.95, 0.85, 0.75, 0.65, 0.58]) {
-          for (const b of nudges(fitIn(place(tail, 178 * kDot, 128 * kDot, grow, sd, true), vb.tight, 42), vb.tight, 42)) {
-            if (boxOk(b, tail, vb.tight, 42, sd)) return { b, tail }
+        for (const grow of grows) {
+          for (const b of nudges(fitIn(place(tail, 178 * kDot, 128 * kDot, grow, sd, true), vb.tight, 42), vb.tight, 42, slack > 0)) {
+            if (boxOk(b, tail, vb.tight, 42, sd, slack)) return { b, tail }
           }
         }
       }
@@ -1027,6 +1049,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; sig
         break
       }
     }
+    if (!sBubble) sBubble = smallBubble(smallDot, 30)
     return {
       outwardGauge: gaugeCentre !== inDeg,
       gauge: { from: gaugeCentre + half, to: gaugeCentre - half, full: ringFull, small: ringSmall },

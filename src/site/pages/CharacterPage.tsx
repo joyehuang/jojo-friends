@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { classicCode } from '../../engine/core'
 import {
   Avatar, AvatarStatic, CHARACTER_LIST, EMOTION_GROUPS, EMOTION_LIST, EMOTIONS, STATUS_LIST, STATUSES,
   designRevision, isEmotionId, isStatusId,
@@ -257,15 +258,16 @@ function Design({ ch }: { ch: Character }) {
   return (
     <section className='panel about' aria-labelledby='about-title'>
       <h2 id='about-title'>造型</h2>
-      {!d.fromSource && (
+      {d.revision > 1 && d.reason && (
         <div className='revision-note' data-design-revision={d.revision}>
           <p>
-            <strong>当前是第 {d.revision} 版设计</strong>（{d.date} 修订）。{d.reason!.zh}
+            <strong>当前是第 {d.revision} 版设计</strong>（{d.date} 修订）。{d.reason.zh}
           </p>
           <ul>{d.changes.map((c) => <li key={c.en}>{c.zh}</li>)}</ul>
         </div>
       )}
       <p className='prose'>{ch.form}</p>
+      {ch.spec.quirk && <p className='prose'><strong>小动作：</strong>{ch.spec.quirk.zh}</p>}
       <ul className='swatches' aria-label='调色'>
         {swatches.map(([n, c]) => (
           <li key={n}><span style={{ background: c }} aria-hidden='true' />{n} <code>{c}</code></li>
@@ -273,7 +275,7 @@ function Design({ ch }: { ch: Character }) {
       </ul>
       <dl className='meta'>
         <dt>编号</dt><dd>No.{pad(ch.no)}</dd>
-        <dt>设计版本</dt><dd>{d.fromSource ? '第 1 版' : `第 ${d.revision} 版（${d.date}）`}</dd>
+        <dt>设计版本</dt><dd>{d.revision > 1 ? `第 ${d.revision} 版（${d.date}）` : d.fromSource ? '第 1 版' : '第 1 版（直接矢量设计）'}</dd>
       </dl>
     </section>
   )
@@ -387,16 +389,17 @@ export function CharacterPage({ character: ch }: { character: Character }) {
           {ch.name.en} <span className='zh'>{ch.name.zh}</span>
         </h1>
         <p className='lead'>{ch.persona.zh}</p>
-        {looks.length > 0 && (
-          <p className='look-links'>
-            {looks.map((v) => (
-              <a key={v.id} href={`#${v.id}`} className='look-link'>
-                <img src={v.src} width={28} height={28} alt='' />
-                另有{v.label.zh} <span className='muted'>{v.label.en}</span> ↓
-              </a>
-            ))}
-          </p>
-        )}
+        <p className='look-links'>
+          <Link to={`/pick?c=${classicCode(ch)}`} className='btn ghost small'>
+            在无限画板中试穿与导出 →
+          </Link>
+          {looks.map((v) => (
+            <a key={v.id} href={`#${v.id}`} className='look-link'>
+              <img src={v.src} width={28} height={28} alt='' />
+              另有{v.label.zh} <span className='muted'>{v.label.en}</span> ↓
+            </a>
+          ))}
+        </p>
       </header>
 
       <div className='play'>

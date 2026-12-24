@@ -74,7 +74,7 @@ describe('every character is its own design, not a recolour', () => {
       if (same / any > 0.97) pairs.push(`${CHARACTER_LIST[a].id}/${CHARACTER_LIST[b].id} ${(same / any).toFixed(3)}`)
     }
     expect(pairs).toEqual([])
-  })
+  }, 30_000)
 })
 
 describe('all 16 emotions × 6 statuses render as real vectors', () => {

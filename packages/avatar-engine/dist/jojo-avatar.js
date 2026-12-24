@@ -1709,24 +1709,24 @@ var e = {
 		}
 	},
 	n04: {
-		hash: "8440cb46",
+		hash: "18fea175",
 		browL: {
-			cx: 536.56,
-			cy: 609.16,
-			len: 55.54
+			cx: 516.28,
+			cy: 606.42,
+			len: 52.83
 		},
 		browR: {
-			cx: 711.94,
-			cy: 604.74,
-			len: 55.54
+			cx: 676.93,
+			cy: 606.42,
+			len: 52.83
 		},
 		cheekL: {
-			cx: 462.9,
-			cy: 781.84
+			cx: 448.81,
+			cy: 772.5
 		},
 		cheekR: {
-			cx: 785.6,
-			cy: 781.84
+			cx: 744.4,
+			cy: 772.5
 		},
 		signal: {
 			outwardGauge: !1,
@@ -1738,35 +1738,35 @@ var e = {
 					width: 20
 				},
 				small: {
-					gap: 2,
-					width: 22
+					gap: 24,
+					width: 34
 				}
 			},
 			bubble: {
 				full: {
-					x: 852.4918679245283,
-					y: 430.69132075471697,
-					w: 130.88037735849056,
-					h: 94.11622641509433,
-					rx: 33.823018867924524,
-					stroke: 7.352830188679245,
+					x: 845.4408490566037,
+					y: 403.49150943396234,
+					w: 145.25471698113208,
+					h: 104.45283018867924,
+					rx: 37.5377358490566,
+					stroke: 8.160377358490566,
 					glyph: 14
 				},
 				small: {
-					x: 871.7312833962263,
-					y: 470.2201358490566,
-					w: 75.91061886792453,
-					h: 54.58741132075471,
-					rx: 22.926712754716977,
-					stroke: 11.764528301886791,
+					x: 786.898891509434,
+					y: 392.2138679245284,
+					w: 152.5174528301887,
+					h: 109.67547169811321,
+					rx: 46.06369811320755,
+					stroke: 13.056603773584905,
 					glyph: 19
 				},
 				tail: "down",
 				smallTail: "down"
 			},
-			checkBoostSmall: 0,
+			checkBoostSmall: .25,
 			badgeDir: [-1, 0],
-			smallDot: 1
+			smallDot: 1.14
 		}
 	},
 	n05: {
@@ -1892,24 +1892,24 @@ var e = {
 		}
 	},
 	n07: {
-		hash: "be0b3ed7",
+		hash: "b70b3513",
 		browL: {
-			cx: 527.72,
-			cy: 582.3,
-			len: 71.23
+			cx: 528.43,
+			cy: 584.99,
+			len: 70.71
 		},
 		browR: {
-			cx: 730.73,
-			cy: 573.69,
-			len: 71.23
+			cx: 729.99,
+			cy: 576.45,
+			len: 70.71
 		},
 		cheekL: {
-			cx: 442.46,
-			cy: 704.1
+			cx: 443.77,
+			cy: 705.92
 		},
 		cheekR: {
-			cx: 815.99,
-			cy: 704.1
+			cx: 814.65,
+			cy: 705.92
 		},
 		signal: {
 			outwardGauge: !1,
@@ -1921,27 +1921,27 @@ var e = {
 					width: 20
 				},
 				small: {
-					gap: 34,
+					gap: 14,
 					width: 34
 				}
 			},
 			bubble: {
 				full: {
-					x: 566.3715094339623,
-					y: 213.16264150943394,
-					w: 144.44867924528302,
-					h: 103.87320754716981,
-					rx: 37.329433962264154,
-					stroke: 8.115094339622642,
+					x: 577.1624528301887,
+					y: 212,
+					w: 160.63660377358488,
+					h: 115.51396226415093,
+					rx: 41.51283018867924,
+					stroke: 9.024528301886791,
 					glyph: 14
 				},
 				small: {
-					x: 581.4250094339623,
+					x: 587.2067528301886,
 					y: 228,
-					w: 195.00571698113208,
-					h: 140.22883018867927,
-					rx: 48.69056603773585,
-					stroke: 12.984150943396227,
+					w: 216.8594150943396,
+					h: 155.94384905660377,
+					rx: 54.14716981132075,
+					stroke: 14.439245283018867,
 					glyph: 19
 				},
 				tail: "left",
@@ -1949,7 +1949,7 @@ var e = {
 			},
 			checkBoostSmall: .55,
 			badgeDir: [0, 1],
-			smallDot: 1.35
+			smallDot: 1.21
 		}
 	},
 	n08: {
@@ -2014,64 +2014,64 @@ var e = {
 		}
 	},
 	n09: {
-		hash: "eb93143b",
+		hash: "e010a360",
 		browL: {
-			cx: 521.2,
-			cy: 601.16,
-			len: 63.78
+			cx: 529.04,
+			cy: 606.07,
+			len: 59.08
 		},
 		browR: {
-			cx: 733.8,
-			cy: 601.16,
-			len: 63.78
+			cx: 725.96,
+			cy: 606.07,
+			len: 59.08
 		},
 		cheekL: {
-			cx: 431.91,
-			cy: 769.96
+			cx: 446.33,
+			cy: 762.41
 		},
 		cheekR: {
-			cx: 823.09,
-			cy: 769.96
+			cx: 808.67,
+			cy: 762.41
 		},
 		signal: {
 			outwardGauge: !1,
 			gauge: {
-				from: 214,
-				to: 34,
+				from: 200,
+				to: -20,
 				full: {
 					gap: 20,
 					width: 20
 				},
 				small: {
-					gap: 2,
-					width: 22
+					gap: 34,
+					width: 34
 				}
 			},
 			bubble: {
 				full: {
-					x: 598.3967924528301,
-					y: 212.24490566037738,
-					w: 148.74754716981133,
-					h: 106.96452830188679,
-					rx: 38.440377358490565,
-					stroke: 8.356603773584904,
+					x: 553.3292452830188,
+					y: 233.64056603773588,
+					w: 148.81471698113208,
+					h: 107.01283018867925,
+					rx: 38.457735849056604,
+					stroke: 8.360377358490567,
 					glyph: 14
 				},
 				small: {
-					x: 546.3351509433962,
-					y: 228,
-					w: 200.8091886792453,
-					h: 144.40211320754716,
-					rx: 50.13962264150943,
-					stroke: 13.370566037735848,
+					x: 487.50799433962266,
+					y: 252,
+					w: 200.8998679245283,
+					h: 144.46732075471698,
+					rx: 50.16226415094339,
+					stroke: 13.376603773584906,
 					glyph: 19
 				},
 				tail: "right",
 				smallTail: "right"
 			},
-			checkBoostSmall: 0,
-			badgeDir: [-.56, .83],
-			smallDot: 1
+			checkBoostSmall: .55,
+			badgeDir: [0, 1],
+			smallDot: 1.31
 		}
 	},
 	n10: {
@@ -2258,7 +2258,7 @@ var e = {
 		}
 	},
 	n13: {
-		hash: "50a6084a",
+		hash: "3de40652",
 		browL: {
 			cx: 576.43,
 			cy: 537.19,
@@ -2287,35 +2287,35 @@ var e = {
 					width: 20
 				},
 				small: {
-					gap: 6,
-					width: 32
+					gap: 14,
+					width: 34
 				}
 			},
 			bubble: {
 				full: {
-					x: 593.5583018867924,
-					y: 327.3137735849056,
-					w: 127.01811320754717,
-					h: 91.3388679245283,
-					rx: 32.82490566037736,
-					stroke: 7.1358490566037736,
+					x: 570.0952830188679,
+					y: 307.8460377358491,
+					w: 147.33698113207546,
+					h: 105.95018867924527,
+					rx: 38.07584905660377,
+					stroke: 8.277358490566037,
 					glyph: 14
 				},
 				small: {
-					x: 529.0573622641509,
-					y: 304.58609433962266,
-					w: 171.47445283018868,
-					h: 123.30747169811322,
-					rx: 42.81509433962264,
-					stroke: 11.417358490566038,
+					x: 504.4889396226415,
+					y: 281.48265094339627,
+					w: 198.9049245283019,
+					h: 143.03275471698112,
+					rx: 49.66415094339622,
+					stroke: 13.243773584905659,
 					glyph: 19
 				},
 				tail: "right",
 				smallTail: "right"
 			},
-			checkBoostSmall: .45,
+			checkBoostSmall: .35,
 			badgeDir: [.59, -.81],
-			smallDot: 1.53
+			smallDot: 1.32
 		}
 	},
 	n14: {
@@ -2868,7 +2868,7 @@ var e = {
 		}
 	},
 	n23: {
-		hash: "a495d1ec",
+		hash: "337712d2",
 		browL: {
 			cx: 489.71,
 			cy: 562.19,
@@ -2903,21 +2903,21 @@ var e = {
 			},
 			bubble: {
 				full: {
-					x: 597.6588679245283,
-					y: 245.23584905660374,
-					w: 126.21207547169811,
-					h: 90.75924528301887,
-					rx: 32.616603773584906,
-					stroke: 7.090566037735849,
+					x: 563.9966037735849,
+					y: 234.48754716981128,
+					w: 147.23622641509434,
+					h: 105.8777358490566,
+					rx: 38.04981132075472,
+					stroke: 8.271698113207547,
 					glyph: 14
 				},
 				small: {
-					x: 533.191441509434,
+					x: 498.43512452830197,
 					y: 252,
-					w: 170.38630188679247,
-					h: 122.52498113207548,
-					rx: 42.5433962264151,
-					stroke: 11.344905660377359,
+					w: 198.76890566037736,
+					h: 142.93494339622643,
+					rx: 49.630188679245286,
+					stroke: 13.234716981132076,
 					glyph: 19
 				},
 				tail: "right",
@@ -2925,7 +2925,7 @@ var e = {
 			},
 			checkBoostSmall: .55,
 			badgeDir: [0, 1],
-			smallDot: 1.54
+			smallDot: 1.32
 		}
 	},
 	n24: {
@@ -4464,12 +4464,12 @@ var oe = (e, t) => `${P(e * Math.cos(t * Math.PI / 180))},${P(e * Math.sin(t * M
 }, I = (e, t, n, r = n) => `M${P(e - n)},${P(t)} A${P(n)},${P(r)} 0 1 1 ${P(e + n)},${P(t)} A${P(n)},${P(r)} 0 1 1 ${P(e - n)},${P(t)} Z`, L = (e, t, n, r, i) => {
 	let a = Math.min(i, n / 2, r / 2), o = `A${P(a)},${P(a)} 0 0 1`;
 	return `M${P(e + a)},${P(t)} L${P(e + n - a)},${P(t)} ${o} ${P(e + n)},${P(t + a)} L${P(e + n)},${P(t + r - a)} ${o} ${P(e + n - a)},${P(t + r)} L${P(e + a)},${P(t + r)} ${o} ${P(e)},${P(t + r - a)} L${P(e)},${P(t + a)} ${o} ${P(e + a)},${P(t)} Z`;
-}, R = (e, t) => {
+}, ce = (e, t) => {
 	let n = e.rot * Math.PI / 180, r = e.flip ? -t : t, i = Math.cos(n), a = Math.sin(n);
 	return (n, o) => [n * r * i - o * t * a + e.x, n * r * a + o * t * i + e.y];
 };
-function ce(e, t, n) {
-	let r = R(t, n), i = (e) => String(Math.round(e * 100) / 100), a = (e, t) => r(e, t).map(i).join(","), o = 0, s = 0;
+function le(e, t, n) {
+	let r = ce(t, n), i = (e) => String(Math.round(e * 100) / 100), a = (e, t) => r(e, t).map(i).join(","), o = 0, s = 0;
 	return e.replace(/([MLCQHVAaZ])([^MLCQHVAaZ]*)/g, (e, r, c) => {
 		let l = (c.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 		if (r === "Z") return "Z ";
@@ -4488,20 +4488,20 @@ function ce(e, t, n) {
 		return `${r}${u.join(" ")} `;
 	}).trim();
 }
-function z(e, t, n) {
+function R(e, t, n) {
 	return {
 		...e,
 		k: n,
-		pivot: R(t, n)(...e.pivot ?? [0, 0]),
+		pivot: ce(t, n)(...e.pivot ?? [0, 0]),
 		layers: e.layers.map((e) => ({
 			...e,
-			d: ce(e.d, t, n),
+			d: le(e.d, t, n),
 			...e.strokeWidth ? { strokeWidth: Math.round(e.strokeWidth * n * 100) / 100 } : {}
 		}))
 	};
 }
-var le = (e) => e.faceClip ? [e.shell.poly] : [e.shell.poly, e.face.poly];
-function ue(e, t) {
+var ue = (e) => e.faceClip ? [e.shell.poly] : [e.shell.poly, e.face.poly];
+function de(e, t) {
 	let n = Infinity;
 	for (let r = 0, i = e.length - 1; r < e.length; i = r++) {
 		let [a, o] = e[i], [s, c] = e[r];
@@ -4509,9 +4509,9 @@ function ue(e, t) {
 	}
 	return n;
 }
-function de(e, t) {
+function fe(e, t) {
 	let n = Infinity, r = -Infinity;
-	for (let i of le(e)) for (let e = 0, a = i.length - 1; e < i.length; a = e++) {
+	for (let i of ue(e)) for (let e = 0, a = i.length - 1; e < i.length; a = e++) {
 		let [o, s] = i[a], [c, l] = i[e];
 		if (s === l || (s - t) * (l - t) > 0) continue;
 		let u = o + (c - o) * (t - s) / (l - s);
@@ -4519,8 +4519,24 @@ function de(e, t) {
 	}
 	return [n, r];
 }
-var fe = 1.42, pe = 62, me = (e) => {
-	let t = le(e).flat(), n = t.map((e) => e[0]), r = t.map((e) => e[1]);
+function pe(e, t) {
+	let n = [];
+	for (let r of ue(e)) {
+		let e = [];
+		for (let n = 0, i = r.length - 1; n < r.length; i = n++) {
+			let [a, o] = r[i], [s, c] = r[n];
+			(o <= t && c > t || c <= t && o > t) && e.push(a + (s - a) * (t - o) / (c - o));
+		}
+		e.sort((e, t) => e - t);
+		for (let t = 0; t + 1 < e.length; t += 2) n.push([e[t], e[t + 1]]);
+	}
+	n.sort((e, t) => e[0] - t[0]);
+	let r = [];
+	for (let [e, t] of n) !r.length || e > r[r.length - 1][1] + 1 ? r.push([e, t]) : r[r.length - 1][1] = Math.max(r[r.length - 1][1], t);
+	return r;
+}
+var me = 1.42, he = 62, ge = (e) => {
+	let t = ue(e).flat(), n = t.map((e) => e[0]), r = t.map((e) => e[1]);
 	return {
 		x0: Math.min(...n),
 		x1: Math.max(...n),
@@ -4528,18 +4544,18 @@ var fe = 1.42, pe = 62, me = (e) => {
 		y1: Math.max(...r)
 	};
 };
-function he(e) {
-	let t = le(e), n = (e) => Math.min(...t.map((t) => ue(t, e))), { x0: r, x1: i } = me(e), a = {
+function _e(e) {
+	let t = ue(e), n = (e) => Math.min(...t.map((t) => de(t, e))), { x0: r, x1: i } = ge(e), a = {
 		x: (r + i) / 2,
 		y: n((r + i) / 2),
 		rot: 0,
 		flip: !1
 	}, o = Infinity;
 	for (let t = 0; t <= 40; t++) {
-		let s = r + pe + (i - r - 124) * t / 40, c = n(s - pe * .7), l = n(s + pe * .7), u = n(s), d = Math.hypot(s - e.dot.cx, u - e.dot.cy), f = e.dot.r * 2 + pe * fe + 6, p = Math.max(0, f - d) * 6 + Math.abs(c - l) * 1.6 + (u - e.shell.box.y0) * .5 + Math.abs(s - (r + i) / 2) * .16;
+		let s = r + he + (i - r - 124) * t / 40, c = n(s - he * .7), l = n(s + he * .7), u = n(s), d = Math.hypot(s - e.dot.cx, u - e.dot.cy), f = e.dot.r * 2 + he * me + 6, p = Math.max(0, f - d) * 6 + Math.abs(c - l) * 1.6 + (u - e.shell.box.y0) * .5 + Math.abs(s - (r + i) / 2) * .16;
 		if (p < o) {
 			o = p;
-			let t = Math.atan2(l - c, pe * 1.4) * 180 / Math.PI;
+			let t = Math.atan2(l - c, he * 1.4) * 180 / Math.PI;
 			a = {
 				x: s,
 				y: u,
@@ -4550,8 +4566,8 @@ function he(e) {
 	}
 	return a;
 }
-function ge(e) {
-	let t = e.dot.cx < (e.shell.box.x0 + e.shell.box.x1) / 2, n = (e.face.box.y0 + e.face.box.y1) / 2 - 10, [r, i] = de(e, n);
+function ve(e) {
+	let t = e.dot.cx < (e.shell.box.x0 + e.shell.box.x1) / 2, n = (e.face.box.y0 + e.face.box.y1) / 2 - 10, [r, i] = fe(e, n);
 	return {
 		x: t ? i : r,
 		y: n,
@@ -4559,8 +4575,8 @@ function ge(e) {
 		flip: !t
 	};
 }
-function _e(e) {
-	let t = le(e), n = (e) => Math.min(...t.map((t) => ue(t, e))), { x0: r, x1: i, y0: a } = me(e), o = i - r, s = Math.min(pe, o * .12), c = Array.from({ length: 33 }, (t, i) => {
+function ye(e) {
+	let t = ue(e), n = (e) => Math.min(...t.map((t) => de(t, e))), { x0: r, x1: i, y0: a } = ge(e), o = i - r, s = Math.min(he, o * .12), c = Array.from({ length: 33 }, (t, i) => {
 		let c = r + o * (.12 + .76 * i / 32), l = n(c - s * .6), u = n(c + s * .6), d = Math.max(n(c), Math.min(l, u)), f = Math.max(0, e.dot.r * 1.5 + s - Math.hypot(c - e.dot.cx, d - e.dot.cy));
 		return {
 			x: c,
@@ -4581,27 +4597,27 @@ function _e(e) {
 		flip: t === 1
 	}));
 }
-var ve = "#f5bd3d", ye = "#fe6a4a", B = "#23243a", V = (e, t, n) => {
+var be = "#f5bd3d", xe = "#fe6a4a", Se = "#23243a", z = (e, t, n) => {
 	let r = (e) => [
 		1,
 		3,
 		5
 	].map((t) => parseInt(e.slice(t, t + 2), 16)), i = r(e), a = r(t);
 	return `#${i.map((e, t) => Math.round(e + (a[t] - e) * n).toString(16).padStart(2, "0")).join("")}`;
-}, be = (e, t) => {
-	let n = he(e);
-	return t.map((e) => z(e, n, fe));
-}, xe = (e, t, n = t, r = ["earL", "earR"]) => {
-	let [i, a] = _e(e);
-	return [z({
+}, Ce = (e, t) => {
+	let n = _e(e);
+	return t.map((e) => R(e, n, me));
+}, we = (e, t, n = t, r = ["earL", "earR"]) => {
+	let [i, a] = ye(e);
+	return [R({
 		...t,
 		act: r[0]
-	}, i, fe), z({
+	}, i, me), R({
 		...n,
 		act: r[1]
-	}, a, fe)];
-}, Se = "M-56,44 L-50,-60 Q-46,-84 -26,-70 L58,-10 L60,44 Z", Ce = "M-34,30 L-32,-34 Q-30,-46 -20,-40 L30,-4 L30,30 Z", we = "M-36,44 C-54,-40 -52,-150 -12,-156 C32,-156 40,-40 36,44 Z", Te = "M-14,30 C-28,-40 -28,-122 -10,-126 C10,-124 18,-40 14,30 Z", Ee = "M-34,44 C-48,-26 -44,-78 -8,-88 C28,-94 40,-20 36,44 Z", De = "M-32,-66 C-20,-104 34,-108 66,-76 C96,-46 96,-4 76,4 C50,10 22,-34 -26,-44 C-36,-48 -36,-56 -32,-66 Z";
-function Oe(e) {
+	}, a, me)];
+}, Te = "M-56,44 L-50,-60 Q-46,-84 -26,-70 L58,-10 L60,44 Z", Ee = "M-34,30 L-32,-34 Q-30,-46 -20,-40 L30,-4 L30,30 Z", De = "M-36,44 C-54,-40 -52,-150 -12,-156 C32,-156 40,-40 36,44 Z", Oe = "M-14,30 C-28,-40 -28,-122 -10,-126 C10,-124 18,-40 14,30 Z", ke = "M-34,44 C-48,-26 -44,-78 -8,-88 C28,-94 40,-20 36,44 Z", Ae = "M-32,-66 C-20,-104 34,-108 66,-76 C96,-46 96,-4 76,4 C50,10 22,-34 -26,-44 C-36,-48 -36,-56 -32,-66 Z";
+function B(e) {
 	let { eyeL: t, eyeR: n, face: r } = e, i = (n.cx - t.cx) / 2, a = Math.abs(i) < 40;
 	return {
 		l: t,
@@ -4614,47 +4630,47 @@ function Oe(e) {
 		face: r.box
 	};
 }
-var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
-	cat: (e, t, n = "#ffb3a6") => xe(e, {
+var je = (e) => e.face.box.x1 - e.face.box.x0, Me = {
+	cat: (e, t, n = "#ffb3a6") => we(e, {
 		slot: "back",
 		layers: [{
-			d: Se,
+			d: Te,
 			fill: t.shell
 		}, {
-			d: Ce,
+			d: Ee,
 			fill: n
 		}]
 	}),
-	bunny: (e, t, n = "#ffc2cb") => xe(e, {
+	bunny: (e, t, n = "#ffc2cb") => we(e, {
 		slot: "back",
 		layers: [{
-			d: we,
+			d: De,
 			fill: t.shell
 		}, {
-			d: Te,
+			d: Oe,
 			fill: n
 		}]
 	}, {
 		slot: "back",
 		layers: [{
-			d: Ee,
-			fill: V(t.shell, "#000000", .07)
+			d: ke,
+			fill: z(t.shell, "#000000", .07)
 		}, {
-			d: De,
+			d: Ae,
 			fill: t.shell
 		}]
 	}),
-	horns: (e, t, n = "#ff7d5c") => xe(e, {
+	horns: (e, t, n = "#ff7d5c") => we(e, {
 		slot: "back",
 		layers: [{
 			d: "M-36,40 C-40,-14 -38,-48 -64,-78 C-8,-80 38,-34 36,40 Z",
 			fill: n
 		}, {
 			d: "M-34,2 C-12,-14 12,-12 34,0 L36,24 C10,8 -14,8 -36,24 Z",
-			fill: V(n, "#000000", .14)
+			fill: z(n, "#000000", .14)
 		}]
 	}),
-	puppy: (e, t, n = V(t.shell, "#3a1f14", .34)) => xe(e, {
+	puppy: (e, t, n = z(t.shell, "#3a1f14", .34)) => we(e, {
 		slot: "front",
 		layers: [{
 			d: "M26,-16 C-10,-44 -62,-30 -74,30 C-82,76 -72,112 -48,112 C-20,112 -18,66 2,40 C14,24 34,8 26,-16 Z",
@@ -4662,7 +4678,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		}]
 	}, void 0, ["flopL", "flopR"]),
 	helmet: (e, t, n = "#eef4ff") => {
-		let r = le(e).flat(), i = me(e), a = (i.x0 + i.x1) / 2, o = (i.y0 + i.y1) / 2, s = Math.max(...r.map(([e, t]) => Math.hypot(e - a, t - o))) + 20, c = s * 1.1;
+		let r = ue(e).flat(), i = ge(e), a = (i.x0 + i.x1) / 2, o = (i.y0 + i.y1) / 2, s = Math.max(...r.map(([e, t]) => Math.hypot(e - a, t - o))) + 20, c = s * 1.1;
 		return [
 			{
 				slot: "back",
@@ -4693,7 +4709,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 					},
 					{
 						d: I(a - c * .3, o + s - 9, 11),
-						fill: ye
+						fill: xe
 					},
 					{
 						d: I(a - c * .17, o + s - 9, 11),
@@ -4712,8 +4728,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			}
 		];
 	},
-	headphones: (e, t, n = ye) => {
-		let r = (e.face.box.y0 + e.face.box.y1) / 2 - 10, [i, a] = de(e, r), o = me(e).y0 - 34, s = (a - i) / 2 + 6, c = (e, t) => z({
+	headphones: (e, t, n = xe) => {
+		let r = (e.face.box.y0 + e.face.box.y1) / 2 - 10, [i, a] = fe(e, r), o = ge(e).y0 - 34, s = (a - i) / 2 + 6, c = (e, t) => R({
 			slot: "front",
 			act: "beat",
 			layers: [{
@@ -4721,14 +4737,14 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				fill: n
 			}, {
 				d: L(-34, -46, 26, 92, 13),
-				fill: V(n, "#000000", .18)
+				fill: z(n, "#000000", .18)
 			}]
 		}, {
 			x: e,
 			y: r,
 			rot: 0,
 			flip: t
-		}, fe), l = (e) => z({
+		}, me), l = (e) => R({
 			slot: "front",
 			act: "note",
 			i: e,
@@ -4748,7 +4764,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				slot: "back",
 				layers: [{
 					d: `M${P(i - 4)},${P(r)} L${P(i - 4)},${P((o + r) / 2)} C${P(i - 4)},${P(o - 14)} ${P(a + 4)},${P(o - 14)} ${P(a + 4)},${P((o + r) / 2)} L${P(a + 4)},${P(r)}`,
-					stroke: B,
+					stroke: Se,
 					strokeWidth: 30
 				}]
 			},
@@ -4759,19 +4775,74 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		];
 	},
 	goggles: (e, t, n = "#ffb84a") => {
-		let r = Oe(e), i = Math.max(e.shell.box.y0, Math.min(...le(e).map((e) => ue(e, r.cx)))), a = k(r.R * 1.08, 58, 96), o = Math.max(Math.abs(r.dx), a * .94), s = Math.min(r.cy - 24, i + a * .62), [c, l] = de(e, s + 4), u = (e) => [
+		let r = B(e), i = k(r.R * 1.02, 58, 82), a = e.dot, o = a.cx < r.cx ? 1 : -1, s = ge(e).y0, c = null;
+		search: for (let t of [
+			1,
+			.88,
+			.78,
+			.68,
+			.58
+		]) {
+			let n = Math.max(42, i * t), l = n + 10, u = k(Math.abs(r.dx), n * 1.04, n * 1.28), d = s + n * .62, f = r.cy + 4;
+			for (let t = 0; t <= 24; t++) {
+				let i = d + (f - d) * t / 24, s = pe(e, i);
+				for (let e of [
+					0,
+					20,
+					40,
+					60,
+					-20,
+					-40
+				]) {
+					let t = r.cx + o * e, d = t - u, f = t + u;
+					if (d - l < 210 || f + l > 1070 || i - l < 180 || i + l > 1040) continue;
+					let p = Math.hypot(a.cx - d, a.cy - i), m = Math.hypot(a.cx - f, a.cy - i), h = Math.hypot(a.cx - k(a.cx, d, f), a.cy - i);
+					if (p < l + a.r + 12 || m < l + a.r + 12 || h < 16 + a.r + 10) continue;
+					let g = s.find(([e, t]) => e <= d + n * .35 && t >= f - n * .35);
+					if (g) {
+						c = {
+							cx: t,
+							y: i,
+							R: n,
+							dx: u,
+							span: g
+						};
+						break search;
+					}
+				}
+			}
+		}
+		let { cx: l, y: u, R: d, dx: f, span: p } = c ?? {
+			cx: r.cx,
+			y: r.cy,
+			R: Math.max(42, i * .65),
+			dx: Math.max(44, Math.min(Math.abs(r.dx), 56)),
+			span: [r.cx - Math.abs(r.dx), r.cx + Math.abs(r.dx)]
+		}, m = l - f, h = l + f, g = Math.abs(a.cy - u) < a.r + 24, _ = p[0] + 12, v = p[1] - 12;
+		g && a.cx < m && (_ = Math.max(_, a.cx + a.r + 16)), g && a.cx > h && (v = Math.min(v, a.cx - a.r - 16));
+		let y = [];
+		_ < m - d + 6 && y.push({
+			d: `M${P(_)},${P(u)} L${P(m - d + 6)},${P(u)}`,
+			stroke: Se,
+			strokeWidth: 26
+		}), v > h + d - 6 && y.push({
+			d: `M${P(h + d - 6)},${P(u)} L${P(v)},${P(u)}`,
+			stroke: Se,
+			strokeWidth: 26
+		});
+		let b = (e) => [
 			{
-				d: I(e, s, a),
+				d: I(e, u, d),
 				fill: "#bfe9ff",
 				opacity: .62
 			},
 			{
-				d: I(e, s, a),
+				d: I(e, u, d),
 				stroke: n,
 				strokeWidth: 20
 			},
 			{
-				d: `M${P(e - a * .5)},${P(s - a * .12)} A${P(a * .55)},${P(a * .55)} 0 0 1 ${P(e - a * .1)},${P(s - a * .52)}`,
+				d: `M${P(e - d * .5)},${P(u - d * .12)} A${P(d * .55)},${P(d * .55)} 0 0 1 ${P(e - d * .1)},${P(u - d * .52)}`,
 				stroke: "#ffffff",
 				strokeWidth: 12
 			}
@@ -4779,33 +4850,29 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		return [{
 			slot: "front",
 			act: "drop",
-			drop: r.cy - s,
-			pivot: [r.cx, s],
+			drop: Math.max(0, r.cy - u),
+			pivot: [l, u],
 			layers: [
+				...y,
+				...b(m),
+				...b(h),
 				{
-					d: `M${P(c + 6)},${P(s)} L${P(l - 6)},${P(s)}`,
-					stroke: B,
-					strokeWidth: 30
-				},
-				...u(r.cx - o),
-				...u(r.cx + o),
-				{
-					d: L(r.cx - 14, s - 10, 28, 20, 10),
+					d: L(l - Math.max(14, f - d + 6), u - 10, Math.max(28, (f - d + 6) * 2), 20, 10),
 					fill: n
 				}
 			]
 		}];
 	},
 	buddy: (e, t, n = t.face) => {
-		let r = me(e), i = e.dot.cx < (r.x0 + r.x1) / 2, a = n === t.face ? t.ink : B;
-		return [z({
+		let r = ge(e), i = e.dot.cx < (r.x0 + r.x1) / 2, a = n === t.face ? t.ink : Se;
+		return [R({
 			slot: "front",
 			act: "float",
 			pivot: [0, 0],
 			layers: [
 				{
 					d: "M-34,30 C-28,48 28,48 34,30 Z",
-					fill: V(n, "#000000", .12)
+					fill: z(n, "#000000", .12)
 				},
 				{
 					d: L(-44, -40, 88, 78, 32),
@@ -4832,15 +4899,15 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			y: r.y0 - 26,
 			rot: i ? 8 : -8,
 			flip: !1
-		}, fe)];
+		}, me)];
 	},
 	coffee: (e, t, n = "#ffffff") => {
-		let r = me(e), i = e.dot.cx < (r.x0 + r.x1) / 2, a = {
+		let r = ge(e), i = e.dot.cx < (r.x0 + r.x1) / 2, a = {
 			x: i ? r.x1 - 6 : r.x0 + 6,
 			y: r.y1 - 78,
 			rot: 0,
 			flip: !i
-		}, o = (e) => z({
+		}, o = (e) => R({
 			slot: "front",
 			act: "steam",
 			i: e,
@@ -4851,9 +4918,9 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				stroke: "#b9b3c9",
 				strokeWidth: 8
 			}]
-		}, a, fe);
+		}, a, me);
 		return [
-			z({
+			R({
 				slot: "front",
 				act: "beat",
 				layers: [
@@ -4874,16 +4941,16 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 					},
 					{
 						d: "M0,24 C-10,14 -20,8 -18,-4 C-16,-14 -4,-14 0,-4 C4,-14 16,-14 18,-4 C20,8 10,14 0,24 Z",
-						fill: ye
+						fill: xe
 					}
 				]
-			}, a, fe),
+			}, a, me),
 			o(0),
 			o(1),
 			o(2)
 		];
 	},
-	propeller: (e, t, n = "#3f8fe0") => be(e, [{
+	propeller: (e, t, n = "#3f8fe0") => Ce(e, [{
 		slot: "back",
 		layers: [
 			{
@@ -4892,11 +4959,11 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			},
 			{
 				d: "M-20,20 C-22,-24 -10,-34 0,-34 C10,-34 22,-24 20,20 Z",
-				fill: ve
+				fill: be
 			},
 			{
 				d: "M0,-30 L0,-60",
-				stroke: B,
+				stroke: Se,
 				strokeWidth: 9
 			}
 		]
@@ -4907,7 +4974,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		layers: [
 			{
 				d: "M0,-62 C-20,-84 -72,-80 -74,-62 C-72,-46 -20,-44 0,-62 Z",
-				fill: ye
+				fill: xe
 			},
 			{
 				d: "M0,-62 C20,-84 72,-80 74,-62 C72,-46 20,-44 0,-62 Z",
@@ -4915,13 +4982,13 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			},
 			{
 				d: I(0, -62, 9),
-				fill: B
+				fill: Se
 			}
 		]
 	}]),
 	halo: (e, t, n = "#ffc93c") => {
-		let r = me(e), i = k((r.x0 + r.x1) / 2 + (e.dot.cx < (r.x0 + r.x1) / 2 ? 60 : -60), r.x0 + 120, r.x1 - 120);
-		return [z({
+		let r = ge(e), i = k((r.x0 + r.x1) / 2 + (e.dot.cx < (r.x0 + r.x1) / 2 ? 60 : -60), r.x0 + 120, r.x1 - 120);
+		return [R({
 			slot: "front",
 			act: "float",
 			i: 1,
@@ -4939,9 +5006,9 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			y: r.y0 - 66,
 			rot: 0,
 			flip: !1
-		}, fe)];
+		}, me)];
 	},
-	nightcap: (e, t, n = "#6d7fe0") => be(e, [{
+	nightcap: (e, t, n = "#6d7fe0") => Ce(e, [{
 		slot: "front",
 		act: "sway",
 		pivot: [0, 6],
@@ -4952,7 +5019,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			},
 			{
 				d: "M-40,-38 C-24,-58 -8,-68 8,-72 C24,-50 34,-20 34,6 L8,6 C2,-16 -16,-32 -40,-38 Z",
-				fill: V(n, "#ffffff", .28)
+				fill: z(n, "#ffffff", .28)
 			},
 			{
 				d: I(104, 8, 17),
@@ -4966,14 +5033,14 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			fill: "#ffffff"
 		}]
 	}]),
-	beret: (e, t, n = "#e14b4b") => be(e, [{
+	beret: (e, t, n = "#e14b4b") => Ce(e, [{
 		slot: "front",
 		act: "sway",
 		pivot: [0, 10],
 		layers: [
 			{
 				d: "M6,-46 L14,-66",
-				stroke: V(n, "#000000", .25),
+				stroke: z(n, "#000000", .25),
 				strokeWidth: 11
 			},
 			{
@@ -4982,11 +5049,11 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			},
 			{
 				d: "M-52,10 C-20,18 30,18 62,8 C60,20 54,24 46,26 C20,32 -20,32 -42,26 C-50,24 -52,18 -52,10 Z",
-				fill: V(n, "#000000", .25)
+				fill: z(n, "#000000", .25)
 			}
 		]
 	}]),
-	straw: (e, t, n = "#f0cd7c") => be(e, [{
+	straw: (e, t, n = "#f0cd7c") => Ce(e, [{
 		slot: "front",
 		act: "sway",
 		pivot: [0, 10],
@@ -4997,21 +5064,21 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			},
 			{
 				d: "M-54,-14 C-20,-2 20,-2 54,-14 L54,8 L-54,8 Z",
-				fill: ye
+				fill: xe
 			},
 			{
 				d: "M-104,8 C-70,-10 70,-10 104,8 C108,22 60,32 0,32 C-60,32 -108,22 -104,8 Z",
-				fill: V(n, "#a86a1c", .12)
+				fill: z(n, "#a86a1c", .12)
 			},
 			{
 				d: "M-76,12 C-30,2 30,2 76,12",
-				stroke: V(n, "#a86a1c", .4),
+				stroke: z(n, "#a86a1c", .4),
 				strokeWidth: 4
 			}
 		]
 	}]),
-	shades: (e, t, n = B) => {
-		let { l: r, r: i, R: a, cy: o, face: s, cx: c } = Oe(e), l = a * 1.16, u = a * 1.16, d = (e) => `M${P(e - u)},${P(o - l * .62)} L${P(e + u)},${P(o - l * .62)} L${P(e + u * .9)},${P(o + l * .2)} C${P(e + u * .8)},${P(o + l * .86)} ${P(e - u * .8)},${P(o + l * .86)} ${P(e - u * .9)},${P(o + l * .2)} Z`, f = (e) => ({
+	shades: (e, t, n = Se) => {
+		let { l: r, r: i, R: a, cy: o, face: s, cx: c } = B(e), l = a * 1.16, u = a * 1.16, d = (e) => `M${P(e - u)},${P(o - l * .62)} L${P(e + u)},${P(o - l * .62)} L${P(e + u * .9)},${P(o + l * .2)} C${P(e + u * .8)},${P(o + l * .86)} ${P(e - u * .8)},${P(o + l * .86)} ${P(e - u * .9)},${P(o + l * .2)} Z`, f = (e) => ({
 			d: `M${P(e - u * .5)},${P(o + l * .24)} L${P(e - u * .02)},${P(o - l * .34)}`,
 			stroke: "#ffffff",
 			strokeWidth: 13,
@@ -5039,8 +5106,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			]
 		}];
 	},
-	specs: (e, t, n = V(t.ink, t.face, .12)) => {
-		let { l: r, r: i, R: a, cy: o, face: s, cx: c } = Oe(e), l = a * 1.06;
+	specs: (e, t, n = z(t.ink, t.face, .12)) => {
+		let { l: r, r: i, R: a, cy: o, face: s, cx: c } = B(e), l = a * 1.06;
 		return [{
 			slot: "eyes",
 			act: "slip",
@@ -5065,8 +5132,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			]
 		}];
 	},
-	visor: (e, t, n = B) => {
-		let { l: r, r: i, R: a, cy: o } = Oe(e), s = t.dot, c = a * 1.02;
+	visor: (e, t, n = Se) => {
+		let { l: r, r: i, R: a, cy: o } = B(e), s = t.dot, c = a * 1.02;
 		return [{
 			slot: "eyes",
 			layers: [{
@@ -5087,8 +5154,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			}]
 		}))];
 	},
-	patch: (e, t, n = B) => {
-		let { r, R: i, cy: a, face: o } = Oe(e), s = i * 1.02;
+	patch: (e, t, n = Se) => {
+		let { r, R: i, cy: a, face: o } = B(e), s = i * 1.02;
 		return [{
 			slot: "eyes",
 			layers: [{
@@ -5104,7 +5171,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		}];
 	},
 	lashes: (e, t, n = t.ink) => {
-		let { l: r, r: i, R: a } = Oe(e), o = (e, t) => {
+		let { l: r, r: i, R: a } = B(e), o = (e, t) => {
 			let n = e.cx + t * e.w * .3, r = e.cy - e.h / 2 + e.w * .24, i = Math.max(24, a * .42);
 			return `M${P(n)},${P(r)} L${P(n + t * i)},${P(r - i * .62)} M${P(n + t * e.w * .12)},${P(r + i * .42)} L${P(n + t * i * 1.2)},${P(r + i * .16)}`;
 		};
@@ -5119,8 +5186,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		}];
 	},
 	pencil: (e, t, n = "#ffc23c") => {
-		let r = k(ke(e) / 318, .8, 1.6);
-		return [z({
+		let r = k(je(e) / 318, .8, 1.6);
+		return [R({
 			slot: "mouth",
 			act: "chew",
 			layers: [
@@ -5130,7 +5197,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				},
 				{
 					d: "M-128,-15 L92,-15 L92,-5 L-128,-5 Z",
-					fill: V(n, "#ffffff", .35)
+					fill: z(n, "#ffffff", .35)
 				},
 				{
 					d: "M92,-15 L132,0 L92,15 Z",
@@ -5138,7 +5205,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				},
 				{
 					d: "M118,-5.500 L132,0 L118,5.500 Z",
-					fill: B
+					fill: Se
 				},
 				{
 					d: "M-146,-15 L-126,-15 L-126,15 L-146,15 Z",
@@ -5157,8 +5224,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		}, r)];
 	},
 	grass: (e, t, n = "#4ea865") => {
-		let r = k(ke(e) / 300, .9, 1.6);
-		return [z({
+		let r = k(je(e) / 300, .9, 1.6);
+		return [R({
 			slot: "mouth",
 			act: "sway",
 			pivot: [10, 4],
@@ -5170,7 +5237,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				},
 				{
 					d: "M150,-66 C140,-96 158,-120 180,-126 C192,-104 182,-76 150,-66 Z",
-					fill: ve
+					fill: be
 				},
 				{
 					d: "M132,-48 C108,-62 106,-84 114,-100 C136,-94 144,-70 132,-48 Z",
@@ -5189,8 +5256,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		}, r)];
 	},
 	gum: (e, t, n = "#ff8fb8") => {
-		let r = k(ke(e) / 390, .7, 1.25);
-		return [z({
+		let r = k(je(e) / 390, .7, 1.25);
+		return [R({
 			slot: "mouth",
 			act: "puff",
 			pivot: [0, 0],
@@ -5201,7 +5268,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 				},
 				{
 					d: I(0, 34, 66),
-					stroke: V(n, "#7a1040", .16),
+					stroke: z(n, "#7a1040", .16),
 					strokeWidth: 6
 				},
 				{
@@ -5230,7 +5297,7 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 			}]
 		}];
 	}
-}, je = {
+}, Ne = {
 	cat: {
 		size: .84,
 		dy: 52
@@ -5254,10 +5321,6 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 	headphones: {
 		size: .78,
 		dy: 44
-	},
-	goggles: {
-		size: 1,
-		dy: 0
 	},
 	buddy: {
 		size: .78,
@@ -5294,8 +5357,8 @@ var ke = (e) => e.face.box.x1 - e.face.box.x0, Ae = {
 		dy: 0
 	}
 };
-function Me(e, t, n) {
-	return t.flatMap((t) => t.id === "art" ? t.parts.map((e) => z(e, e.slot === "mouth" ? {
+function Pe(e, t, n) {
+	return t.flatMap((t) => t.id === "art" ? t.parts.map((e) => R(e, e.slot === "mouth" ? {
 		x: 0,
 		y: 0,
 		rot: 0,
@@ -5305,21 +5368,21 @@ function Me(e, t, n) {
 		y: n.ty,
 		rot: 0,
 		flip: !1
-	}, n.s)) : Ae[t.id](e, e.palette, t.tone));
+	}, n.s)) : Me[t.id](e, e.palette, t.tone));
 }
 //#endregion
 //#region src/library/shapes.ts
-var H = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), U = (e, t) => [e[0] - t[0], e[1] - t[1]], Ne = (e, t) => [e[0] + t[0], e[1] + t[1]], W = (e, t) => [e[0] * t, e[1] * t], Pe = (e) => Math.hypot(e[0], e[1]), Fe = (e) => {
-	let t = Pe(e) || 1;
+var V = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), H = (e, t) => [e[0] - t[0], e[1] - t[1]], U = (e, t) => [e[0] + t[0], e[1] + t[1]], W = (e, t) => [e[0] * t, e[1] * t], Fe = (e) => Math.hypot(e[0], e[1]), Ie = (e) => {
+	let t = Fe(e) || 1;
 	return [e[0] / t, e[1] / t];
-}, Ie = (e, t) => e[0] * t[0] + e[1] * t[1], Le = (e, t) => e[0] * t[1] - e[1] * t[0];
-function Re(e, t, n, r) {
+}, Le = (e, t) => e[0] * t[0] + e[1] * t[1], Re = (e, t) => e[0] * t[1] - e[1] * t[0];
+function ze(e, t, n, r) {
 	let i = Math.atan2(t[1] - e[1], t[0] - e[0]), a = Math.atan2(n[1] - e[1], n[0] - e[0]), o = r ? a - i : i - a;
 	for (; o < 0;) o += Math.PI * 2;
 	for (; o >= Math.PI * 2;) o -= Math.PI * 2;
 	return o;
 }
-function ze(e, t, n, r, i) {
+function Be(e, t, n, r, i) {
 	return {
 		k: "A",
 		a: e,
@@ -5327,13 +5390,13 @@ function ze(e, t, n, r, i) {
 		r,
 		c: n,
 		sweep: i,
-		large: +(Re(n, e, t, i) > Math.PI)
+		large: +(ze(n, e, t, i) > Math.PI)
 	};
 }
-function Be(e) {
+function Ve(e) {
 	let t = e.length, n = e.map((e) => [e[0], e[1]]), r = [];
 	for (let i = 0; i < t; i++) {
-		let a = n[(i - 1 + t) % t], o = n[i], s = n[(i + 1) % t], c = Fe(U(o, a)), l = Fe(U(s, o)), u = e[i][2] ?? 0, d = Math.max(-1, Math.min(1, Ie(W(c, -1), l))), f = Math.acos(d);
+		let a = n[(i - 1 + t) % t], o = n[i], s = n[(i + 1) % t], c = Ie(H(o, a)), l = Ie(H(s, o)), u = e[i][2] ?? 0, d = Math.max(-1, Math.min(1, Le(W(c, -1), l))), f = Math.acos(d);
 		if (u <= 0 || f < .001 || Math.PI - f < .001) {
 			r.push({
 				a: o,
@@ -5343,23 +5406,23 @@ function Be(e) {
 			});
 			continue;
 		}
-		let p = u / Math.tan(f / 2), m = Math.min(Pe(U(o, a)), Pe(U(s, o))) / 2;
+		let p = u / Math.tan(f / 2), m = Math.min(Fe(H(o, a)), Fe(H(s, o))) / 2;
 		p > m && (p = m, u = p * Math.tan(f / 2));
-		let h = U(o, W(c, p)), g = Ne(o, W(l, p)), _ = Ne(o, W(Fe(U(l, c)), u / Math.sin(f / 2)));
+		let h = H(o, W(c, p)), g = U(o, W(l, p)), _ = U(o, W(Ie(H(l, c)), u / Math.sin(f / 2)));
 		r.push({
 			a: h,
 			b: g,
 			c: _,
 			r: u,
-			sweep: +(Le(c, l) > 0)
+			sweep: +(Re(c, l) > 0)
 		});
 	}
 	let i = [];
 	for (let e = 0; e < t; e++) {
 		let n = r[e];
-		n.r > 0 && n.c && i.push(ze(n.a, n.b, n.c, n.r, n.sweep));
+		n.r > 0 && n.c && i.push(Be(n.a, n.b, n.c, n.r, n.sweep));
 		let a = r[(e + 1) % t];
-		Pe(U(a.a, n.b)) > 1e-6 && i.push({
+		Fe(H(a.a, n.b)) > 1e-6 && i.push({
 			k: "L",
 			a: n.b,
 			b: a.a
@@ -5367,29 +5430,29 @@ function Be(e) {
 	}
 	return i;
 }
-function Ve(e, t, n, r) {
-	let i = Pe(U(n, e));
+function He(e, t, n, r) {
+	let i = Fe(H(n, e));
 	if (i < 1e-9 || i > t + r || i < Math.abs(t - r)) return [];
-	let a = (t * t - r * r + i * i) / (2 * i), o = Math.sqrt(Math.max(0, t * t - a * a)), s = Fe(U(n, e)), c = Ne(e, W(s, a)), l = [-s[1], s[0]];
-	return o < 1e-9 ? [c] : [Ne(c, W(l, o)), Ne(c, W(l, -o))];
+	let a = (t * t - r * r + i * i) / (2 * i), o = Math.sqrt(Math.max(0, t * t - a * a)), s = Ie(H(n, e)), c = U(e, W(s, a)), l = [-s[1], s[0]];
+	return o < 1e-9 ? [c] : [U(c, W(l, o)), U(c, W(l, -o))];
 }
-function He(e, t) {
-	let n = Re(e.c, e.a, e.b, e.sweep), r = Re(e.c, e.a, t, e.sweep);
+function Ue(e, t) {
+	let n = ze(e.c, e.a, e.b, e.sweep), r = ze(e.c, e.a, t, e.sweep);
 	return r <= n + 1e-9 ? r / Math.max(n, 1e-9) : -1;
 }
-function Ue(e, t, n) {
+function We(e, t, n) {
 	let r = [];
 	return e.forEach((e, i) => {
 		if (e.k === "L") {
-			let a = U(e.b, e.a), o = Pe(a), s = W(a, 1 / o), c = U(e.a, t), l = Ie(c, s), u = Ie(c, c) - n * n, d = l * l - u;
+			let a = H(e.b, e.a), o = Fe(a), s = W(a, 1 / o), c = H(e.a, t), l = Le(c, s), u = Le(c, c) - n * n, d = l * l - u;
 			if (d < 0) return;
 			for (let t of [-l - Math.sqrt(d), -l + Math.sqrt(d)]) t > 1e-9 && t < o - 1e-9 && r.push({
 				seg: i,
-				p: Ne(e.a, W(s, t)),
+				p: U(e.a, W(s, t)),
 				at: i + t / o
 			});
-		} else for (let a of Ve(e.c, e.r, t, n)) {
-			let t = He(e, a);
+		} else for (let a of He(e.c, e.r, t, n)) {
+			let t = Ue(e, a);
 			t > 1e-9 && t < 1 - 1e-9 && r.push({
 				seg: i,
 				p: a,
@@ -5398,83 +5461,83 @@ function Ue(e, t, n) {
 		}
 	}), r.sort((e, t) => e.at - t.at);
 }
-function We(e, t, n, r, i) {
+function Ge(e, t, n, r, i) {
 	let a = [];
 	if (e.k === "L") {
-		let i = Fe(U(e.b, e.a)), o = [-i[1], i[0]], s = Ne(e.a, W(o, r)), c = U(s, t), l = Ie(c, i), u = Ie(c, c) - (n + r) ** 2, d = l * l - u;
-		d >= 0 && (a = [-l - Math.sqrt(d), -l + Math.sqrt(d)].map((e) => Ne(s, W(i, e))));
+		let i = Ie(H(e.b, e.a)), o = [-i[1], i[0]], s = U(e.a, W(o, r)), c = H(s, t), l = Le(c, i), u = Le(c, c) - (n + r) ** 2, d = l * l - u;
+		d >= 0 && (a = [-l - Math.sqrt(d), -l + Math.sqrt(d)].map((e) => U(s, W(i, e))));
 	} else {
 		let i = e.sweep === 1 ? e.r - r : e.r + r;
-		a = Ve(e.c, i, t, n + r);
+		a = He(e.c, i, t, n + r);
 	}
-	if (!a.length) throw Error(`notch fillet r${H(r)} does not fit`);
-	return a.sort((e, t) => Pe(U(e, i)) - Pe(U(t, i)))[0];
-}
-function Ge(e, t) {
-	if (e.k === "L") {
-		let n = U(e.b, e.a), r = Ie(U(t, e.a), n) / Ie(n, n);
-		return r >= -1e-6 && r <= 1 + 1e-6;
-	}
-	return He(e, t) >= 0;
+	if (!a.length) throw Error(`notch fillet r${V(r)} does not fit`);
+	return a.sort((e, t) => Fe(H(e, i)) - Fe(H(t, i)))[0];
 }
 function Ke(e, t) {
 	if (e.k === "L") {
-		let n = Fe(U(e.b, e.a));
-		return Ne(e.a, W(n, Ie(U(t, e.a), n)));
+		let n = H(e.b, e.a), r = Le(H(t, e.a), n) / Le(n, n);
+		return r >= -1e-6 && r <= 1 + 1e-6;
 	}
-	return Ne(e.c, W(Fe(U(t, e.c)), e.r));
+	return Ue(e, t) >= 0;
 }
-function qe(e, t, n) {
+function qe(e, t) {
+	if (e.k === "L") {
+		let n = Ie(H(e.b, e.a));
+		return U(e.a, W(n, Le(H(t, e.a), n)));
+	}
+	return U(e.c, W(Ie(H(t, e.c)), e.r));
+}
+function Je(e, t, n) {
 	let r = n === "head" ? e.a : t, i = n === "head" ? t : e.b;
-	return Pe(U(i, r)) < 1e-6 ? null : e.k === "L" ? {
+	return Fe(H(i, r)) < 1e-6 ? null : e.k === "L" ? {
 		k: "L",
 		a: r,
 		b: i
-	} : ze(r, i, e.c, e.r, e.sweep);
+	} : Be(r, i, e.c, e.r, e.sweep);
 }
-function Je(e, t) {
+function Ye(e, t) {
 	let n = [t.cx, t.cy], r = t.r;
-	if (Pe(U(e[0].a, n)) < r) {
-		let t = e.findIndex((e) => Pe(U(e.a, n)) > r + 1);
+	if (Fe(H(e[0].a, n)) < r) {
+		let t = e.findIndex((e) => Fe(H(e.a, n)) > r + 1);
 		e = [...e.slice(t), ...e.slice(0, t)];
 	}
-	let i = Ue(e, n, r);
-	if (i.length !== 2) throw Error(`notch at ${H(t.cx)},${H(t.cy)} r${H(r)} must cross the outline exactly twice (got ${i.length})`);
+	let i = We(e, n, r);
+	if (i.length !== 2) throw Error(`notch at ${V(t.cx)},${V(t.cy)} r${V(r)} must cross the outline exactly twice (got ${i.length})`);
 	let [a, o] = i, s = t.fillet, c = (t, i, a) => {
 		for (let o = 0; o < 3; o++) {
 			let c = t + a * o;
 			if (c < 0 || c >= e.length) break;
 			try {
-				let t = We(e[c], n, r, s, i), a = Ke(e[c], t);
-				if (Ge(e[c], a)) return {
+				let t = Ge(e[c], n, r, s, i), a = qe(e[c], t);
+				if (Ke(e[c], a)) return {
 					seg: c,
 					F: t,
 					P: a
 				};
 			} catch {}
 		}
-		let o = We(e[t], n, r, s, i);
+		let o = Ge(e[t], n, r, s, i);
 		return {
 			seg: t,
 			F: o,
-			P: Ke(e[t], o)
+			P: qe(e[t], o)
 		};
 	}, l = c(a.seg, a.p, -1), u = c(o.seg, o.p, 1), d = l.F, f = u.F, p = l.P, m = u.P;
 	a.seg = l.seg, o.seg = u.seg;
-	let h = Ne(n, W(U(d, n), r / (r + s))), g = Ne(n, W(U(f, n), r / (r + s))), _ = e.slice(0, a.seg), v = qe(e[a.seg], p, "head");
-	v && _.push(v), s > 0 && _.push(ze(p, h, d, s, 1)), _.push(ze(s > 0 ? h : p, s > 0 ? g : m, n, r, 0)), s > 0 && _.push(ze(g, m, f, s, 1));
-	let y = qe(e[o.seg], m, "tail");
+	let h = U(n, W(H(d, n), r / (r + s))), g = U(n, W(H(f, n), r / (r + s))), _ = e.slice(0, a.seg), v = Je(e[a.seg], p, "head");
+	v && _.push(v), s > 0 && _.push(Be(p, h, d, s, 1)), _.push(Be(s > 0 ? h : p, s > 0 ? g : m, n, r, 0)), s > 0 && _.push(Be(g, m, f, s, 1));
+	let y = Je(e[o.seg], m, "tail");
 	return y && _.push(y), _.push(...e.slice(o.seg + 1)), _;
 }
-function Ye(e) {
-	let t = `M${H(e[0].a[0])},${H(e[0].a[1])}`;
-	for (let n of e) n.k === "L" ? t += ` L${H(n.b[0])},${H(n.b[1])}` : t += ` A${H(n.r)},${H(n.r)} 0 ${n.large} ${n.sweep} ${H(n.b[0])},${H(n.b[1])}`;
+function Xe(e) {
+	let t = `M${V(e[0].a[0])},${V(e[0].a[1])}`;
+	for (let n of e) n.k === "L" ? t += ` L${V(n.b[0])},${V(n.b[1])}` : t += ` A${V(n.r)},${V(n.r)} 0 ${n.large} ${n.sweep} ${V(n.b[0])},${V(n.b[1])}`;
 	return t + " Z";
 }
-function Xe(e, t = Math.PI / 36) {
+function Ze(e, t = Math.PI / 36) {
 	let n = [];
 	for (let r of e) if (n.push(r.a), r.k === "A") {
-		let e = Re(r.c, r.a, r.b, r.sweep), i = Math.atan2(r.a[1] - r.c[1], r.a[0] - r.c[0]), a = Math.max(1, Math.ceil(e / t));
+		let e = ze(r.c, r.a, r.b, r.sweep), i = Math.atan2(r.a[1] - r.c[1], r.a[0] - r.c[0]), a = Math.max(1, Math.ceil(e / t));
 		for (let t = 1; t < a; t++) {
 			let o = i + (r.sweep ? 1 : -1) * (e * t) / a;
 			n.push([r.c[0] + r.r * Math.cos(o), r.c[1] + r.r * Math.sin(o)]);
@@ -5482,7 +5545,7 @@ function Xe(e, t = Math.PI / 36) {
 	}
 	return n;
 }
-function Ze(e) {
+function Qe(e) {
 	let t = Infinity, n = Infinity, r = -Infinity, i = -Infinity;
 	for (let [a, o] of e) a < t && (t = a), o < n && (n = o), a > r && (r = a), o > i && (i = o);
 	return {
@@ -5492,7 +5555,7 @@ function Ze(e) {
 		y1: i
 	};
 }
-function Qe(e) {
+function $e(e) {
 	let t = typeof e.r == "number" ? [
 		e.r,
 		e.r,
@@ -5526,9 +5589,9 @@ function Qe(e) {
 		notches: e.notches
 	};
 }
-function $e(e) {
+function et(e) {
 	if (e.type === "path") {
-		let t = $e(e.approx);
+		let t = et(e.approx);
 		return {
 			d: e.d,
 			poly: t.poly,
@@ -5536,9 +5599,9 @@ function $e(e) {
 		};
 	}
 	if (e.type === "circle") {
-		let { cx: t, cy: n, r } = e, i = Xe([ze([t - r, n], [t + r, n], [t, n], r, 1), ze([t + r, n], [t - r, n], [t, n], r, 1)]);
+		let { cx: t, cy: n, r } = e, i = Ze([Be([t - r, n], [t + r, n], [t, n], r, 1), Be([t + r, n], [t - r, n], [t, n], r, 1)]);
 		return {
-			d: `M${H(t - r)},${H(n)} A${H(r)},${H(r)} 0 1 1 ${H(t + r)},${H(n)} A${H(r)},${H(r)} 0 1 1 ${H(t - r)},${H(n)} Z`,
+			d: `M${V(t - r)},${V(n)} A${V(r)},${V(r)} 0 1 1 ${V(t + r)},${V(n)} A${V(r)},${V(r)} 0 1 1 ${V(t - r)},${V(n)} Z`,
 			poly: i,
 			box: {
 				x0: t - r,
@@ -5548,21 +5611,21 @@ function $e(e) {
 			}
 		};
 	}
-	let t = e.type === "rect" ? Qe(e) : e, n = Be(t.pts);
-	for (let e of t.notches ?? []) n = Je(n, e);
-	let r = Xe(n);
+	let t = e.type === "rect" ? $e(e) : e, n = Ve(t.pts);
+	for (let e of t.notches ?? []) n = Ye(n, e);
+	let r = Ze(n);
 	return {
-		d: Ye(n),
+		d: Xe(n),
 		poly: r,
-		box: Ze(r)
+		box: Qe(r)
 	};
 }
-var et = (e, t) => [
+var tt = (e, t) => [
 	e[0] * t.s + t.tx,
 	e[1] * t.s + t.ty,
 	e[2] === void 0 ? void 0 : e[2] * t.s
 ];
-function tt(e, t) {
+function nt(e, t) {
 	let n = (e) => e?.map((e) => ({
 		cx: e.cx * t.s + t.tx,
 		cy: e.cy * t.s + t.ty,
@@ -5590,7 +5653,7 @@ function tt(e, t) {
 		}
 		case "poly": return {
 			type: "poly",
-			pts: e.pts.map((e) => et(e, t)),
+			pts: e.pts.map((e) => tt(e, t)),
 			notches: n(e.notches)
 		};
 		case "path":
@@ -5598,8 +5661,8 @@ function tt(e, t) {
 			return e;
 	}
 }
-function nt(e, t, n, r) {
-	let i = e.type === "rect" ? Qe(e) : e, a = t * Math.PI / 180, o = Math.cos(a), s = Math.sin(a), c = (e, t) => [n + (e - n) * o - (t - r) * s, r + (e - n) * s + (t - r) * o];
+function rt(e, t, n, r) {
+	let i = e.type === "rect" ? $e(e) : e, a = t * Math.PI / 180, o = Math.cos(a), s = Math.sin(a), c = (e, t) => [n + (e - n) * o - (t - r) * s, r + (e - n) * s + (t - r) * o];
 	return {
 		type: "poly",
 		pts: i.pts.map((e) => [...c(e[0], e[1]), e[2]]),
@@ -5613,7 +5676,7 @@ function nt(e, t, n, r) {
 		})
 	};
 }
-function rt(e, t, n) {
+function it(e, t, n) {
 	let r = !1;
 	for (let i = 0, a = n.length - 1; i < n.length; a = i++) {
 		let [o, s] = n[i], [c, l] = n[a];
@@ -5621,7 +5684,7 @@ function rt(e, t, n) {
 	}
 	return r;
 }
-function it(e, t, n) {
+function at(e, t, n) {
 	let r = Infinity;
 	for (let i = 0, a = n.length - 1; i < n.length; a = i++) {
 		let o = n[a], s = n[i], c = s[0] - o[0], l = s[1] - o[1], u = Math.max(0, Math.min(1, ((e - o[0]) * c + (t - o[1]) * l) / (c * c + l * l || 1))), d = Math.hypot(e - (o[0] + c * u), t - (o[1] + l * u));
@@ -5629,15 +5692,15 @@ function it(e, t, n) {
 	}
 	return r;
 }
-function at(e, t, n, r) {
-	return rt(e, t, r) && it(e, t, r) >= n;
-}
 function ot(e, t, n, r) {
-	return !rt(e, t, r) && it(e, t, r) >= n;
+	return it(e, t, r) && at(e, t, r) >= n;
+}
+function st(e, t, n, r) {
+	return !it(e, t, r) && at(e, t, r) >= n;
 }
 //#endregion
 //#region src/library/character.ts
-var st = {
+var ct = {
 	eyeL: {
 		cx: 589,
 		cy: 690,
@@ -5662,7 +5725,7 @@ var st = {
 		h: 506
 	},
 	shellArea: 514500
-}, ct = {
+}, lt = {
 	centre: {
 		x: 627.5,
 		y: 601
@@ -5686,7 +5749,7 @@ var st = {
 		}
 	}
 };
-function lt(e) {
+function ut(e) {
 	let t = e.replace("#", ""), n = parseInt(t.length === 3 ? t.split("").map((e) => e + e).join("") : t, 16);
 	return [
 		n >> 16 & 255,
@@ -5694,26 +5757,26 @@ function lt(e) {
 		n & 255
 	];
 }
-function ut([e, t, n]) {
+function dt([e, t, n]) {
 	let r = (e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0");
 	return `#${r(e)}${r(t)}${r(n)}`;
 }
-function dt(e, t) {
-	let [n, r, i] = lt(e), a = t > 0 ? 255 : 0, o = Math.abs(t);
-	return ut([
+function ft(e, t) {
+	let [n, r, i] = ut(e), a = t > 0 ? 255 : 0, o = Math.abs(t);
+	return dt([
 		n + (a - n) * o,
 		r + (a - r) * o,
 		i + (a - i) * o
 	]);
 }
-function ft(e) {
-	let [t, n, r] = lt(e).map((e) => {
+function pt(e) {
+	let [t, n, r] = ut(e).map((e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-var pt = {
+var mt = {
 	indigo: "#2d3272",
 	mint: "#cff0e6",
 	coral: "#fe6a4a",
@@ -5729,59 +5792,59 @@ var pt = {
 		"#2d3272",
 		"#ffbf3c"
 	]
-}, mt = (e) => dt(e, ft(e) < .2 ? .03 : .15), ht = (e) => dt(e, ft(e) < .2 ? -.08 : -.025), gt = (e) => {
-	let [t, n, r] = lt(e);
+}, ht = (e) => ft(e, pt(e) < .2 ? .03 : .15), gt = (e) => ft(e, pt(e) < .2 ? -.08 : -.025), _t = (e) => {
+	let [t, n, r] = ut(e);
 	return .2126 * t + .7152 * n + .0722 * r;
 };
-function _t(e, t) {
+function vt(e, t) {
 	let n = e;
-	for (let e = 0; e < 6 && Math.abs(gt(n) - gt(t)) < 70; e++) n = dt(n, gt(t) > gt(n) ? -.14 : .14);
+	for (let e = 0; e < 6 && Math.abs(_t(n) - _t(t)) < 70; e++) n = ft(n, _t(t) > _t(n) ? -.14 : .14);
 	return n;
 }
-function vt(e) {
-	let t = ft(e.ink) > .45;
+function yt(e) {
+	let t = pt(e.ink) > .45;
 	return {
 		shell: e.shell,
-		shellLift: e.shellLift ?? mt(e.shell),
-		shellDeep: e.shellDeep ?? ht(e.shell),
+		shellLift: e.shellLift ?? ht(e.shell),
+		shellDeep: e.shellDeep ?? gt(e.shell),
 		face: e.face,
-		faceLift: e.faceLift ?? mt(e.face),
-		faceDeep: e.faceDeep ?? ht(e.face),
+		faceLift: e.faceLift ?? ht(e.face),
+		faceDeep: e.faceDeep ?? gt(e.face),
 		ink: e.ink,
 		mouth: e.mouth ?? e.ink,
 		dot: e.dot,
-		dotLift: e.dotLift ?? dt(e.dot, .2),
+		dotLift: e.dotLift ?? ft(e.dot, .2),
 		shine: e.shine ?? (t ? "#ffffff" : "#effcf7"),
-		blush: e.blush ?? pt.blush,
-		tear: e.tear ?? pt.tear,
-		tearLift: e.tearLift ?? pt.tearLift,
-		tongue: e.tongue ?? pt.coralLift,
-		shadow: pt.shadow,
-		offline: pt.offline,
-		track: e.track ?? (ft(e.shell) < .2 ? pt.mint : pt.indigo),
-		trackOpacity: e.trackOpacity ?? (ft(e.shell) < .2 ? .4 : .22),
-		gauge: _t(e.dot, e.shell),
+		blush: e.blush ?? mt.blush,
+		tear: e.tear ?? mt.tear,
+		tearLift: e.tearLift ?? mt.tearLift,
+		tongue: e.tongue ?? mt.coralLift,
+		shadow: mt.shadow,
+		offline: mt.offline,
+		track: e.track ?? (pt(e.shell) < .2 ? mt.mint : mt.indigo),
+		trackOpacity: e.trackOpacity ?? (pt(e.shell) < .2 ? .4 : .22),
+		gauge: vt(e.dot, e.shell),
 		bubble: "#ffffff",
-		bubbleEdge: _t(e.dot, "#f6f3ec"),
-		ask: pt.indigo,
+		bubbleEdge: vt(e.dot, "#f6f3ec"),
+		ask: mt.indigo,
 		check: "#ffffff",
 		mark: e.mark ?? "#ffffff",
 		spark: e.dot,
 		confetti: [
 			e.dot,
 			"#5fc4a6",
-			pt.indigo,
+			mt.indigo,
 			"#ffbf3c"
 		]
 	};
 }
-function yt(e) {
+function bt(e) {
 	let t = (e) => Array.isArray(e) ? `[${e.map(t).join(",")}]` : e && typeof e == "object" ? `{${Object.keys(e).sort().map((n) => `${n}:${t(e[n])}`).join(",")}}` : JSON.stringify(e), { design: n, ...r } = e, i = `v7|${t(r)}`, a = 2166136261;
 	for (let e = 0; e < i.length; e++) a = Math.imul(a ^ i.charCodeAt(e), 16777619);
 	return (a >>> 0).toString(16).padStart(8, "0");
 }
 var G = (e) => e * Math.PI / 180;
-function bt(e) {
+function xt(e) {
 	return {
 		x0: Math.min(...e.map((e) => e.x0)),
 		y0: Math.min(...e.map((e) => e.y0)),
@@ -5789,7 +5852,7 @@ function bt(e) {
 		y1: Math.max(...e.map((e) => e.y1))
 	};
 }
-function xt(e, t, n) {
+function St(e, t, n) {
 	let r = Infinity;
 	for (let i = 0, a = e.length - 1; i < e.length; a = i++) {
 		let [o, s] = e[a], [c, l] = e[i];
@@ -5799,7 +5862,7 @@ function xt(e, t, n) {
 	}
 	return r;
 }
-var K = (e) => Math.round(e * 100) / 100, St = (e, t) => {
+var K = (e) => Math.round(e * 100) / 100, Ct = (e, t) => {
 	let n = {
 		x: 0,
 		y: 0,
@@ -5834,7 +5897,7 @@ var K = (e) => Math.round(e * 100) / 100, St = (e, t) => {
 	};
 };
 function q(t, n = {}) {
-	let r = $e(t.shell), i = $e(t.face), a = {
+	let r = et(t.shell), i = et(t.face), a = {
 		x0: t.dot.cx - t.dot.r,
 		y0: t.dot.cy - t.dot.r,
 		x1: t.dot.cx + t.dot.r,
@@ -5844,19 +5907,19 @@ function q(t, n = {}) {
 		y0: o[1],
 		x1: o[2],
 		y1: o[3]
-	} : bt(t.faceClip === "none" ? [
+	} : xt(t.faceClip === "none" ? [
 		r.box,
 		i.box,
 		a
-	] : [r.box, a]), c = s.x1 - s.x0, u = s.y1 - s.y0, d = t.fit?.size ?? 1, f = K(Math.min(ct.size.w / c, ct.size.h / u) * d * 1e3) / 1e3, p = {
+	] : [r.box, a]), c = s.x1 - s.x0, u = s.y1 - s.y0, d = t.fit?.size ?? 1, f = K(Math.min(lt.size.w / c, lt.size.h / u) * d * 1e3) / 1e3, p = {
 		s: f,
-		tx: K(ct.centre.x + (t.fit?.dx ?? 0) - (s.x0 + s.x1) / 2 * f),
-		ty: K(ct.centre.y + (t.fit?.dy ?? 0) - (s.y0 + s.y1) / 2 * f)
-	}, m = (e) => e * p.s + p.tx, h = (e) => e * p.s + p.ty, g = (e) => e * p.s, _ = $e(tt(t.shell, p)), v = tt(t.face, p), y = $e(v), b = t.faceRotate ? {
+		tx: K(lt.centre.x + (t.fit?.dx ?? 0) - (s.x0 + s.x1) / 2 * f),
+		ty: K(lt.centre.y + (t.fit?.dy ?? 0) - (s.y0 + s.y1) / 2 * f)
+	}, m = (e) => e * p.s + p.tx, h = (e) => e * p.s + p.ty, g = (e) => e * p.s, _ = et(nt(t.shell, p)), v = nt(t.face, p), y = et(v), b = t.faceRotate ? {
 		deg: t.faceRotate,
 		cx: (y.box.x0 + y.box.x1) / 2,
 		cy: (y.box.y0 + y.box.y1) / 2
-	} : null, x = y, S = b && v.type !== "circle" && v.type !== "path" ? $e(nt(v, b.deg, b.cx, b.cy)) : y, C = (e, t) => {
+	} : null, x = y, S = b && v.type !== "circle" && v.type !== "path" ? et(rt(v, b.deg, b.cx, b.cy)) : y, C = (e, t) => {
 		if (!b) return [e, t];
 		let n = G(-b.deg), r = e - b.cx, i = t - b.cy;
 		return [b.cx + r * Math.cos(n) - i * Math.sin(n), b.cy + r * Math.sin(n) + i * Math.cos(n)];
@@ -5878,7 +5941,7 @@ function q(t, n = {}) {
 		cx: K(m(t.dot.cx)),
 		cy: K(h(t.dot.cy)),
 		r: K(g(t.dot.r))
-	}, O = st, k = x.box.x1 - x.box.x0, re = x.box.y1 - x.box.y0, A = Math.min(k / O.face.w, re / O.face.h), j = _.box, M = Math.sqrt((j.x1 - j.x0) * (j.y1 - j.y0) / O.shellArea), N = D.r / O.dotR, ie = (e) => Math.sqrt(e.w * e.h), P = ie(w) / ie(O.eyeL), ae = ie(T) / ie(O.eyeR), oe = (P + ae) / 2, F = t.rig ?? {}, se = typeof F.arc == "number" ? [F.arc, F.arc] : F.arc ?? [1, 1], I = (e, t) => Math.max(e, .55 * A) * se[t], L = (e, t, n, r) => ({
+	}, O = ct, k = x.box.x1 - x.box.x0, re = x.box.y1 - x.box.y0, A = Math.min(k / O.face.w, re / O.face.h), j = _.box, M = Math.sqrt((j.x1 - j.x0) * (j.y1 - j.y0) / O.shellArea), N = D.r / O.dotR, ie = (e) => Math.sqrt(e.w * e.h), P = ie(w) / ie(O.eyeL), ae = ie(T) / ie(O.eyeR), oe = (P + ae) / 2, F = t.rig ?? {}, se = typeof F.arc == "number" ? [F.arc, F.arc] : F.arc ?? [1, 1], I = (e, t) => Math.max(e, .55 * A) * se[t], L = (e, t, n, r) => ({
 		len0: Math.max(.5, e.h - e.w),
 		thick0: e.w,
 		rot0: e.rot,
@@ -5886,9 +5949,9 @@ function q(t, n = {}) {
 		jThick: t.w,
 		arc: I(n, r),
 		arcThick: I(n, r) * (F.arcThick ?? 1)
-	}), R = Math.min(A, 1) * (F.feat ?? 1), ce = {
+	}), ce = Math.min(A, 1) * (F.feat ?? 1), le = {
 		body: M,
-		feat: R,
+		feat: ce,
 		dot: N,
 		eye: [L(w, O.eyeL, P, 0), L(T, O.eyeR, ae, 1)],
 		mouth: {
@@ -5900,37 +5963,37 @@ function q(t, n = {}) {
 			rot0: (t.mouth.rot ?? 0) - (t.faceRotate ?? 0)
 		},
 		...F.rest ? { rest: F.rest } : {}
-	}, z = R * (F.gaze ?? 1), le = {
-		x: 21 * z,
-		y: 17 * z
-	}, ue = [
+	}, R = ce * (F.gaze ?? 1), ue = {
+		x: 21 * R,
+		y: 17 * R
+	}, de = [
 		[0, 0],
 		[9, 7],
 		[-9, 7],
 		[9, -7],
 		[-9, -7]
-	].map(([e, t]) => [e * z, t * z]), de = (e, t) => {
+	].map(([e, t]) => [e * R, t * R]), fe = (e, t) => {
 		if (!b) return [e, t];
 		let n = G(b.deg), r = e - b.cx, i = t - b.cy;
 		return [b.cx + r * Math.cos(n) - i * Math.sin(n), b.cy + r * Math.sin(n) + i * Math.cos(n)];
-	}, fe = (e, n, r) => at(e, n, r, x.poly) ? t.faceClip === "none" || ue.every(([t, i]) => {
-		let [a, o] = de(e + t, n + i);
-		return at(a, o, r, _.poly);
-	}) : !1, pe = (e, t, n) => ot(e, t, n, S.poly), me = Math.abs(w.cx - T.cx) < Math.max(w.w, T.w), he = 20 * Math.max(.6, Math.min(1, A)), ge = (x.box.x0 + x.box.x1) / 2, _e = (e, t, n) => {
+	}, pe = (e, n, r) => ot(e, n, r, x.poly) ? t.faceClip === "none" || de.every(([t, i]) => {
+		let [a, o] = fe(e + t, n + i);
+		return ot(a, o, r, _.poly);
+	}) : !1, me = (e, t, n) => st(e, t, n, S.poly), he = Math.abs(w.cx - T.cx) < Math.max(w.w, T.w), ge = 20 * Math.max(.6, Math.min(1, A)), _e = (x.box.x0 + x.box.x1) / 2, ve = (e, t, n) => {
 		for (let r of [
 			-26,
 			0,
 			22
-		]) for (let i of [-30 * R - 7 * R, 12 * R + 8 * R]) for (let a of [-le.x, le.x]) for (let o of [-le.y, le.y]) {
+		]) for (let i of [-30 * ce - 7 * ce, 12 * ce + 8 * ce]) for (let a of [-ue.x, ue.x]) for (let o of [-ue.y, ue.y]) {
 			let s = G(r), c = Math.cos(s) * n / 2, l = Math.sin(s) * n / 2, u = t + i + o, d = e + a;
 			if (![
 				[d - c, u - l],
 				[d + c, u + l],
 				[d + Math.sin(s) * 4 * A, u - Math.cos(s) * 4 * A]
-			].every(([e, t]) => fe(e, t, he / 2))) return !1;
+			].every(([e, t]) => pe(e, t, ge / 2))) return !1;
 		}
 		return !0;
-	}, ve = (e, n) => {
+	}, ye = (e, n) => {
 		let r = t.brows?.[n], i = t.eyes[n].glyph !== void 0;
 		if (r) {
 			let [e, t] = C(m(r.cx), h(r.cy));
@@ -5940,9 +6003,9 @@ function q(t, n = {}) {
 				len: K(g(r.len))
 			};
 		}
-		let a = Math.abs(Math.sin(G(e.rot))) * e.h + Math.abs(Math.cos(G(e.rot))) * e.w, o = Math.abs(Math.cos(G(e.rot))) * e.h + Math.abs(Math.sin(G(e.rot))) * e.w, s = Math.max(a * (i ? .6 : .9), 48 * R), c = e.cy - o / 2, l = Math.sign(ge - e.cx), u = {
+		let a = Math.abs(Math.sin(G(e.rot))) * e.h + Math.abs(Math.cos(G(e.rot))) * e.w, o = Math.abs(Math.cos(G(e.rot))) * e.h + Math.abs(Math.sin(G(e.rot))) * e.w, s = Math.max(a * (i ? .6 : .9), 48 * ce), c = e.cy - o / 2, l = Math.sign(_e - e.cx), u = {
 			cx: e.cx,
-			cy: K(c - 27 * R),
+			cy: K(c - 27 * ce),
 			len: K(s * .55)
 		};
 		for (let t of [
@@ -5963,18 +6026,18 @@ function q(t, n = {}) {
 		]) {
 			let i = {
 				cx: K(e.cx + l * r * s),
-				cy: K(c - n * R),
+				cy: K(c - n * ce),
 				len: K(s * t)
 			};
-			if (_e(i.cx, i.cy, i.len)) return i;
+			if (ve(i.cx, i.cy, i.len)) return i;
 			t === .55 && n === 27 && r === 0 && (u = i);
 		}
 		return u;
-	}, ye = yt(t), B = !n.solve && e[t.id]?.hash === ye ? e[t.id] : null, V = B?.browL ?? ve(w, 0), be = B?.browR ?? ve(T, 1), xe = (e, t, n) => {
+	}, be = bt(t), xe = !n.solve && e[t.id]?.hash === be ? e[t.id] : null, Se = xe?.browL ?? ye(w, 0), z = xe?.browR ?? ye(T, 1), Ce = (e, t, n) => {
 		let r = 48 * A * n, i = 25 * A * n;
-		for (let n = 0; n < 360; n += 30) if (!fe(e + Math.cos(G(n)) * r, t + Math.sin(G(n)) * i, 2)) return !1;
+		for (let n = 0; n < 360; n += 30) if (!pe(e + Math.cos(G(n)) * r, t + Math.sin(G(n)) * i, 2)) return !1;
 		return !0;
-	}, Se = (x.box.y0 + x.box.y1) / 2, Ce = (e) => {
+	}, we = (x.box.y0 + x.box.y1) / 2, Te = (e) => {
 		let n = t.cheeks?.[e];
 		if (n) {
 			let [e, t] = C(m(n.cx), h(n.cy));
@@ -5983,18 +6046,18 @@ function q(t, n = {}) {
 				cy: K(t)
 			};
 		}
-		let r = e === 0 ? w : T, i = e === 0 ? T : w, a = me ? 1 : e === 0 ? -1 : 1, o = me ? r.w * 1.6 : Math.abs(i.cx - r.cx) * .42, s = r.cx + a * o, c = Math.max(r.cy + r.h / 2, i.cy + i.h / 2) + 14 * R;
-		for (let e = 0; e < 60 && !xe(s, c, 1); e++) {
-			let e = ge - s, t = Se - c, n = Math.hypot(e, t) || 1;
+		let r = e === 0 ? w : T, i = e === 0 ? T : w, a = he ? 1 : e === 0 ? -1 : 1, o = he ? r.w * 1.6 : Math.abs(i.cx - r.cx) * .42, s = r.cx + a * o, c = Math.max(r.cy + r.h / 2, i.cy + i.h / 2) + 14 * ce;
+		for (let e = 0; e < 60 && !Ce(s, c, 1); e++) {
+			let e = _e - s, t = we - c, n = Math.hypot(e, t) || 1;
 			s += e / n * 6, c += t / n * 6;
 		}
 		return {
 			cx: K(s),
 			cy: K(c)
 		};
-	}, we = B?.cheekL ?? Ce(0), Te = B?.cheekR ?? Ce(1), Ee = t.tearDrift ?? (me ? [1, 1] : [-1, 1]), De = (e, t, n) => {
-		let r = Math.max(t, .5 * A), i = e.cy + e.h / 2, a = e.cx + n * e.w * .3, o = xt(x.poly, a, i), s = Math.max(40 * r, o - i), c = n * Math.min(70 * r, s * .35), l = i + s - 48 * r;
-		for (let e = 0; e < 20 && !at(a + c, l, 26 * r, x.poly); e++) c *= .8;
+	}, Ee = xe?.cheekL ?? Te(0), De = xe?.cheekR ?? Te(1), Oe = t.tearDrift ?? (he ? [1, 1] : [-1, 1]), ke = (e, t, n) => {
+		let r = Math.max(t, .5 * A), i = e.cy + e.h / 2, a = e.cx + n * e.w * .3, o = St(x.poly, a, i), s = Math.max(40 * r, o - i), c = n * Math.min(70 * r, s * .35), l = i + s - 48 * r;
+		for (let e = 0; e < 20 && (!ot(a + c, l, 26 * r, x.poly) || !ot(a + c, l + 8 * r, 10, x.poly)); e++) c *= .8;
 		return {
 			pool: [n * e.w * .3, 16 * r],
 			poolScale: .78 * r,
@@ -6007,8 +6070,8 @@ function q(t, n = {}) {
 			s2: [n * e.w * .3 + c * .7, l - 50 * r],
 			s3: [n * e.w * .3 + c, l + 8 * r]
 		};
-	}, Oe = t.notchDir, ke = [K(-Math.cos(G(Oe))) + 0, K(-Math.sin(G(Oe))) + 0], Ae = [0 - ke[0], 0 - ke[1]], je = Oe + 180, H = B?.signal ?? (n.signals === !1 ? St(Oe, ke) : (() => {
-		let e = ct.viewBox, n = {
+	}, Ae = t.notchDir, B = [K(-Math.cos(G(Ae))) + 0, K(-Math.sin(G(Ae))) + 0], je = [0 - B[0], 0 - B[1]], Me = Ae + 180, Ne = xe?.signal ?? (n.signals === !1 ? Ct(Ae, B) : (() => {
+		let e = lt.viewBox, n = {
 			x: (j.x0 + j.x1) / 2,
 			y: j.y1
 		}, r = [{
@@ -6051,7 +6114,7 @@ function q(t, n = {}) {
 			}, u = D.r * r.s * s + n * N + i * N / 2, d = i * N / 2 + c * N;
 			for (let n = 0; n <= 24; n++) {
 				let i = G(e + t - 2 * t * n / 24), c = l.x + Math.cos(i) * u, f = l.y + Math.sin(i) * u;
-				if (!pe(c, f, d + 3) || !a(r, c, f, d, o, s)) return !1;
+				if (!me(c, f, d + 3) || !a(r, c, f, d, o, s)) return !1;
 			}
 			return !0;
 		}), s = {
@@ -6078,58 +6141,80 @@ function q(t, n = {}) {
 			90,
 			80,
 			70
-		] : [t.gaugeHalfSpan], u = je, d = c[0], f = {
+		] : [t.gaugeHalfSpan], u = Me, d = c[0], f = {
 			gap: 20,
 			width: 20
-		};
-		full: for (let t of [je, Oe]) for (let n of c) if (s.small.some(([r, i]) => o(t, n, r, i, e.tight, 1, 8))) {
+		}, p = !1;
+		full: for (let t of [Me, Ae]) for (let n of c) if (s.small.some(([r, i]) => o(t, n, r, i, e.tight, 1, 8))) {
 			for (let [r, i] of s.full) if (o(t, n, r, i, e.full)) {
 				u = t, d = n, f = {
 					gap: r,
 					width: i
-				};
+				}, p = !0;
 				break full;
 			}
 		}
-		let p = (t) => {
+		if (!p) {
+			let n = t.gaugeHalfSpan === void 0 ? [
+				110,
+				100,
+				90,
+				80,
+				70,
+				60
+			] : [t.gaugeHalfSpan], r = [...s.small, [2, 18]];
+			fallbackRing: for (let t of [Me, Ae]) for (let i of n) if (r.some(([n, r]) => o(t, i, n, r, e.tight, 1, 8))) {
+				for (let [n, r] of s.full) if (o(t, i, n, r, e.full)) {
+					u = t, d = i, f = {
+						gap: n,
+						width: r
+					};
+					break fallbackRing;
+				}
+			}
+		}
+		let _ = (t) => {
 			for (let [n, r] of s.small) if (o(u, d, n, r, e.tight, t, 8)) return {
 				gap: n,
 				width: r
 			};
-			return null;
-		}, _ = (t, n, i) => r.every((r) => {
+			return !p && o(u, d, 2, 18, e.tight, t, 8) ? {
+				gap: 2,
+				width: 18
+			} : null;
+		}, v = (t, n, i) => r.every((r) => {
 			let o = 1.15 * (1 + t), s = D.r * r.s * i * o, c = (o - 1) * D.r * r.s * i, l = D.cx + r.x + c * n[0], u = D.cy + r.y + c * n[1];
-			for (let e = 0; e < 360; e += 15) if (!pe(l + Math.cos(G(e)) * s, u + Math.sin(G(e)) * s, 4)) return !1;
+			for (let e = 0; e < 360; e += 15) if (!me(l + Math.cos(G(e)) * s, u + Math.sin(G(e)) * s, 4)) return !1;
 			return a(r, l, u, s, e.tight, i);
-		}), v = (e) => {
+		}), y = (e) => {
 			for (let t of [
 				.55,
 				.45,
 				.35,
 				.25
 			]) {
-				if (_(t, ke, e)) return {
+				if (v(t, B, e)) return {
 					boost: t,
-					dir: ke
+					dir: B
 				};
-				if (_(t, Ae, e)) return {
+				if (v(t, je, e)) return {
 					boost: t,
-					dir: Ae
+					dir: je
 				};
 			}
 			for (let t of [
 				.15,
 				.08,
 				0
-			]) if (_(t, ke, e)) return {
+			]) if (v(t, B, e)) return {
 				boost: t,
-				dir: ke
+				dir: B
 			};
 			return {
 				boost: 0,
-				dir: ke
+				dir: B
 			};
-		}, y = (e, t = 1) => {
+		}, b = (e, t = 1) => {
 			let n = D.r * t * .82 + 8 * N;
 			return e === "right" ? {
 				x: D.cx - n,
@@ -6141,11 +6226,11 @@ function q(t, n = {}) {
 				x: D.cx + n,
 				y: D.cy + 14 * N
 			};
-		}, b = (e, t, n, i, o = 1) => {
+		}, x = (e, t, n, i, o = 1, s = 0) => {
 			if (e.x < n.x + 26 || e.x + e.w > n.x + n.w - 26 || e.y < n.y + i || e.y + e.h > n.y + n.h - 26) return !1;
-			let s = y(t, o);
+			let c = b(t, o);
 			for (let t of r) {
-				let r = s.x + t.x, i = s.y + t.y;
+				let r = c.x + t.x, i = c.y + t.y;
 				for (let [s, c] of [
 					[e.x, e.y],
 					[e.x + e.w, e.y],
@@ -6153,7 +6238,7 @@ function q(t, n = {}) {
 					[e.x + e.w, e.y + e.h]
 				]) if (!a(t, r + (s - r) * 1.035, i + (c - i) * 1.035, e.stroke / 2, n, o, 2)) return !1;
 			}
-			if (t === "left" && (e.x < s.x + 16 * N || s.y < e.y + e.rx * .6 || s.y > e.y + e.h - e.rx * .2 + 30 * N) || t === "right" && (e.x + e.w > s.x - 16 * N || s.y < e.y + e.rx * .6 || s.y > e.y + e.h - e.rx * .2 + 30 * N) || t === "down" && (e.y + e.h > s.y - 16 * N || s.x < e.x + 10 * N || s.x > e.x + e.w - 10 * N)) return !1;
+			if (t === "left" && (e.x < c.x + 16 * N || c.y < e.y + e.rx * .6 || c.y > e.y + e.h - e.rx * .2 + 30 * N) || t === "right" && (e.x + e.w > c.x - 16 * N || c.y < e.y + e.rx * .6 || c.y > e.y + e.h - e.rx * .2 + 30 * N) || t === "down" && (e.y + e.h > c.y - 16 * N || c.x < e.x + (10 - s) * N || c.x > e.x + e.w - (10 - s) * N)) return !1;
 			for (let t = 0; t <= 6; t++) {
 				let n = t / 6;
 				for (let [t, r] of [
@@ -6161,10 +6246,10 @@ function q(t, n = {}) {
 					[e.x + e.w * n, e.y + e.h],
 					[e.x, e.y + e.h * n],
 					[e.x + e.w, e.y + e.h * n]
-				]) if (!pe(t, r, e.stroke / 2 + 4)) return !1;
+				]) if (!me(t, r, e.stroke / 2 + 4)) return !1;
 			}
 			return !0;
-		}, x = (e, t, n, r, i = 1, a = !1) => {
+		}, S = (e, t, n, r, i = 1, a = !1) => {
 			let o = t * r, s = n * r, c = D.r * i, l = a ? {
 				rx: Math.min(60 * N, s * .42),
 				stroke: 16 * N,
@@ -6193,53 +6278,71 @@ function q(t, n = {}) {
 				h: s,
 				...l
 			};
-		}, S = (e, t, n) => ({
+		}, C = (e, t, n) => ({
 			...e,
 			x: Math.min(Math.max(e.x, t.x + 26), t.x + t.w - 26 - e.w),
 			y: Math.min(Math.max(e.y, t.y + n), t.y + t.h - 26 - e.h)
-		}), C = (e, t, n) => {
-			let r = t.x + t.w / 2, i = Math.sign(r - (e.x + e.w / 2)) || 1, a = [];
-			for (let r of [
+		}), ee = (e, t, n, r = !1) => {
+			let i = t.x + t.w / 2, a = Math.sign(i - (e.x + e.w / 2)) || 1, o = [], s = r ? [
+				0,
+				24,
+				48,
+				-24,
+				-48,
+				-96,
+				-144
+			] : [
 				0,
 				24,
 				48
-			]) for (let o of [
+			];
+			for (let r of s) for (let i of [
 				0,
 				1,
 				2,
 				3,
 				4,
 				5
-			]) a.push(S({
+			]) o.push(C({
 				...e,
-				x: e.x + i * o * 28,
+				x: e.x + a * i * 28,
 				y: e.y + r
 			}, t, n));
-			return a;
-		}, ee = D.cx < (j.x0 + j.x1) / 2 ? "left" : "right", w = [
-			ee,
-			ee === "left" ? "right" : "left",
+			return o;
+		}, w = D.cx < (j.x0 + j.x1) / 2 ? "left" : "right", T = [
+			w,
+			w === "left" ? "right" : "left",
 			"down"
-		], T = null, E = t.bubble?.tail ?? ee;
-		if (t.bubble) T = {
-			...x(t.bubble.tail, 178 * N, 128 * N, 1),
+		], E = null, te = t.bubble?.tail ?? w;
+		if (t.bubble) E = {
+			...S(t.bubble.tail, 178 * N, 128 * N, 1),
 			x: m(t.bubble.x),
 			y: h(t.bubble.y),
 			w: g(t.bubble.w),
 			h: g(t.bubble.h)
 		};
-		else search: for (let t of w) for (let n of [
+		else search: for (let t of T) for (let n of [
 			1,
 			.9,
 			.8,
 			.72
-		]) for (let r of C(S(x(t, 178 * N * n, 128 * N * n, 1), e.full, 52), e.full, 52)) if (b(r, t, e.full, 52)) {
-			T = r, E = t;
+		]) for (let r of ee(C(S(t, 178 * N * n, 128 * N * n, 1), e.full, 52), e.full, 52)) if (x(r, t, e.full, 52)) {
+			E = r, te = t;
 			break search;
 		}
-		T ||= S(x(E, 150 * N, 108 * N, 1), e.full, 52);
-		let te = (t) => {
-			for (let n of [E, ...w.filter((e) => e !== E)]) for (let r of [
+		E ||= C(S(te, 150 * N, 108 * N, 1), e.full, 52);
+		let ne = (t, n = 0) => {
+			let r = n > 0 ? [
+				1.35,
+				1.2,
+				1.05,
+				.95,
+				.85,
+				.75,
+				.65,
+				.58,
+				.52
+			] : [
 				1.35,
 				1.2,
 				1.05,
@@ -6248,50 +6351,51 @@ function q(t, n = {}) {
 				.75,
 				.65,
 				.58
-			]) for (let i of C(S(x(n, 178 * N, 128 * N, r, t, !0), e.tight, 42), e.tight, 42)) if (b(i, n, e.tight, 42, t)) return {
-				b: i,
-				tail: n
+			];
+			for (let i of [te, ...T.filter((e) => e !== te)]) for (let a of r) for (let r of ee(C(S(i, 178 * N, 128 * N, a, t, !0), e.tight, 42), e.tight, 42, n > 0)) if (x(r, i, e.tight, 42, t, n)) return {
+				b: r,
+				tail: i
 			};
 			return null;
-		}, ne = K(Math.min(1.6, Math.max(1, 58 / D.r))), O = [ne];
-		for (let e = ne - .1; e > 1; e -= .1) O.push(K(e));
-		ne > 1 && O.push(1);
-		let k = 1, re = p(1) ?? {
+		}, O = K(Math.min(1.6, Math.max(1, 58 / D.r))), k = [O];
+		for (let e = O - .1; e > 1; e -= .1) k.push(K(e));
+		O > 1 && k.push(1);
+		let re = 1, A = _(1) ?? {
 			gap: 34,
 			width: 34
-		}, A = v(1), ie = te(1);
-		for (let e of O) {
-			let t = p(e), n = v(e), r = te(e);
+		}, ie = y(1), P = ne(1);
+		for (let e of k) {
+			let t = _(e), n = y(e), r = ne(e);
 			if (t && t.width >= 30 && n.boost >= .25 && r) {
-				k = e, re = t, A = n, ie = r;
+				re = e, A = t, ie = n, P = r;
 				break;
 			}
 		}
-		return {
-			outwardGauge: u !== je,
+		return P ||= ne(re, 30), {
+			outwardGauge: u !== Me,
 			gauge: {
 				from: u + d,
 				to: u - d,
 				full: f,
-				small: re
+				small: A
 			},
 			bubble: {
-				full: T,
-				small: ie?.b ?? S(x(E, 150 * N, 108 * N, 1.35, k, !0), e.tight, 42),
-				tail: E,
-				smallTail: ie?.tail ?? E
+				full: E,
+				small: P?.b ?? C(S(te, 150 * N, 108 * N, 1.35, re, !0), e.tight, 42),
+				tail: te,
+				smallTail: P?.tail ?? te
 			},
-			checkBoostSmall: A.boost,
-			badgeDir: A.dir,
-			smallDot: k
+			checkBoostSmall: ie.boost,
+			badgeDir: ie.dir,
+			smallDot: re
 		};
-	})()), U = t.zzz ? {
+	})()), V = t.zzz ? {
 		x: m(t.zzz.x),
 		y: h(t.zzz.y)
 	} : {
 		x: j.x1 + 15,
 		y: j.y0 + 34
-	}, Ne = t.silhouette === "shell+face" ? `${_.d} ${S.d}` : _.d, W = {
+	}, H = t.silhouette === "shell+face" ? `${_.d} ${S.d}` : _.d, U = {
 		id: t.id,
 		no: t.no,
 		name: t.name,
@@ -6305,7 +6409,7 @@ function q(t, n = {}) {
 		face: x,
 		faceClip: t.faceClip !== "none",
 		faceRotate: b,
-		silhouette: Ne,
+		silhouette: H,
 		eyeL: {
 			cx: w.cx,
 			cy: w.cy,
@@ -6325,11 +6429,11 @@ function q(t, n = {}) {
 			glyph: t.mouth.glyph
 		} : ne,
 		dot: D,
-		browL: V,
-		browR: be,
-		browWidth: he,
-		cheekL: we,
-		cheekR: Te,
+		browL: Se,
+		browR: z,
+		browWidth: ge,
+		cheekL: Ee,
+		cheekR: De,
 		pivot: {
 			x: K((j.x0 + j.x1) / 2),
 			y: K(j.y1)
@@ -6338,45 +6442,45 @@ function q(t, n = {}) {
 			x: K(62 * M),
 			y: K(67 * M)
 		},
-		palette: H.outwardGauge ? {
-			...vt(t.palette),
-			gauge: _t(t.palette.dot, "#f6f3ec")
-		} : vt(t.palette),
+		palette: Ne.outwardGauge ? {
+			...yt(t.palette),
+			gauge: vt(t.palette.dot, "#f6f3ec")
+		} : yt(t.palette),
 		k: {
 			body: M,
 			face: A,
 			dot: N,
 			eye: oe,
-			gaze: z
+			gaze: R
 		},
-		tearL: De(w, P, Ee[0]),
-		tearR: De(T, ae, Ee[1]),
+		tearL: ke(w, P, Oe[0]),
+		tearR: ke(T, ae, Oe[1]),
 		tearStroke: 24 * Math.max(.5, oe),
-		zzz: U,
+		zzz: V,
 		signal: {
-			outward: Oe,
-			inward: ke,
-			gauge: H.gauge,
-			bubble: H.bubble,
-			checkBoostSmall: H.checkBoostSmall,
-			badgeDir: H.badgeDir,
-			smallDot: H.smallDot
+			outward: Ae,
+			inward: B,
+			gauge: Ne.gauge,
+			bubble: Ne.bubble,
+			checkBoostSmall: Ne.checkBoostSmall,
+			badgeDir: Ne.badgeDir,
+			smallDot: Ne.smallDot
 		},
-		rig: ce,
+		rig: le,
 		solved: {
-			hash: ye,
-			browL: V,
-			browR: be,
-			cheekL: we,
-			cheekR: Te,
-			signal: H
+			hash: be,
+			browL: Se,
+			browR: z,
+			cheekL: Ee,
+			cheekR: De,
+			signal: Ne
 		}
 	};
-	return t.gear && (W.gear = Me(W, t.gear, p)), t.hover && (W.hover = g(t.hover)), W;
+	return t.gear && (U.gear = Pe(U, t.gear, p)), t.hover && (U.hover = g(t.hover)), U;
 }
 //#endregion
 //#region src/library/characters/jojo.ts
-var Ct = {
+var wt = {
 	id: "jojo",
 	no: 1,
 	name: {
@@ -6454,26 +6558,26 @@ var Ct = {
 		ink: d.indigo,
 		dot: d.coral
 	}
-}, wt = $e(Ct.shell), Tt = $e(Ct.face), Et = {
-	id: Ct.id,
-	no: Ct.no,
-	name: Ct.name,
-	persona: Ct.persona,
-	source: Ct.source,
-	form: Ct.form,
+}, Tt = et(wt.shell), Et = et(wt.face), Dt = {
+	id: wt.id,
+	no: wt.no,
+	name: wt.name,
+	persona: wt.persona,
+	source: wt.source,
+	form: wt.form,
 	cleanup: [],
-	spec: Ct,
+	spec: wt,
 	fit: {
 		s: 1,
 		tx: 0,
 		ty: 0
 	},
 	shell: {
-		...wt,
+		...Tt,
 		box: { ...h }
 	},
 	face: {
-		...Tt,
+		...Et,
 		box: { ...m }
 	},
 	faceClip: !0,
@@ -6517,7 +6621,7 @@ var Ct = {
 		check: "#ffffff",
 		mark: "#fff",
 		spark: d.coral,
-		confetti: pt.confetti
+		confetti: mt.confetti
 	},
 	k: {
 		body: 1,
@@ -6598,10 +6702,10 @@ var Ct = {
 	rig: null,
 	solved: null
 };
-ct.viewBox;
+lt.viewBox;
 //#endregion
 //#region src/library/characters/h02.ts
-var Dt = q({
+var Ot = q({
 	id: "h02",
 	no: 2,
 	name: {
@@ -6695,7 +6799,7 @@ var Dt = q({
 		ink: "#cef2e8",
 		dot: "#fd6e4c"
 	}
-}), Ot = q({
+}), kt = q({
 	id: "h03",
 	no: 3,
 	name: {
@@ -6776,7 +6880,7 @@ var Dt = q({
 		ink: "#2b3274",
 		dot: "#fd7451"
 	}
-}), kt = q({
+}), At = q({
 	id: "h04",
 	no: 4,
 	name: {
@@ -6879,7 +6983,7 @@ var Dt = q({
 		ink: "#2b3374",
 		dot: "#fd7351"
 	}
-}), At = q({
+}), jt = q({
 	id: "h05",
 	no: 5,
 	name: {
@@ -6991,7 +7095,7 @@ var Dt = q({
 		ink: "#d0f2e8",
 		dot: "#fd7251"
 	}
-}), jt = q({
+}), Mt = q({
 	id: "h06",
 	no: 6,
 	name: {
@@ -7072,7 +7176,7 @@ var Dt = q({
 		ink: "#2b3375",
 		dot: "#fd7351"
 	}
-}), Mt = q({
+}), Nt = q({
 	id: "o01",
 	no: 7,
 	name: {
@@ -7183,7 +7287,7 @@ var Dt = q({
 		ink: "#2c326e",
 		dot: "#fd6947"
 	}
-}), Nt = q({
+}), Pt = q({
 	id: "o02",
 	no: 8,
 	name: {
@@ -7263,7 +7367,7 @@ var Dt = q({
 		ink: "#2c3371",
 		dot: "#fd6b49"
 	}
-}), Pt = q({
+}), Ft = q({
 	id: "o03",
 	no: 9,
 	name: {
@@ -7538,7 +7642,7 @@ var Dt = q({
 		ink: "#ccf3e8",
 		dot: "#fe6c49"
 	}
-}), Ft = q({
+}), It = q({
 	id: "o04",
 	no: 10,
 	name: {
@@ -7635,7 +7739,7 @@ var Dt = q({
 		ink: "#f5ebd6",
 		dot: "#fe6c49"
 	}
-}), It = q({
+}), Lt = q({
 	id: "o05",
 	no: 11,
 	name: {
@@ -7750,7 +7854,7 @@ var Dt = q({
 		ink: "#2c3371",
 		dot: "#fe6c49"
 	}
-}), Lt = q({
+}), Rt = q({
 	id: "o06",
 	no: 12,
 	name: {
@@ -7841,7 +7945,7 @@ var Dt = q({
 		ink: "#2d2e71",
 		dot: "#fe6c4a"
 	}
-}), Rt = q({
+}), zt = q({
 	id: "o07",
 	no: 13,
 	name: {
@@ -7935,7 +8039,7 @@ var Dt = q({
 		ink: "#c9f1e5",
 		dot: "#fe6d4a"
 	}
-}), zt = q({
+}), Bt = q({
 	id: "o08",
 	no: 14,
 	name: {
@@ -8019,7 +8123,7 @@ var Dt = q({
 		ink: "#96c3f0",
 		dot: "#fe6b49"
 	}
-}), Bt = q({
+}), Vt = q({
 	id: "o09",
 	no: 15,
 	name: {
@@ -8106,7 +8210,7 @@ var Dt = q({
 		ink: "#2d2f71",
 		dot: "#fe6d4a"
 	}
-}), Vt = q({
+}), Ht = q({
 	id: "o10",
 	no: 16,
 	name: {
@@ -8192,7 +8296,7 @@ var Dt = q({
 		dot: "#fe6c4a",
 		tear: "#3b79d0"
 	}
-}), Ht = q({
+}), Ut = q({
 	id: "o11",
 	no: 17,
 	name: {
@@ -8297,7 +8401,7 @@ var Dt = q({
 		ink: "#272e71",
 		dot: "#fe8c43"
 	}
-}), Ut = q({
+}), Wt = q({
 	id: "o12",
 	no: 18,
 	name: {
@@ -8378,7 +8482,7 @@ var Dt = q({
 		dot: "#ec9e39",
 		tear: "#3b79d0"
 	}
-}), Wt = q({
+}), Gt = q({
 	id: "o13",
 	no: 19,
 	name: {
@@ -8482,7 +8586,7 @@ var Dt = q({
 		dot: "#faac8d",
 		tear: "#4f9fe6"
 	}
-}), Gt = q({
+}), Kt = q({
 	id: "o14",
 	no: 20,
 	name: {
@@ -8563,7 +8667,7 @@ var Dt = q({
 		dot: "#fd6649",
 		tear: "#3f86d8"
 	}
-}), Kt = q({
+}), qt = q({
 	id: "o15",
 	no: 21,
 	name: {
@@ -8642,7 +8746,7 @@ var Dt = q({
 		tearLift: "#eaf6ff",
 		blush: "#ff8878"
 	}
-}), qt = q({
+}), Jt = q({
 	id: "o16",
 	no: 22,
 	name: {
@@ -8757,7 +8861,7 @@ var Dt = q({
 		ink: "#262d6e",
 		dot: "#fe6946"
 	}
-}), Jt = q({
+}), Yt = q({
 	id: "o17",
 	no: 23,
 	name: {
@@ -8860,7 +8964,7 @@ var Dt = q({
 		ink: "#f6e9d4",
 		dot: "#fe6b49"
 	}
-}), Yt = q({
+}), Xt = q({
 	id: "o18",
 	no: 24,
 	name: {
@@ -8962,7 +9066,7 @@ var Dt = q({
 		ink: "#252d6e",
 		dot: "#fe6544"
 	}
-}), Xt = q({
+}), Zt = q({
 	id: "o19",
 	no: 25,
 	name: {
@@ -9046,7 +9150,7 @@ var Dt = q({
 		ink: "#caf1e7",
 		dot: "#fd6443"
 	}
-}), Zt = q({
+}), Qt = q({
 	id: "o20",
 	no: 26,
 	name: {
@@ -9185,7 +9289,7 @@ var Dt = q({
 }), J = (...e) => ({
 	id: "art",
 	parts: e
-}), Qt = (e, t, n, r = 26) => [
+}), $t = (e, t, n, r = 26) => [
 	0,
 	1,
 	2
@@ -9200,7 +9304,7 @@ var Dt = q({
 		stroke: n,
 		strokeWidth: 8
 	}]
-})), $t = (e, t, n) => Array.from({ length: 60 }, (r, i) => {
+})), en = (e, t, n) => Array.from({ length: 60 }, (r, i) => {
 	let a = i / 60 * Math.PI * 2, o = Math.cos(a), s = Math.sin(a), c = Math.max(...e.map(([e, r, i]) => {
 		let a = (e - t) * o + (r - n) * s, c = (e - t) * s - (r - n) * o;
 		return Math.abs(c) < i ? a + Math.sqrt(i * i - c * c) : 0;
@@ -9210,7 +9314,7 @@ var Dt = q({
 		Math.round((n + s * c) * 10) / 10,
 		40
 	];
-}), en = (e, t, n, r, i, a, o, s = -90) => Array.from({ length: n * 2 }, (c, l) => {
+}), tn = (e, t, n, r, i, a, o, s = -90) => Array.from({ length: n * 2 }, (c, l) => {
 	let u = (s + l * 180 / n) * Math.PI / 180, d = l % 2 ? i : r;
 	return [
 		Math.round((e + Math.cos(u) * d) * 10) / 10,
@@ -9218,7 +9322,7 @@ var Dt = q({
 		l % 2 ? o : a
 	];
 });
-function tn(e, t, n, r, i, a, o, s) {
+function nn(e, t, n, r, i, a, o, s) {
 	let c = [];
 	for (let a = 1; a < i; a++) for (let s of [t, t + r]) c.push({
 		cx: e + n * a / i,
@@ -9234,7 +9338,7 @@ function tn(e, t, n, r, i, a, o, s) {
 	});
 	return c.filter((e) => !s(e.cx, e.cy));
 }
-var nn = [
+var rn = [
 	{
 		id: "n01",
 		no: 27,
@@ -9626,9 +9730,9 @@ var nn = [
 				126
 			],
 			notches: [{
-				cx: 420,
-				cy: 250,
-				r: 40,
+				cx: 422,
+				cy: 244,
+				r: 44,
 				fillet: 12
 			}]
 		},
@@ -9641,27 +9745,27 @@ var nn = [
 					44
 				],
 				[
-					178,
+					174,
 					200,
 					30
 				],
 				[
-					236,
+					230,
 					236,
 					30
 				],
 				[
-					294,
+					286,
 					200,
 					30
 				],
 				[
-					366,
+					352,
 					236,
 					40
 				],
 				[
-					366,
+					352,
 					442,
 					98
 				],
@@ -9673,34 +9777,34 @@ var nn = [
 			]
 		},
 		eyes: [{
-			cx: 182,
+			cx: 178,
 			cy: 318,
 			w: 38,
 			h: 80,
 			rot: 0
 		}, {
-			cx: 290,
+			cx: 282,
 			cy: 318,
 			w: 38,
 			h: 80,
 			rot: 0
 		}],
 		mouth: {
-			cx: 236,
+			cx: 230,
 			cy: 394,
 			w: 72,
 			h: 18
 		},
 		dot: {
-			cx: 422,
-			cy: 250,
-			r: 24
+			cx: 424,
+			cy: 244,
+			r: 28
 		},
 		notchDir: 0,
 		fit: { box: [
 			4,
 			36,
-			472,
+			496,
 			470
 		] },
 		rig: { rest: {
@@ -9753,7 +9857,7 @@ var nn = [
 			shell: "#8f2450",
 			face: "#ffd9cf",
 			ink: "#5a1433",
-			dot: "#ffb020"
+			dot: "#f4861e"
 		}
 	},
 	{
@@ -9929,7 +10033,7 @@ var nn = [
 				cy: 70,
 				r: 44,
 				fillet: 6
-			}, ...tn(78, 62, 356, 392, 8, 9, 13, (e, t) => t < 70 && Math.abs(e - 168) < 66)]
+			}, ...nn(78, 62, 356, 392, 8, 9, 13, (e, t) => t < 70 && Math.abs(e - 168) < 66)]
 		},
 		face: {
 			type: "rect",
@@ -10047,7 +10151,7 @@ var nn = [
 			notches: [{
 				cx: 172,
 				cy: 72,
-				r: 43,
+				r: 46,
 				fillet: 12
 			}]
 		},
@@ -10096,7 +10200,7 @@ var nn = [
 		dot: {
 			cx: 172,
 			cy: 70,
-			r: 25
+			r: 28
 		},
 		notchDir: -90,
 		rig: { mouthCurve: .88 },
@@ -10350,9 +10454,9 @@ var nn = [
 				84
 			],
 			notches: [{
-				cx: 372,
-				cy: 92,
-				r: 42,
+				cx: 356,
+				cy: 88,
+				r: 44,
 				fillet: 12
 			}]
 		},
@@ -10387,11 +10491,12 @@ var nn = [
 			h: 20
 		},
 		dot: {
-			cx: 374,
-			cy: 90,
-			r: 25
+			cx: 356,
+			cy: 86,
+			r: 27
 		},
-		notchDir: -56,
+		notchDir: -90,
+		fit: { size: .94 },
 		gear: [J({
 			slot: "shell",
 			layers: [{
@@ -10849,7 +10954,7 @@ var nn = [
 		form: "胖五角星：圆润的星形剪影，圆脸上一对星星眼；信号点正好落在右上两个角之间的天然凹口里。",
 		shell: {
 			type: "poly",
-			pts: en(256, 276, 5, 262, 158, 62, 40)
+			pts: tn(256, 276, 5, 262, 158, 62, 40)
 		},
 		face: {
 			type: "circle",
@@ -10877,9 +10982,9 @@ var nn = [
 			h: 19
 		},
 		dot: {
-			cx: 368,
-			cy: 124,
-			r: 25
+			cx: 374,
+			cy: 118,
+			r: 29
 		},
 		notchDir: -54,
 		rig: {
@@ -11783,7 +11888,7 @@ var nn = [
 					fill: "#ffe9cb"
 				}
 			]
-		}, ...Qt(214, 122, "#c5b9ab", 32))],
+		}, ...$t(214, 122, "#c5b9ab", 32))],
 		palette: {
 			shell: "#fbf0dc",
 			face: "#8a5638",
@@ -12132,7 +12237,7 @@ var nn = [
 		form: "一团云：八瓣蓬松轮廓，身后探出半个小太阳；白脸上一对大圆眼，工作时脚下会下雨。",
 		shell: {
 			type: "poly",
-			pts: $t([
+			pts: en([
 				[
 					122,
 					352,
@@ -12299,7 +12404,7 @@ var nn = [
 		dot: {
 			cx: 366,
 			cy: 62,
-			r: 24
+			r: 28
 		},
 		notchDir: -90,
 		fit: { box: [
@@ -12362,7 +12467,7 @@ var nn = [
 			shell: "#c93a6c",
 			face: "#c9f7ec",
 			ink: "#472347",
-			dot: "#ffb020"
+			dot: "#f4861e"
 		}
 	},
 	{
@@ -12780,8 +12885,7 @@ var nn = [
 			track: "#2d3272"
 		}
 	}
-].map((e) => q(e)), rn = [
-	Et,
+].map((e) => q(e)), an = [
 	Dt,
 	Ot,
 	kt,
@@ -12807,35 +12911,36 @@ var nn = [
 	Yt,
 	Xt,
 	Zt,
-	...nn
-], an = rn.slice(0, rn.length - nn.length), on = Object.fromEntries(rn.map((e) => [e.id, e]));
-rn.map((e) => e.id);
-var sn = Et;
-function cn(e) {
-	return typeof e == "string" && Object.prototype.hasOwnProperty.call(on, e);
+	Qt,
+	...rn
+], on = an.slice(0, an.length - rn.length), sn = Object.fromEntries(an.map((e) => [e.id, e]));
+an.map((e) => e.id);
+var cn = Dt;
+function ln(e) {
+	return typeof e == "string" && Object.prototype.hasOwnProperty.call(sn, e);
 }
 //#endregion
 //#region src/library/rig.ts
-var ln = (e, t) => 1 - k(Math.max(Math.abs(e[`${t}Rot`]) / 90, Math.abs(e[`${t}Bend`]) / 26), 0, 1), un = (e) => 1 - k((Math.max(Math.abs(e.mU1), Math.abs(e.mU2), Math.abs(e.mL1), Math.abs(e.mL2)) - 3) / 11, 0, 1), dn = [
+var un = (e, t) => 1 - k(Math.max(Math.abs(e[`${t}Rot`]) / 90, Math.abs(e[`${t}Bend`]) / 26), 0, 1), dn = (e) => 1 - k((Math.max(Math.abs(e.mU1), Math.abs(e.mU2), Math.abs(e.mL1), Math.abs(e.mL2)) - 3) / 11, 0, 1), fn = [
 	"lLidTop",
 	"rLidTop",
 	"lLidBot",
 	"rLidBot"
 ];
-function fn(e, t) {
-	let n = Math.min(ln(e, "l"), ln(e, "r"), un(e));
+function pn(e, t) {
+	let n = Math.min(un(e, "l"), un(e, "r"), dn(e));
 	if (n <= 0) return e;
 	let r = { ...e };
 	for (let i in t) {
 		let a = i, o = t[a] * n;
-		r[a] = dn.includes(i) ? Math.max(e[a], o) : e[a] + o;
+		r[a] = fn.includes(i) ? Math.max(e[a], o) : e[a] + o;
 	}
 	return r;
 }
-function pn(e, t, n = { ...e }, r = !1) {
+function mn(e, t, n = { ...e }, r = !1) {
 	let i = t.rig;
 	if (!i) return e;
-	i.rest && (e = fn(e, i.rest)), n !== e && Object.assign(n, e), r && (n.dotS = e.dotS * t.signal.smallDot), n.tx = e.tx * i.body, n.ty = e.ty * i.body;
+	i.rest && (e = pn(e, i.rest)), n !== e && Object.assign(n, e), r && (n.dotS = e.dotS * t.signal.smallDot), n.tx = e.tx * i.body, n.ty = e.ty * i.body;
 	for (let [t, r] of [[0, "l"], [1, "r"]]) {
 		let a = i.eye[t], o = e[`${r}Rot`], s = e[`${r}Bend`], c = k(Math.max(Math.abs(o) / 90, Math.abs(s) / 26), 0, 1), l = e[`${r}Len`], u = e[`${r}Thick`], d = a.len0 * (l / a.jLen), f = a.thick0 * (u / a.jThick);
 		n[`${r}Len`] = d + (l * a.arc - d) * c, n[`${r}Thick`] = f + (u * a.arcThick - f) * c, n[`${r}Rot`] = o + a.rot0 * (1 - c), n[`${r}Bend`] = s * a.arc, n[`${r}Dx`] = e[`${r}Dx`] * i.feat, n[`${r}Dy`] = e[`${r}Dy`] * i.feat;
@@ -12854,7 +12959,7 @@ function pn(e, t, n = { ...e }, r = !1) {
 }
 //#endregion
 //#region src/library/signals.ts
-var Y = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), mn = (e) => e * Math.PI / 180, hn = {
+var Y = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), hn = (e) => e * Math.PI / 180, gn = {
 	from: 200,
 	to: -20,
 	full: {
@@ -12866,17 +12971,17 @@ var Y = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), mn 
 		width: 34
 	},
 	still: .62
-}, gn = [
+}, _n = [
 	[-25, 1],
 	[-8, 18],
 	[25, -15]
-], _n = {
+], vn = {
 	full: 15,
 	small: 26
-}, vn = {
+}, yn = {
 	full: .1,
 	small: .55
-}, yn = [
+}, bn = [
 	-150,
 	-100,
 	-45,
@@ -12884,22 +12989,22 @@ var Y = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), mn 
 	170,
 	60
 ];
-function bn(e, t, n = Et) {
+function xn(e, t, n = Dt) {
 	let r = n.k.dot;
 	return {
 		x: n.dot.cx + e.dotX + t.sigX * r,
 		y: n.dot.cy + e.dotY + t.sigY * r
 	};
 }
-function xn(e, t, n = Et) {
+function Sn(e, t, n = Dt) {
 	let r = t ? n.signal.gauge.small : n.signal.gauge.full, i = n.k.dot;
 	return n.dot.r * e.dotS + r.gap * i + r.width * i / 2;
 }
-function Sn(e, t, n, r) {
-	let i = e.x + t * Math.cos(mn(n)), a = e.y + t * Math.sin(mn(n)), o = e.x + t * Math.cos(mn(r)), s = e.y + t * Math.sin(mn(r)), c = +(n - r > 180);
+function Cn(e, t, n, r) {
+	let i = e.x + t * Math.cos(hn(n)), a = e.y + t * Math.sin(hn(n)), o = e.x + t * Math.cos(hn(r)), s = e.y + t * Math.sin(hn(r)), c = +(n - r > 180);
 	return `M${Y(i)},${Y(a)} A${Y(t)},${Y(t)} 0 ${c} 0 ${Y(o)},${Y(s)}`;
 }
-function Cn(e, t, n = "left") {
+function wn(e, t, n = "left") {
 	let { x: r, y: i, w: a, h: o, rx: s } = e, c = r + a, l = i + o, u = i + s + (o - 2 * s) * .15, d = i + s + (o - 2 * s) * .85;
 	if (n === "right") return `M${Y(r + s)},${Y(i)} H${Y(c - s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(c)},${Y(i + s)} V${Y(u)} L${Y(t.x)},${Y(t.y)} L${Y(c)},${Y(d)} V${Y(l - s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(c - s)},${Y(l)} H${Y(r + s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(r)},${Y(l - s)} V${Y(i + s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(r + s)},${Y(i)} Z`;
 	if (n === "down") {
@@ -12908,11 +13013,11 @@ function Cn(e, t, n = "left") {
 	}
 	return `M${Y(r + s)},${Y(i)} H${Y(c - s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(c)},${Y(i + s)} V${Y(l - s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(c - s)},${Y(l)} H${Y(r + s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(r)},${Y(l - s)} V${Y(d)} L${Y(t.x)},${Y(t.y)} L${Y(r)},${Y(u)} V${Y(i + s)} A${Y(s)},${Y(s)} 0 0 1 ${Y(r + s)},${Y(i)} Z`;
 }
-function wn(e, t) {
+function Tn(e, t) {
 	return t ? e.signal.bubble.smallTail ?? e.signal.bubble.tail : e.signal.bubble.tail;
 }
-function Tn(e, t, n = Et, r = !1) {
-	let i = bn(e, t, n), a = n.k.dot, o = wn(n, r);
+function En(e, t, n = Dt, r = !1) {
+	let i = xn(e, t, n), a = n.k.dot, o = Tn(n, r);
 	return o === "right" ? {
 		x: i.x - n.dot.r * e.dotS * .82 - 8 * a,
 		y: i.y + 14 * a
@@ -12924,12 +13029,12 @@ function Tn(e, t, n = Et, r = !1) {
 		y: i.y + 14 * a
 	};
 }
-var En = {
+var Dn = {
 	cx: 1,
 	cy: 32,
 	r: .62
 };
-function Dn(e, t, n) {
+function On(e, t, n) {
 	let r = n.dot, i = n.k.dot, a = e.map(([e, t]) => [e * i, t * i]), o = a.slice(1).map((e, t) => Math.hypot(e[0] - a[t][0], e[1] - a[t][1])), s = o.reduce((e, t) => e + t, 0), c = k(t, 0, 1) * s, l = `M${Y(r.cx + a[0][0])},${Y(r.cy + a[0][1])}`;
 	for (let e = 0; e < o.length && c > .001; e++) {
 		let t = Math.min(1, c / o[e]), [n, i] = a[e], [s, u] = a[e + 1];
@@ -12937,19 +13042,19 @@ function Dn(e, t, n) {
 	}
 	return l;
 }
-function On(e, t, n, r = Et) {
-	return t.check > 0 ? (kn(t, n, r) - 1) * r.dot.r * e.dotS : 0;
+function kn(e, t, n, r = Dt) {
+	return t.check > 0 ? (An(t, n, r) - 1) * r.dot.r * e.dotS : 0;
 }
-function kn(e, t, n = Et) {
-	return e.check > 0 ? (t ? 1 + (e.sigS - 1) * .5 : e.sigS) * An(e, t, n) : e.sigS;
+function An(e, t, n = Dt) {
+	return e.check > 0 ? (t ? 1 + (e.sigS - 1) * .5 : e.sigS) * jn(e, t, n) : e.sigS;
 }
-function An(e, t, n = Et) {
-	return 1 + k(e.check, 0, 1) * (t ? n.signal.checkBoostSmall : vn.full);
+function jn(e, t, n = Dt) {
+	return 1 + k(e.check, 0, 1) * (t ? n.signal.checkBoostSmall : yn.full);
 }
-function jn(e, t, n, r, i = Et) {
-	let a = n.small, o = bn(e, t, i), s = i.k.dot, c = i.signal, l = a ? c.gauge.small : c.gauge.full, u = xn(e, a, i), d = c.gauge.from - c.gauge.to, f = k(t.gaugeTail, 0, 1), p = k(Math.max(t.gaugeHead, f), 0, 1);
+function Mn(e, t, n, r, i = Dt) {
+	let a = n.small, o = xn(e, t, i), s = i.k.dot, c = i.signal, l = a ? c.gauge.small : c.gauge.full, u = Sn(e, a, i), d = c.gauge.from - c.gauge.to, f = k(t.gaugeTail, 0, 1), p = k(Math.max(t.gaugeHead, f), 0, 1);
 	r.gauge = { opacity: Y(k(t.gauge, 0, 1)) }, r.gaugeTrack = {
-		d: Sn(o, u, c.gauge.from, c.gauge.to),
+		d: Cn(o, u, c.gauge.from, c.gauge.to),
 		"stroke-width": Y(l.width * s)
 	}, r.gaugeHalo = {
 		d: r.gaugeTrack.d,
@@ -12958,32 +13063,32 @@ function jn(e, t, n, r, i = Et) {
 	};
 	let m = p - f > .004;
 	r.gaugeFill = {
-		d: m ? Sn(o, u, c.gauge.from - d * f, c.gauge.from - d * p) : `M${Y(o.x)},${Y(o.y)}`,
+		d: m ? Cn(o, u, c.gauge.from - d * f, c.gauge.from - d * p) : `M${Y(o.x)},${Y(o.y)}`,
 		"stroke-width": Y(l.width * s),
 		opacity: m ? "1" : "0"
 	};
-	let h = a ? c.bubble.small : c.bubble.full, g = Tn(e, t, i, a), _ = Math.max(.001, t.bubbleS);
+	let h = a ? c.bubble.small : c.bubble.full, g = En(e, t, i, a), _ = Math.max(.001, t.bubbleS);
 	r.bubble = {
 		transform: `translate(${Y(g.x)},${Y(g.y)}) scale(${Y(_)}) translate(${Y(-g.x)},${Y(-g.y)})`,
 		opacity: Y(k(t.bubble, 0, 1))
 	}, r.bubbleShape = {
-		d: Cn(h, g, wn(i, a)),
+		d: wn(h, g, Tn(i, a)),
 		"stroke-width": Y(h.stroke)
 	};
 	let v = h.h / 100 * .9;
-	r.ask = { transform: `translate(${Y(h.x + h.w / 2)},${Y(h.y + h.h / 2 + 2 * s)}) rotate(${Y(t.ask)}) scale(${Y(v)})` }, r.askPath = { "stroke-width": Y(h.glyph) }, r.askDot = { r: Y(h.glyph * En.r * 1.4) };
-	let y = a ? 1 + Math.max(0, vn.small - i.signal.checkBoostSmall) * 1.4 : 1, b = (a ? _n.small : _n.full) * s * y, x = k(t.checkDraw, 0, 1);
+	r.ask = { transform: `translate(${Y(h.x + h.w / 2)},${Y(h.y + h.h / 2 + 2 * s)}) rotate(${Y(t.ask)}) scale(${Y(v)})` }, r.askPath = { "stroke-width": Y(h.glyph) }, r.askDot = { r: Y(h.glyph * Dn.r * 1.4) };
+	let y = a ? 1 + Math.max(0, yn.small - i.signal.checkBoostSmall) * 1.4 : 1, b = (a ? vn.small : vn.full) * s * y, x = k(t.checkDraw, 0, 1);
 	r.check = {
-		d: Dn(gn, x, i),
+		d: On(_n, x, i),
 		"stroke-width": Y(b),
 		opacity: Y(x > .01 ? k(t.check, 0, 1) : 0)
 	};
-	let S = k(t.spark, 0, 1), C = a || S <= 0 || S >= 1 ? 0 : Math.sin(Math.PI * S), ee = An(t, a, i), w = On(e, t, a, i), T = {
+	let S = k(t.spark, 0, 1), C = a || S <= 0 || S >= 1 ? 0 : Math.sin(Math.PI * S), ee = jn(t, a, i), w = kn(e, t, a, i), T = {
 		x: o.x + w * c.badgeDir[0],
 		y: o.y + w * c.badgeDir[1]
 	}, E = i.dot.r * e.dotS * ee + 18 * s + 34 * s * S;
-	return yn.forEach((e, t) => {
-		let n = 26 * s * (1 - .6 * S), i = Math.cos(mn(e)), a = Math.sin(mn(e));
+	return bn.forEach((e, t) => {
+		let n = 26 * s * (1 - .6 * S), i = Math.cos(hn(e)), a = Math.sin(hn(e));
 		r[`spark${t}`] = {
 			d: `M${Y(T.x + i * E)},${Y(T.y + a * E)} L${Y(T.x + i * (E + n))},${Y(T.y + a * (E + n))}`,
 			opacity: Y(C)
@@ -12993,14 +13098,14 @@ function jn(e, t, n, r, i = Et) {
 d.coral, d.mint, d.coral, d.indigo, d.coral;
 //#endregion
 //#region src/library/status.ts
-var Mn = (e) => e * e * (3 - 2 * e), Nn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * (e - 1) ** 2, Pn = hn.still, Fn = 1.7, In = [
+var Nn = (e) => e * e * (3 - 2 * e), Pn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * (e - 1) ** 2, Fn = gn.still, In = 1.7, Ln = [
 	"idle",
 	"working",
 	"needs-input",
 	"success",
 	"error",
 	"offline"
-], Ln = {
+], Rn = {
 	idle: {
 		id: "idle",
 		label: "空闲",
@@ -13016,16 +13121,16 @@ var Mn = (e) => e * e * (3 - 2 * e), Nn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * 
 		still: {
 			gauge: 1,
 			gaugeTail: 0,
-			gaugeHead: Pn
+			gaugeHead: Fn
 		},
 		live: (e, t) => {
-			let n = Pn * Mn(k(e / .6, 0, 1));
+			let n = Fn * Nn(k(e / .6, 0, 1));
 			if (!t || e < .6) return {
 				gauge: 1,
 				gaugeTail: 0,
 				gaugeHead: n
 			};
-			let r = Pn, i = (e - .6) / Fn * (1 + r) % (1 + r), a = i > 1 ? i - (1 + r) : i;
+			let r = Fn, i = (e - .6) / In * (1 + r) % (1 + r), a = i > 1 ? i - (1 + r) : i;
 			return {
 				gauge: 1,
 				gaugeTail: k(a, 0, 1),
@@ -13049,7 +13154,7 @@ var Mn = (e) => e * e * (3 - 2 * e), Nn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * 
 				bubbleS: 1,
 				ask: 0
 			};
-			let t = e < .42 ? Nn(e / .42) : 1, n = e > .42 ? -9 * Math.sin((e - .42) / .48 * a) * (1 - (e - .42) / .48) : 0;
+			let t = e < .42 ? Pn(e / .42) : 1, n = e > .42 ? -9 * Math.sin((e - .42) / .48 * a) * (1 - (e - .42) / .48) : 0;
 			return {
 				bubble: Math.min(1, e / .12),
 				bubbleS: .35 + .65 * t,
@@ -13075,7 +13180,7 @@ var Mn = (e) => e * e * (3 - 2 * e), Nn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * 
 			let t = Math.min(1, e / .9);
 			return {
 				check: 1,
-				checkDraw: Mn(k((e - .14) / .36, 0, 1)),
+				checkDraw: Nn(k((e - .14) / .36, 0, 1)),
 				sigS: 1 + .3 * r(e, 0, .42),
 				sigGlow: .4 * r(e, .05, .7),
 				ring: e < .9 ? .7 * (1 - t) : 0,
@@ -13107,51 +13212,51 @@ var Mn = (e) => e * e * (3 - 2 * e), Nn = (e) => 1 + 2.2 * (e - 1) ** 3 + 1.2 * 
 		live: () => ({})
 	}
 };
-In.map((e) => Ln[e]);
-function Rn(e) {
-	return typeof e == "string" && In.includes(e);
+Ln.map((e) => Rn[e]);
+function zn(e) {
+	return typeof e == "string" && Ln.includes(e);
 }
 //#endregion
 //#region src/library/config.ts
-var zn = {
+var Bn = {
 	emotion: "calm",
 	status: "idle",
 	intensity: .7,
 	size: 96
-}, Bn = /* @__PURE__ */ new Set();
-function Vn(e) {
-	globalThis.process?.env?.NODE_ENV === "production" || Bn.has(e) || (Bn.add(e), console.warn(`[jojo] ${e}`));
+}, Vn = /* @__PURE__ */ new Set();
+function Hn(e) {
+	globalThis.process?.env?.NODE_ENV === "production" || Vn.has(e) || (Vn.add(e), console.warn(`[jojo] ${e}`));
 }
-function Hn(e, t) {
+function Un(e, t) {
 	return typeof e == "number" && Number.isFinite(e) ? e : t;
 }
-function Un(e) {
+function Wn(e) {
 	if (e === "auto" || e === "pointer" || e === "center") return e;
 	if (e && typeof e == "object") {
 		let t = e;
 		return {
-			x: k(Hn(t.x, 0), -1, 1),
-			y: k(Hn(t.y, 0), -1, 1)
+			x: k(Un(t.x, 0), -1, 1),
+			y: k(Un(t.y, 0), -1, 1)
 		};
 	}
-	return e !== void 0 && Vn(`unknown gaze ${JSON.stringify(e)}, using "auto"`), "auto";
+	return e !== void 0 && Hn(`unknown gaze ${JSON.stringify(e)}, using "auto"`), "auto";
 }
-function Wn(e, t) {
-	let n = sn;
-	e.character !== void 0 && (typeof e.character == "object" && e.character && "rig" in e.character && "shell" in e.character ? n = e.character : cn(e.character) ? n = on[e.character] : Vn(`unknown character "${String(e.character)}", using "jojo"`));
-	let r = e.emotion ?? zn.emotion;
-	u(r) || (Vn(`unknown emotion "${String(r)}", using "calm"`), r = zn.emotion);
-	let i = e.status ?? zn.status;
-	Rn(i) || (Vn(`unknown status "${String(i)}", using "idle"`), i = zn.status);
-	let a = k(Hn(e.intensity, zn.intensity), 0, 1), o = e.motion ?? "auto", s;
-	o === "full" || o === "transitions" || o === "static" ? s = o : (o !== "auto" && Vn(`unknown motion "${String(o)}", using "auto"`), s = "full"), t && (s = "static");
-	let c = e.size ?? zn.size, l = null, d;
+function Gn(e, t) {
+	let n = cn;
+	e.character !== void 0 && (typeof e.character == "object" && e.character && "rig" in e.character && "shell" in e.character ? n = e.character : ln(e.character) ? n = sn[e.character] : Hn(`unknown character "${String(e.character)}", using "jojo"`));
+	let r = e.emotion ?? Bn.emotion;
+	u(r) || (Hn(`unknown emotion "${String(r)}", using "calm"`), r = Bn.emotion);
+	let i = e.status ?? Bn.status;
+	zn(i) || (Hn(`unknown status "${String(i)}", using "idle"`), i = Bn.status);
+	let a = k(Un(e.intensity, Bn.intensity), 0, 1), o = e.motion ?? "auto", s;
+	o === "full" || o === "transitions" || o === "static" ? s = o : (o !== "auto" && Hn(`unknown motion "${String(o)}", using "auto"`), s = "full"), t && (s = "static");
+	let c = e.size ?? Bn.size, l = null, d;
 	if (typeof c == "number" && Number.isFinite(c) && c > 0) l = c, d = `${c}px`;
 	else if (typeof c == "string" && c.trim()) {
 		d = c.trim();
 		let e = /^(\d+(?:\.\d+)?)px$/.exec(d);
 		e && (l = Number(e[1]));
-	} else Vn(`invalid size ${JSON.stringify(c)}, using ${zn.size}px`), l = zn.size, d = `${zn.size}px`;
+	} else Hn(`invalid size ${JSON.stringify(c)}, using ${Bn.size}px`), l = Bn.size, d = `${Bn.size}px`;
 	let f = l !== null && l <= 40, p = e.framing === "full" || e.framing === "tight" ? e.framing : l !== null && l <= 64 ? "tight" : "full", m = e.shadow === !0 || e.shadow === !1 ? e.shadow : l === null || l >= 72, h = e.brows === !0 || e.brows === !1 ? e.brows : l === null || l >= 56, g = e.flat === !0 || e.flat === !1 ? e.flat : f, _ = l ? T[p].w / l : 0, v = l ? Math.min(60, 1.4 * _) : 0;
 	return {
 		character: n,
@@ -13159,7 +13264,7 @@ function Wn(e, t) {
 		status: i,
 		intensity: a,
 		motion: s,
-		gaze: Un(e.gaze),
+		gaze: Wn(e.gaze),
 		px: l,
 		cssSize: d,
 		framing: p,
@@ -13173,27 +13278,27 @@ function Wn(e, t) {
 		}
 	};
 }
-var Gn = (e) => .45 + .55 * k(e, 0, 1), Kn = (e) => .4 + .6 * k(e, 0, 1), qn = /* @__PURE__ */ new Map();
-function Jn(e) {
-	let t = qn.get(e);
-	return t || (t = ne(c[e].pose), qn.set(e, t)), t;
+var Kn = (e) => .45 + .55 * k(e, 0, 1), qn = (e) => .4 + .6 * k(e, 0, 1), Jn = /* @__PURE__ */ new Map();
+function Yn(e) {
+	let t = Jn.get(e);
+	return t || (t = ne(c[e].pose), Jn.set(e, t)), t;
 }
-var Yn = [
+var Xn = [
 	"tears",
 	"stream",
 	"confetti",
 	"zzz"
-], Xn = [
+], Zn = [
 	"Len",
 	"Thick",
 	"Rot",
 	"Bend",
 	"Sharp"
 ];
-function Zn(e, t, n) {
-	let r = Jn(e), i = D(te, r, Gn(t), n), a = c[e].pose;
-	for (let e of Yn) i[e] = r[e];
-	for (let e of ["l", "r"]) if (a[`${e}Rot`] !== void 0 || a[`${e}Bend`] !== void 0 || a[`${e}Sharp`] !== void 0) for (let t of Xn) {
+function Qn(e, t, n) {
+	let r = Yn(e), i = D(te, r, Kn(t), n), a = c[e].pose;
+	for (let e of Xn) i[e] = r[e];
+	for (let e of ["l", "r"]) if (a[`${e}Rot`] !== void 0 || a[`${e}Bend`] !== void 0 || a[`${e}Sharp`] !== void 0) for (let t of Zn) {
 		let n = `${e}${t}`;
 		i[n] = r[n];
 	}
@@ -13201,7 +13306,7 @@ function Zn(e, t, n) {
 }
 //#endregion
 //#region src/library/frame.ts
-var Qn = {
+var $n = {
 	dropL: .52,
 	dropR: .3,
 	flow: 0,
@@ -13224,7 +13329,7 @@ var Qn = {
 	checkDraw: 1,
 	spark: 0,
 	gear: re
-}, X = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), $n = [
+}, X = (e) => Math.abs(e) < 1e-4 ? "0" : String(Math.round(e * 100) / 100), er = [
 	{
 		a: -150,
 		d: 230,
@@ -13297,7 +13402,7 @@ var Qn = {
 		h: 24,
 		spin: 360
 	}
-], er = [
+], tr = [
 	0,
 	1,
 	2,
@@ -13307,8 +13412,8 @@ var Qn = {
 	2,
 	3,
 	3
-], tr = "M0,-36 C10,-18 22,-5 22,10 A22,22 0 0 1 -22,10 C-22,-5 -10,-18 0,-36 Z", nr = (e) => String(Math.round(e * 1e4) / 1e4);
-function rr(e, t, n, r, i, a) {
+], nr = "M0,-36 C10,-18 22,-5 22,10 A22,22 0 0 1 -22,10 C-22,-5 -10,-18 0,-36 Z", rr = (e) => String(Math.round(e * 1e4) / 1e4);
+function ir(e, t, n, r, i, a) {
 	let o = n * Math.PI / 180, s = Math.sin(o), c = Math.cos(o), l = c, u = -s, d = Math.max(.5, e) / 2, f = k(i, .5, 1), p = -s * d, m = -c * d, h = s * d, g = c * d, _ = l * r / (.75 * f), v = u * r / (.75 * f), y = p + (_ - p) * f, b = m + (v - m) * f, x = h + (_ - h) * f, S = g + (v - g) * f, C = Math.max(a, t), ee = Math.abs(c) * d + C / 2 + Math.abs(u * r);
 	return {
 		d: `M${X(p)},${X(m)} C${X(y)},${X(b)} ${X(x)},${X(S)} ${X(h)},${X(g)}`,
@@ -13316,12 +13421,12 @@ function rr(e, t, n, r, i, a) {
 		half: ee
 	};
 }
-function ir(e, t, n, r, i) {
+function ar(e, t, n, r, i) {
 	let a = e.half * 2 + 40, o = -e.half - 40 + k(t, 0, 1) * a, s = e.half + 40 - k(r, 0, 1) * a, c = n * i, l = Math.min(o - c * 170, s), u = Math.min(o + c * 170, s);
 	return `M-170,${X(l)} L170,${X(u)} L170,${X(s)} L-170,${X(s)} Z`;
 }
-function ar(e, t, n, r) {
-	let i = t === "l" ? r.eyeL : r.eyeR, a = t === "l" ? 1 : -1, o = (n) => e[t + n], s = rr(o("Len"), o("Thick"), o("Rot"), o("Bend"), o("Sharp"), n.minStroke), c = ir(s, o("LidTop"), o("LidTilt"), o("LidBot"), a), l = k(o("Open"), .07, 1.2), u = i.cx + o("Dx"), d = i.cy + o("Dy"), f = s.thick * .2, p = Math.max(0, o("Len"));
+function or(e, t, n, r) {
+	let i = t === "l" ? r.eyeL : r.eyeR, a = t === "l" ? 1 : -1, o = (n) => e[t + n], s = ir(o("Len"), o("Thick"), o("Rot"), o("Bend"), o("Sharp"), n.minStroke), c = ar(s, o("LidTop"), o("LidTilt"), o("LidBot"), a), l = k(o("Open"), .07, 1.2), u = i.cx + o("Dx"), d = i.cy + o("Dy"), f = s.thick * .2, p = Math.max(0, o("Len"));
 	return {
 		group: { transform: `translate(${X(u)},${X(d)}) scale(1,${X(l)})` },
 		path: {
@@ -13339,15 +13444,15 @@ function ar(e, t, n, r) {
 		cx: u
 	};
 }
-function or(e, t, n, r, i, a = 8) {
+function sr(e, t, n, r, i, a = 8) {
 	let o = r * i * Math.PI / 180, s = Math.cos(o) * n / 2, c = Math.sin(o) * n / 2, l = e, u = t, d = l + Math.sin(o) * a, f = u - Math.cos(o) * a;
 	return `M${X(l - s)},${X(u - c)} Q${X(d)},${X(f)} ${X(l + s)},${X(u + c)}`;
 }
-function sr(e) {
+function cr(e) {
 	let t = Math.max(0, e.mW) / 2, n = t / 3;
 	return `M${X(-t)},0 C${X(-n)},${X(e.mU1)} ${X(n)},${X(e.mU2)} ${X(t)},0 C${X(n)},${X(e.mL2)} ${X(-n)},${X(e.mL1)} ${X(-t)},0 Z`;
 }
-function cr(e, t, n, r, i) {
+function lr(e, t, n, r, i) {
 	let a = k(e, 0, 1);
 	if (a < .28) {
 		let e = a / .28;
@@ -13366,8 +13471,8 @@ function cr(e, t, n, r, i) {
 		o: c
 	};
 }
-function lr(e, t, n) {
-	let r = n.character ?? Et, i = pn(e, r, void 0, n.small), a = r.k, o = a.body, s = a.dot, c = a.gaze, l = a.face, u = r.dot, d = r.pivot, f = {}, p = k(i.lookX, -1.15, 1.15), m = k(i.lookY, -1.15, 1.15);
+function ur(e, t, n) {
+	let r = n.character ?? Dt, i = mn(e, r, void 0, n.small), a = r.k, o = a.body, s = a.dot, c = a.gaze, l = a.face, u = r.dot, d = r.pivot, f = {}, p = k(i.lookX, -1.15, 1.15), m = k(i.lookY, -1.15, 1.15);
 	f.body = { transform: `translate(${X(i.tx)},${X(i.ty)}) translate(${d.x},${d.y}) rotate(${X(i.rot)}) scale(${X(i.sx)},${X(i.sy)}) translate(${-d.x},${-d.y})` };
 	let h = Math.max(0, -i.ty);
 	r.hover && (f.body.transform = `translate(0,${X(r.hover * Math.sin(t.gear.t / 3.6 * Math.PI * 2))}) ${f.body.transform}`), f.shadow = {
@@ -13378,7 +13483,7 @@ function lr(e, t, n) {
 	f.face = { transform: `translate(${X(g)},${X(_)})` };
 	let v = p * 30 * c - g, y = m * 24 * c - _;
 	f.features = { transform: `translate(${X(v)},${X(y)})` };
-	let b = ar(i, "l", n, r), x = ar(i, "r", n, r);
+	let b = or(i, "l", n, r), x = or(i, "r", n, r);
 	f.eyeL = b.group, f.eyeLPath = b.path, f.lidL = b.clip, f.shineL = b.shine, f.eyeR = x.group, f.eyeRPath = x.path, f.lidR = x.clip, f.shineR = x.shine;
 	for (let [t, n, i] of [[
 		"l",
@@ -13390,9 +13495,9 @@ function lr(e, t, n) {
 		x
 	]]) {
 		if (!n.glyph) continue;
-		let r = t === "l" ? "L" : "R", a = ln(e, t), o = k((a - .4) * 5, 0, 1), s = Number(i.path["stroke-width"]) / 2 / 100 * (.4 + .6 * a);
+		let r = t === "l" ? "L" : "R", a = un(e, t), o = k((a - .4) * 5, 0, 1), s = Number(i.path["stroke-width"]) / 2 / 100 * (.4 + .6 * a);
 		f[`eye${r}Glyph`] = {
-			transform: `scale(${nr(s)})`,
+			transform: `scale(${rr(s)})`,
 			opacity: X(o)
 		}, f[`eye${r}Path`] = {
 			...i.path,
@@ -13403,19 +13508,19 @@ function lr(e, t, n) {
 		};
 	}
 	let S = n.brows && !n.small ? k(i.brow, 0, 1) : 0, C = r.browL, ee = r.browR;
-	f.brows = { opacity: X(S) }, f.browL = { d: or(C.cx + i.lDx, C.cy + i.lDy * .5 + i.lBrowDy, C.len, i.lBrowRot, 1, 8 * l) }, f.browR = { d: or(ee.cx + i.rDx, ee.cy + i.rDy * .5 + i.rBrowDy, ee.len, i.rBrowRot, -1, 8 * l) };
+	f.brows = { opacity: X(S) }, f.browL = { d: sr(C.cx + i.lDx, C.cy + i.lDy * .5 + i.lBrowDy, C.len, i.lBrowRot, 1, 8 * l) }, f.browR = { d: sr(ee.cx + i.rDx, ee.cy + i.rDy * .5 + i.rBrowDy, ee.len, i.rBrowRot, -1, 8 * l) };
 	let w = p * 21 * c - g, T = m * 14 * c - _, E = Math.max(n.minStroke, i.mThick);
 	f.mouth = { transform: `translate(${X(r.mouth.cx + i.mDx + w)},${X(r.mouth.cy + i.mDy + T)}) rotate(${X(i.mRot)})` };
-	let te = sr(i);
+	let te = cr(i);
 	if (f.mouthPath = {
 		d: te,
 		"stroke-width": X(E)
 	}, f.mouthClip = { d: te }, r.mouth.glyph) {
-		let t = k((un(e) - .3) * 5, 0, 1);
+		let t = k((dn(e) - .3) * 5, 0, 1);
 		f.mouthPath.opacity = X(1 - t);
 		let n = (i.mW + E) / 200;
 		f.mouthGlyph = {
-			transform: `scale(${nr(n)})`,
+			transform: `scale(${rr(n)})`,
 			"stroke-width": X(E * .72 / n),
 			opacity: X(t)
 		};
@@ -13446,7 +13551,7 @@ function lr(e, t, n) {
 		transform: `translate(${X(x.cx + j.pool[0])},${X(x.bottom + j.pool[1])}) scale(${X(j.poolScale * M + .001)})`,
 		opacity: X(M)
 	};
-	let N = k(i.tears, 0, 1), ie = cr(t.dropL, b.cx + A.drop0[0], b.bottom + A.drop0[1], b.cx + A.drop1x - v, A.drop1y - y), P = cr(t.dropR, x.cx + j.drop0[0], x.bottom + j.drop0[1], x.cx + j.drop1x - v, j.drop1y - y);
+	let N = k(i.tears, 0, 1), ie = lr(t.dropL, b.cx + A.drop0[0], b.bottom + A.drop0[1], b.cx + A.drop1x - v, A.drop1y - y), P = lr(t.dropR, x.cx + j.drop0[0], x.bottom + j.drop0[1], x.cx + j.drop1x - v, j.drop1y - y);
 	f.dropL = {
 		transform: `translate(${X(ie.x)},${X(ie.y)}) scale(${X(ie.s * A.dropScale)})`,
 		opacity: X(N * ie.o)
@@ -13464,66 +13569,66 @@ function lr(e, t, n) {
 		opacity: X(oe),
 		"stroke-dashoffset": X(-t.flow * 1.08 * l)
 	};
-	let I = i.dotS * kn(t, n.small, r), L = On(i, t, n.small, r), R = r.signal.badgeDir;
-	f.dot = { transform: `translate(${X(i.dotX + t.sigX * s + L * R[0])},${X(i.dotY + t.sigY * s + L * R[1])}) translate(${u.cx},${u.cy}) scale(${X(I)}) translate(${-u.cx},${-u.cy})` }, f.dotGlow = { opacity: X(n.small ? 0 : k(i.dotGlow + t.sigGlow, 0, 1)) }, f.ring = {
+	let I = i.dotS * An(t, n.small, r), L = kn(i, t, n.small, r), ce = r.signal.badgeDir;
+	f.dot = { transform: `translate(${X(i.dotX + t.sigX * s + L * ce[0])},${X(i.dotY + t.sigY * s + L * ce[1])}) translate(${u.cx},${u.cy}) scale(${X(I)}) translate(${-u.cx},${-u.cy})` }, f.dotGlow = { opacity: X(n.small ? 0 : k(i.dotGlow + t.sigGlow, 0, 1)) }, f.ring = {
 		r: X(u.r + 16 * s + t.ringGrow * s),
 		opacity: X(k(t.ring, 0, 1))
-	}, f.mark = { opacity: X(k(t.mark, 0, 1)) }, jn(i, t, n, f, r);
-	let ce = k(t.burst, 0, 1), z = n.small ? 0 : k(i.confetti, 0, 1), le = 1 - (1 - ce) ** 2.2;
-	$n.forEach((e, t) => {
-		let n = e.a * Math.PI / 180, r = u.cx + i.dotX + Math.cos(n) * e.d * o * le, a = u.cy + i.dotY + Math.sin(n) * e.d * o * le + 150 * o * ce * ce, s = ce < .08 ? ce / .08 : ce > .72 ? Math.max(0, 1 - (ce - .72) / .28) : 1;
+	}, f.mark = { opacity: X(k(t.mark, 0, 1)) }, Mn(i, t, n, f, r);
+	let le = k(t.burst, 0, 1), R = n.small ? 0 : k(i.confetti, 0, 1), ue = 1 - (1 - le) ** 2.2;
+	er.forEach((e, t) => {
+		let n = e.a * Math.PI / 180, r = u.cx + i.dotX + Math.cos(n) * e.d * o * ue, a = u.cy + i.dotY + Math.sin(n) * e.d * o * ue + 150 * o * le * le, s = le < .08 ? le / .08 : le > .72 ? Math.max(0, 1 - (le - .72) / .28) : 1;
 		f[`confetti${t}`] = {
-			transform: `translate(${X(r)},${X(a)}) rotate(${X(e.spin * ce)})`,
-			opacity: X(z * s)
+			transform: `translate(${X(r)},${X(a)}) rotate(${X(e.spin * le)})`,
+			opacity: X(R * s)
 		};
 	});
-	let ue = n.small ? 0 : k(i.zzz, 0, 1);
+	let de = n.small ? 0 : k(i.zzz, 0, 1);
 	for (let e = 0; e < 2; e++) {
 		let n = (t.z + e * .5) % 1;
 		f[`zzz${e}`] = {
 			transform: `translate(${X(r.zzz.x + e * 34 * o + n * 14 * o)},${X(r.zzz.y - e * 18 * o - n * 70 * o)}) scale(${X((.7 + n * .5 - e * .1) * o)})`,
-			opacity: X(ue * Math.sin(Math.PI * n))
+			opacity: X(de * Math.sin(Math.PI * n))
 		};
 	}
 	return f;
 }
 //#endregion
 //#region src/library/engine.ts
-var ur = /* @__PURE__ */ new Set(), dr = 0, fr = !1, pr = {
+var dr = /* @__PURE__ */ new Set(), fr = 0, pr = !1, mr = {
 	frames: 0,
 	busyMs: 0
-}, mr = () => typeof document < "u" && document.visibilityState === "hidden";
-function hr(e) {
-	dr = 0;
+}, hr = () => typeof document < "u" && document.visibilityState === "hidden";
+function gr(e) {
+	fr = 0;
 	let t = performance.now();
-	for (let t of Array.from(ur)) t(e);
-	pr.frames++, pr.busyMs += performance.now() - t, ur.size && !mr() && (dr = requestAnimationFrame(hr));
+	for (let t of Array.from(dr)) t(e);
+	mr.frames++, mr.busyMs += performance.now() - t, dr.size && !hr() && (fr = requestAnimationFrame(gr));
 }
-function gr() {
-	mr() ? (dr && cancelAnimationFrame(dr), dr = 0) : ur.size && !dr && (dr = requestAnimationFrame(hr));
+function _r() {
+	hr() ? (fr && cancelAnimationFrame(fr), fr = 0) : dr.size && !fr && (fr = requestAnimationFrame(gr));
 }
-var _r = {
+var vr = {
 	add(e) {
-		ur.add(e), !fr && typeof document < "u" && (document.addEventListener("visibilitychange", gr), fr = !0), !dr && !mr() && (dr = requestAnimationFrame(hr));
+		dr.add(e), !pr && typeof document < "u" && (document.addEventListener("visibilitychange", _r), pr = !0), !fr && !hr() && (fr = requestAnimationFrame(gr));
 	},
 	remove(e) {
-		ur.delete(e), ur.size || (dr && cancelAnimationFrame(dr), dr = 0, fr &&= (document.removeEventListener("visibilitychange", gr), !1));
+		dr.delete(e), dr.size || (fr && cancelAnimationFrame(fr), fr = 0, pr &&= (document.removeEventListener("visibilitychange", _r), !1));
 	},
 	get subscribers() {
-		return ur.size;
+		return dr.size;
 	},
 	get running() {
-		return dr !== 0;
+		return fr !== 0;
 	},
 	stats: () => ({
-		...pr,
-		subscribers: ur.size
+		...mr,
+		subscribers: dr.size
 	}),
 	resetStats() {
-		pr.frames = 0, pr.busyMs = 0;
+		mr.frames = 0, mr.busyMs = 0;
 	}
 };
-function vr(e) {
+function yr(e) {
 	let t = e >>> 0;
 	return () => {
 		t = t + 1831565813 >>> 0;
@@ -13531,7 +13636,7 @@ function vr(e) {
 		return e = Math.imul(e ^ e >>> 15, e | 1), e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
 	};
 }
-var yr = n([
+var br = n([
 	[.06, {
 		sy: -.05,
 		sx: .04,
@@ -13547,30 +13652,30 @@ var yr = n([
 		dotS: .1
 	}],
 	[.42, {}]
-]), br = 210, xr = 22;
-function Sr(e, t) {
+]), xr = 210, Sr = 22;
+function Cr(e, t) {
 	let n = c[t.emotion].gazeFollow, r = t.gaze === "center" ? {
 		x: 0,
 		y: 0
 	} : typeof t.gaze == "object" ? t.gaze : null;
 	return r && (e.lookX += (r.x - e.lookX) * n, e.lookY += (r.y - e.lookY) * n), e.lookX = k(e.lookX, -1, 1), e.lookY = k(e.lookY, -1, 1), e;
 }
-function Cr(e) {
+function wr(e) {
 	return {
-		...Qn,
-		...Ln[e.status].still,
-		gear: wr(e)
+		...$n,
+		...Rn[e.status].still,
+		gear: Tr(e)
 	};
 }
-var wr = (e) => ({
+var Tr = (e) => ({
 	...re,
 	think: +(e.emotion === "think"),
 	focus: +(e.emotion === "focus")
 });
-function Tr(e) {
-	return lr(Sr(Zn(e.emotion, e.intensity), e), Cr(e), e.frame);
+function Er(e) {
+	return ur(Cr(Qn(e.emotion, e.intensity), e), wr(e), e.frame);
 }
-var Er = class {
+var Dr = class {
 	svg;
 	parts = /* @__PURE__ */ new Map();
 	written = /* @__PURE__ */ new Map();
@@ -13610,14 +13715,14 @@ var Er = class {
 	rectAt = -1;
 	gear;
 	constructor(e, t, n = 1) {
-		this.svg = e, this.scan(), this.cfg = t, this.rng = vr(n), this.target = Zn(t.emotion, t.intensity), this.gear = wr(t), this.cur = { ...this.target }, this.vel = Object.fromEntries(E.map((e) => [e, 0])), this.blinkAt = .8 + this.rng() * 3, this.bindPointer(), this.refresh();
+		this.svg = e, this.scan(), this.cfg = t, this.rng = yr(n), this.target = Qn(t.emotion, t.intensity), this.gear = Tr(t), this.cur = { ...this.target }, this.vel = Object.fromEntries(E.map((e) => [e, 0])), this.blinkAt = .8 + this.rng() * 3, this.bindPointer(), this.refresh();
 	}
 	update(e) {
 		if (this.destroyed) return;
 		let t = this.cfg;
-		if (this.cfg = e, (t.emotion !== e.emotion || t.intensity !== e.intensity) && (this.target = Zn(e.emotion, e.intensity)), t.emotion !== e.emotion && (this.emotionAt = this.time, c[e.emotion].blink && this.blinkStart < 0 && (this.blinkAt = this.time + .05)), t.status !== e.status && (this.statusAt = this.time, this.scan()), t.character !== e.character && (this.scan(), e.motion !== "static" && this.visible)) {
+		if (this.cfg = e, (t.emotion !== e.emotion || t.intensity !== e.intensity) && (this.target = Qn(e.emotion, e.intensity)), t.emotion !== e.emotion && (this.emotionAt = this.time, c[e.emotion].blink && this.blinkStart < 0 && (this.blinkAt = this.time + .05)), t.status !== e.status && (this.statusAt = this.time, this.scan()), t.character !== e.character && (this.scan(), e.motion !== "static" && this.visible)) {
 			let t = e.motion === "full";
-			this.write(lr(this.compose(0, t), this.effects(t), e.frame));
+			this.write(ur(this.compose(0, t), this.effects(t), e.frame));
 		}
 		let n = t.frame, r = e.frame;
 		n.small !== r.small && this.scan(), (n.small !== r.small || n.brows !== r.brows || n.shadow !== r.shadow || n.minStroke !== r.minStroke) && this.written.clear(), this.bindPointer(), this.refresh();
@@ -13645,26 +13750,26 @@ var Er = class {
 			if (this.cfg.motion === "static") {
 				this.unsubscribe(), this.cur = { ...this.target };
 				for (let e of E) this.vel[e] = 0;
-				this.write(Tr(this.cfg));
+				this.write(Er(this.cfg));
 				return;
 			}
 			if (!this.visible) {
 				this.unsubscribe();
 				return;
 			}
-			this.cfg.motion === "full" || !this.settled() ? this.subscribe() : (this.unsubscribe(), this.write(Tr(this.cfg)));
+			this.cfg.motion === "full" || !this.settled() ? this.subscribe() : (this.unsubscribe(), this.write(Er(this.cfg)));
 		}
 	}
 	subscribe() {
-		this.subscribed || (this.subscribed = !0, this.last = null, _r.add(this.tick));
+		this.subscribed || (this.subscribed = !0, this.last = null, vr.add(this.tick));
 	}
 	unsubscribe() {
-		this.subscribed && (this.subscribed = !1, _r.remove(this.tick));
+		this.subscribed && (this.subscribed = !1, vr.remove(this.tick));
 	}
 	settled() {
 		let e = c[this.cfg.emotion], t = this.time - this.emotionAt;
-		if (e.enter && t < e.enter.duration || e.fx?.confettiPeriod && t < .22 + 1.6 * Qn.burst || this.time - this.statusAt < 1 || this.time - this.pokeAt < yr.duration) return !1;
-		let n = wr(this.cfg);
+		if (e.enter && t < e.enter.duration || e.fx?.confettiPeriod && t < .22 + 1.6 * $n.burst || this.time - this.statusAt < 1 || this.time - this.pokeAt < br.duration) return !1;
+		let n = Tr(this.cfg);
 		if (this.cfg.character.gear && (Math.abs(this.gear.think - n.think) > .01 || Math.abs(this.gear.focus - n.focus) > .01)) return !1;
 		for (let e of E) if (Math.abs(this.cur[e] - this.target[e]) > .02 || Math.abs(this.vel[e]) > .05) return !1;
 		return !0;
@@ -13689,17 +13794,17 @@ var Er = class {
 		let t = this.last === null ? 1 / 60 : k((e - this.last) / 1e3, 0, .05);
 		this.last = e, this.time += t, this.step(t);
 		let n = this.cfg.motion === "full";
-		this.advanceGear(t, n), this.write(lr(this.compose(t, n), this.effects(n), this.cfg.frame)), !n && this.settled() && (this.unsubscribe(), this.write(Tr(this.cfg)));
+		this.advanceGear(t, n), this.write(ur(this.compose(t, n), this.effects(n), this.cfg.frame)), !n && this.settled() && (this.unsubscribe(), this.write(Er(this.cfg)));
 	};
 	step(e) {
 		let t = Math.max(1, Math.ceil(e / (1 / 120))), n = e / t;
 		for (let e = 0; e < t; e++) for (let e of E) {
-			let t = this.vel[e] + ((this.target[e] - this.cur[e]) * br - this.vel[e] * xr) * n;
+			let t = this.vel[e] + ((this.target[e] - this.cur[e]) * xr - this.vel[e] * Sr) * n;
 			this.vel[e] = t, this.cur[e] += t * n;
 		}
 	}
 	advanceGear(e, t) {
-		let n = this.gear, r = wr(this.cfg), i = 1 - Math.exp(-e * 7), a = t && this.cfg.status === "working" ? 1 : 0, o = !t || this.cfg.status === "offline" ? 0 : 1 + .5 * n.work;
+		let n = this.gear, r = Tr(this.cfg), i = 1 - Math.exp(-e * 7), a = t && this.cfg.status === "working" ? 1 : 0, o = !t || this.cfg.status === "offline" ? 0 : 1 + .5 * n.work;
 		this.gear = {
 			t: t ? n.t + e * o : 0,
 			work: n.work + (a - n.work) * i,
@@ -13708,8 +13813,8 @@ var Er = class {
 		};
 	}
 	compose(e, t) {
-		let n = this.cfg, r = c[n.emotion], i = Kn(n.intensity), a = this.time - this.emotionAt, o = { ...this.cur };
-		if (O(o, r.enter?.sample(a), i), O(o, yr.sample(this.time - this.pokeAt)), t) {
+		let n = this.cfg, r = c[n.emotion], i = qn(n.intensity), a = this.time - this.emotionAt, o = { ...this.cur };
+		if (O(o, r.enter?.sample(a), i), O(o, br.sample(this.time - this.pokeAt)), t) {
 			r.loop && O(o, r.loop(Math.max(0, a)), i);
 			let e = Math.sin(this.time * Math.PI * 2 / r.breath.period), t = Math.sin(this.time * Math.PI * 2 / r.breath.period - .7);
 			o.ty += -1.5 * r.breath.amp * e, o.sy += .005 * r.breath.amp * e, o.dotY += -1.4 * r.breath.amp * t, this.blink(o, r.blink);
@@ -13758,14 +13863,14 @@ var Er = class {
 		this.drift.x += (this.drift.tx - this.drift.x) * u, this.drift.y += (this.drift.ty - this.drift.y) * u, e.lookX = k(e.lookX + this.drift.x, -1, 1), e.lookY = k(e.lookY + this.drift.y, -1, 1);
 	}
 	effects(e) {
-		let t = this.cfg, n = c[t.emotion], r = { ...Qn }, i = this.time - this.emotionAt;
+		let t = this.cfg, n = c[t.emotion], r = { ...$n }, i = this.time - this.emotionAt;
 		if (e) {
 			let e = n.fx?.dropPeriod ?? 2.3;
 			r.dropL = this.time / e % 1, r.dropR = (this.time / e + .5) % 1, r.flow = this.time * (n.fx?.flow ?? 60), r.z = this.time / (n.fx?.zPeriod ?? 3.4) % 1;
 			let t = n.fx?.confettiPeriod ?? 3.4;
 			r.burst = i < .22 ? 0 : k((i - .22) % t / 1.6, 0, 1);
-		} else n.fx?.confettiPeriod && (r.burst = k((i - .22) / 1.6, 0, Qn.burst));
-		let a = Ln[t.status];
+		} else n.fx?.confettiPeriod && (r.burst = k((i - .22) / 1.6, 0, $n.burst));
+		let a = Rn[t.status];
 		return Object.assign(r, a.still, a.live?.(this.time - this.statusAt, e)), r.gear = this.gear, r;
 	}
 	write(e) {
@@ -13779,14 +13884,14 @@ var Er = class {
 			}
 		}
 	}
-}, Dr = Symbol.for("react.fragment"), Z = (e, t, n) => ({
+}, Or = Symbol.for("react.fragment"), Z = (e, t, n) => ({
 	type: e,
 	props: t,
 	key: n
 }), Q = Z;
 //#endregion
 //#region src/library/JojoSvg.tsx
-function Or(e) {
+function kr(e) {
 	let t = "jojo-" + (e.replace(/[^a-zA-Z0-9_-]/g, "") || "x");
 	return {
 		shell: `${t}-shell`,
@@ -13800,20 +13905,20 @@ function Or(e) {
 		gGlow: `${t}-g-glow`
 	};
 }
-var kr = {
+var Ar = {
 	"stroke-width": "strokeWidth",
 	"stroke-dashoffset": "strokeDashoffset"
 };
 function $(e, t) {
 	let n = e[t] ?? {}, r = { "data-part": t };
-	for (let e in n) r[kr[e] ?? e] = n[e];
+	for (let e in n) r[Ar[e] ?? e] = n[e];
 	return r;
 }
-function Ar(e) {
+function jr(e) {
 	let t = c[e.emotion].label, n = e.character.name.en;
-	return e.status === "idle" ? `${n}：${t}` : `${n}：${t}，状态：${Ln[e.status].label}`;
+	return e.status === "idle" ? `${n}：${t}` : `${n}：${t}，状态：${Rn[e.status].label}`;
 }
-var jr = (e, t) => /* @__PURE__ */ Z("g", {
+var Mr = (e, t) => /* @__PURE__ */ Z("g", {
 	"data-layer": `accessory-${t}`,
 	strokeLinecap: "round",
 	strokeLinejoin: "round",
@@ -13824,7 +13929,7 @@ var jr = (e, t) => /* @__PURE__ */ Z("g", {
 		strokeWidth: e.strokeWidth
 	}, t))
 });
-function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, style: o, svgRef: s, legacy: c }) {
+function Nr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, style: o, svgRef: s, legacy: c }) {
 	let l = t.character, u = l.palette, d = l.dot, f = l.k.dot, p = l.k.body, m = l.k.face, h = T[t.framing], g = t.flat, _ = t.status === "offline", v = g ? u.shell : `url(#${n.gShell})`, y = g ? u.face : `url(#${n.gFace})`, b = _ ? u.offline : g ? u.dot : `url(#${n.gDot})`, x = l.faceRotate, S = (e) => x ? /* @__PURE__ */ Z("g", {
 		transform: `rotate(${x.deg} ${x.cx} ${x.cy})`,
 		children: e
@@ -13855,7 +13960,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 		strokeLinejoin: "round"
 	}) : null, w = r ? { "aria-hidden": !0 } : {
 		role: "img",
-		"aria-label": i ?? Ar(t)
+		"aria-label": i ?? jr(t)
 	};
 	return /* @__PURE__ */ Q("svg", {
 		ref: s,
@@ -13905,7 +14010,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 					id: n.mouth,
 					children: /* @__PURE__ */ Z("path", { ...$(e, "mouthClip") })
 				}),
-				!g && /* @__PURE__ */ Q(Dr, { children: [
+				!g && /* @__PURE__ */ Q(Or, { children: [
 					/* @__PURE__ */ Q("linearGradient", {
 						id: n.gShell,
 						x1: "0",
@@ -13978,7 +14083,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 				...$(e, "body"),
 				"data-layer": "character",
 				children: [
-					l.accessory?.behind.length ? jr(l.accessory.behind, "behind") : null,
+					l.accessory?.behind.length ? Mr(l.accessory.behind, "behind") : null,
 					C("back"),
 					/* @__PURE__ */ Z("path", {
 						d: l.shell.d,
@@ -14120,7 +14225,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 									].map((t) => /* @__PURE__ */ Q("g", {
 										...$(e, t),
 										children: [/* @__PURE__ */ Z("path", {
-											d: tr,
+											d: nr,
 											fill: u.tear
 										}), /* @__PURE__ */ Z("ellipse", {
 											cx: "-8",
@@ -14144,7 +14249,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 						children: C("mouth")
 					})) : null,
 					C("front"),
-					l.accessory?.front.length ? jr(l.accessory.front, "front") : null,
+					l.accessory?.front.length ? Mr(l.accessory.front, "front") : null,
 					t.status === "working" && /* @__PURE__ */ Q("g", {
 						...$(e, "gauge"),
 						fill: "none",
@@ -14173,7 +14278,7 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 						strokeWidth: 10 * f,
 						strokeLinecap: "round",
 						"data-layer": "status-success-spark",
-						children: yn.map((t, n) => /* @__PURE__ */ Z("path", { ...$(e, `spark${n}`) }, n))
+						children: bn.map((t, n) => /* @__PURE__ */ Z("path", { ...$(e, `spark${n}`) }, n))
 					}),
 					/* @__PURE__ */ Q("g", {
 						...$(e, "dot"),
@@ -14244,8 +14349,8 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 								strokeLinejoin: "round"
 							}), /* @__PURE__ */ Z("circle", {
 								...$(e, "askDot"),
-								cx: En.cx,
-								cy: En.cy,
+								cx: Dn.cx,
+								cy: Dn.cy,
 								fill: u.ask
 							})]
 						})]
@@ -14254,14 +14359,14 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 			}),
 			/* @__PURE__ */ Z("g", {
 				"data-layer": "confetti",
-				children: $n.map((t, n) => /* @__PURE__ */ Z("rect", {
+				children: er.map((t, n) => /* @__PURE__ */ Z("rect", {
 					...$(e, `confetti${n}`),
 					x: -t.w * p / 2,
 					y: -t.h * p / 2,
 					width: t.w * p,
 					height: t.h * p,
 					rx: Math.min(t.w * p, t.h * p) / 2.5,
-					fill: u.confetti[er[n]]
+					fill: u.confetti[tr[n]]
 				}, n))
 			}),
 			/* @__PURE__ */ Z("g", {
@@ -14281,10 +14386,10 @@ function Mr({ frame: e, cfg: t, ids: n, decorative: r, title: i, className: a, s
 }
 //#endregion
 //#region src/engine/accessories.ts
-var Nr = (e) => String(Math.round(e * 100) / 100), Pr = (e) => {
+var Pr = (e) => String(Math.round(e * 100) / 100), Fr = (e) => {
 	let t = Math.cos(e), n = Math.sin(e), r = t * 29, i = -30 + n * 29;
-	return `M${Nr(r - 21)},${Nr(i)} a21,21 0 1 0 42,0 a21,21 0 1 0 -42,0 Z`;
-}, Fr = {
+	return `M${Pr(r - 21)},${Pr(i)} a21,21 0 1 0 42,0 a21,21 0 1 0 -42,0 Z`;
+}, Ir = {
 	sprout: () => ({ behind: [
 		{
 			d: "M0,24 C2,-8 -2,-30 -4,-52",
@@ -14374,7 +14479,7 @@ var Nr = (e) => String(Math.round(e * 100) / 100), Pr = (e) => {
 			2,
 			3,
 			4
-		].map((e) => Pr(-Math.PI / 2 + e * Math.PI * 2 / 5)).join(" "),
+		].map((e) => Fr(-Math.PI / 2 + e * Math.PI * 2 / 5)).join(" "),
 		fill: "#ffffff",
 		stroke: "#e2d9c4",
 		strokeWidth: 5
@@ -14382,14 +14487,14 @@ var Nr = (e) => String(Math.round(e * 100) / 100), Pr = (e) => {
 		d: "M-17,-30 a17,17 0 1 0 34,0 a17,17 0 1 0 -34,0 Z",
 		fill: "#f5bd3d"
 	}] })
-}, Ir = {
+}, Lr = {
 	size: .84,
 	dy: 46
 };
-function Lr(e, t) {
-	let n = t === "headset" ? ge(e) : he(e), r = e.palette.shell, i = Fr[t](dt(r, -.12), e.palette.dot), a = fe, o = (e) => ({
+function Rr(e, t) {
+	let n = t === "headset" ? ve(e) : _e(e), r = e.palette.shell, i = Ir[t](ft(r, -.12), e.palette.dot), a = me, o = (e) => ({
 		...e,
-		d: ce(e.d, n, a),
+		d: le(e.d, n, a),
 		strokeWidth: e.strokeWidth && e.strokeWidth * a
 	});
 	return {
@@ -14400,14 +14505,14 @@ function Lr(e, t) {
 }
 //#endregion
 //#region src/engine/traits.ts
-var Rr = {
+var zr = {
 	mood: 8,
 	eyes: 11,
 	mouth: 5,
 	body: 49,
 	trim: 13,
 	palette: 17
-}, zr = [
+}, Br = [
 	{
 		emotion: "calm",
 		zh: "平静",
@@ -14448,7 +14553,7 @@ var Rr = {
 		zh: "疑惑",
 		en: "puzzled"
 	}
-], Br = [
+], Vr = [
 	{
 		zh: "一细一粗",
 		en: "thin and wide",
@@ -14750,16 +14855,16 @@ var Rr = {
 		zh: "闪光眼",
 		en: "sparkle eyes",
 		l: {
-			w: .74,
-			h: .86
+			w: .66,
+			h: .76
 		},
 		r: {
-			w: .74,
-			h: .86
+			w: .66,
+			h: .76
 		},
 		glyph: "spark"
 	}
-], Vr = [
+], Hr = [
 	{
 		zh: "一字嘴",
 		en: "dash",
@@ -14846,7 +14951,7 @@ var Rr = {
 		gain: 2,
 		wear: "gum"
 	}
-], Hr = {
+], Ur = {
 	shell: {
 		type: "rect",
 		x: 260,
@@ -14879,7 +14984,7 @@ var Rr = {
 			80
 		]
 	}
-}, Ur = [
+}, Wr = [
 	"jojo",
 	"h06",
 	"o03",
@@ -14905,21 +15010,27 @@ var Rr = {
 	"o10",
 	"o09",
 	"o08"
-], Wr = (e, t) => {
-	let n = on[e], r = e === "jojo" ? {
+], Gr = (e, t) => {
+	let n = sn[e], r = e === "jojo" ? {
 		...n.spec,
-		...Hr
-	} : n.spec, i = t ? Gr(r) : r;
+		...Ur
+	} : n.spec, i = t ? Kr(r) : r, a = t && e === "o09" ? {
+		...i,
+		fit: {
+			...i.fit,
+			size: .9
+		}
+	} : i;
 	return {
 		from: e,
 		mirrored: t,
-		spec: i,
-		shell: i.shell,
-		face: i.face,
+		spec: a,
+		shell: a.shell,
+		face: a.face,
 		...n.name
 	};
 };
-function Gr(e) {
+function Kr(e) {
 	let t = (e) => {
 		if (e.type === "circle") return {
 			...e,
@@ -14977,7 +15088,7 @@ function Gr(e) {
 		}
 	};
 }
-var Kr = [
+var qr = [
 	["n13"],
 	["n22"],
 	["n07", [1]],
@@ -14999,8 +15110,8 @@ var Kr = [
 	["n12"],
 	["n06"],
 	["n24"]
-], qr = ([e, t = [], n]) => {
-	let r = Wr(e, !1), i = (r.spec.gear ?? []).flatMap((e) => e.id === "art" ? e.parts : []), { size: a, dx: o, dy: s } = r.spec.fit ?? {};
+], Jr = ([e, t = [], n]) => {
+	let r = Gr(e, !1), i = (r.spec.gear ?? []).flatMap((e) => e.id === "art" ? e.parts : []), { size: a, dx: o, dy: s } = r.spec.fit ?? {};
 	return {
 		...r,
 		spec: {
@@ -15016,20 +15127,20 @@ var Kr = [
 			parts: t.map((e) => i[e])
 		}] : void 0
 	};
-}, Jr = [
-	...Ur.map((e) => Wr(e, !1)),
-	...Ur.filter((e) => e !== "o16").map((e) => Wr(e, !0)),
-	...Kr.map(qr)
-], Yr = "#fe6a4a", Xr = [
+}, Yr = [
+	...Wr.map((e) => Gr(e, !1)),
+	...Wr.filter((e) => e !== "o16").map((e) => Gr(e, !0)),
+	...qr.map(Jr)
+], Xr = "#fe6a4a", Zr = [
 	{
 		zh: "珊瑚信号点",
 		en: "coral dot",
-		dot: Yr
+		dot: Xr
 	},
 	{
 		zh: "小芽",
 		en: "sprout",
-		dot: Yr,
+		dot: Xr,
 		wear: "sprout"
 	},
 	{
@@ -15051,7 +15162,7 @@ var Kr = [
 	{
 		zh: "天线",
 		en: "antenna",
-		dot: Yr,
+		dot: Xr,
 		wear: "antenna"
 	},
 	{
@@ -15062,7 +15173,7 @@ var Kr = [
 	{
 		zh: "派对帽",
 		en: "party hat",
-		dot: Yr,
+		dot: Xr,
 		wear: "party"
 	},
 	{
@@ -15073,7 +15184,7 @@ var Kr = [
 	{
 		zh: "耳麦",
 		en: "headset",
-		dot: Yr,
+		dot: Xr,
 		wear: "headset"
 	},
 	{
@@ -15090,7 +15201,7 @@ var Kr = [
 	{
 		zh: "小皇冠",
 		en: "crown",
-		dot: Yr,
+		dot: Xr,
 		wear: "crown"
 	},
 	{
@@ -15102,13 +15213,13 @@ var Kr = [
 	{
 		zh: "宇航头盔",
 		en: "space helmet",
-		dot: Yr,
+		dot: Xr,
 		gear: "helmet"
 	},
 	{
 		zh: "护目镜",
 		en: "goggles",
-		dot: Yr,
+		dot: Xr,
 		gear: "goggles"
 	},
 	{
@@ -15126,7 +15237,7 @@ var Kr = [
 	{
 		zh: "迷你伙伴",
 		en: "a tiny companion",
-		dot: Yr,
+		dot: Xr,
 		gear: "buddy"
 	},
 	{
@@ -15144,7 +15255,7 @@ var Kr = [
 	{
 		zh: "草帽",
 		en: "straw hat",
-		dot: Yr,
+		dot: Xr,
 		gear: "straw"
 	},
 	{
@@ -15174,10 +15285,10 @@ var Kr = [
 	{
 		zh: "睡帽",
 		en: "nightcap",
-		dot: Yr,
+		dot: Xr,
 		gear: "nightcap"
 	}
-], Zr = [
+], Qr = [
 	{
 		zh: "靛蓝薄荷",
 		en: "indigo & mint",
@@ -15384,14 +15495,14 @@ var Kr = [
 		face: "#ffffff",
 		ink: "#3c4a1c"
 	}
-], Qr = {
+], $r = {
 	o12: { mouthCurve: .75 },
 	o13: { u: .8 }
-}, $r = /* @__PURE__ */ new Map();
-function ei(e) {
-	let t = $r.get(e);
+}, ei = /* @__PURE__ */ new Map();
+function ti(e) {
+	let t = ei.get(e);
 	if (!t) {
-		let [n, r] = e.spec.eyes, i = $e(e.face).box, a = Math.max(...[n, r].map((e) => Math.abs(e.rot ?? 0) > 45 ? 0 : e.h)), o = Math.min(i.x1 - i.x0, i.y1 - i.y0), s = Math.min(a || o * .36, Math.abs(r.cx - n.cx) * .95, o * .42) * (Qr[e.from]?.u ?? 1);
+		let [n, r] = e.spec.eyes, i = et(e.face).box, a = Math.max(...[n, r].map((e) => Math.abs(e.rot ?? 0) > 45 ? 0 : e.h)), o = Math.min(i.x1 - i.x0, i.y1 - i.y0), s = Math.min(a || o * .36, Math.abs(r.cx - n.cx) * .95, o * .42) * ($r[e.from]?.u ?? 1);
 		t = {
 			xl: n.cx,
 			xr: r.cx,
@@ -15401,11 +15512,11 @@ function ei(e) {
 				y: e.spec.mouth.cy
 			},
 			u: s
-		}, $r.set(e, t);
+		}, ei.set(e, t);
 	}
 	return t;
 }
-function ti(e, t, n) {
+function ni(e, t, n) {
 	let r = (e.xr - e.xl) / 2 * n.side, i = e.mouth.y - (n.h / 2 + .17) * e.u - e.y, a = 1;
 	for (let [o, s] of [[t.l, (e.xl - e.xr) / 2], [t.r, (e.xr - e.xl) / 2]]) {
 		let t = Math.abs(o.rot ?? 0) > 45, c = (t ? o.h : o.w) / 2 * e.u, l = (t ? o.w : o.h) / 2 * e.u;
@@ -15413,15 +15524,15 @@ function ti(e, t, n) {
 	}
 	return Math.max(.55, a);
 }
-var ni = (e, ...t) => [...e.gear ?? [], ...t.flatMap((e) => e ? [{ id: e }] : [])], ri = (e) => {
-	let { x0: t, x1: n } = $e(e.shell).box;
+var ri = (e, ...t) => [...e.gear ?? [], ...t.flatMap((e) => e ? [{ id: e }] : [])], ii = (e) => {
+	let { x0: t, x1: n } = et(e.shell).box;
 	return e.spec.dot.cx < (t + n) / 2 ? -1 : 1;
 };
-function ii(e, t = "") {
-	let n = Jr[e.body], r = Br[e.eyes], i = Vr[e.mouth], a = Xr[e.trim], { zh: o, en: s, ...c } = Zr[e.palette], l = ei(n), u = l.u * ti(l, r, i), d = n.spec, f = ni(n, a.gear, r.wear, i.wear), p = [
-		a.wear && Ir,
-		a.gear && je[a.gear],
-		i.wear && je[i.wear]
+function ai(e, t = "") {
+	let n = Yr[e.body], r = Vr[e.eyes], i = Hr[e.mouth], a = Zr[e.trim], { zh: o, en: s, ...c } = Qr[e.palette], l = ti(n), u = l.u * ni(l, r, i), d = n.spec, f = ri(n, a.gear, r.wear, i.wear), p = [
+		a.wear && Lr,
+		a.gear && Ne[a.gear],
+		i.wear && Ne[i.wear]
 	].filter((e) => !!e);
 	return {
 		id: t,
@@ -15467,7 +15578,7 @@ function ii(e, t = "") {
 		notchDir: d.notchDir,
 		gaugeHalfSpan: d.gaugeHalfSpan,
 		rig: {
-			mouthCurve: Qr[n.from]?.mouthCurve ?? d.rig?.mouthCurve,
+			mouthCurve: $r[n.from]?.mouthCurve ?? d.rig?.mouthCurve,
 			feat: d.rig?.feat,
 			gaze: d.rig?.gaze,
 			arc: r.arc,
@@ -15478,7 +15589,7 @@ function ii(e, t = "") {
 		fit: p.length ? {
 			...d.fit,
 			size: Math.min(d.fit?.size ?? 1, ...p.map((e) => e.size)),
-			dx: (d.fit?.dx ?? 0) + ri(n) * Math.max(0, ...p.map((e) => e.dx ?? 0)),
+			dx: (d.fit?.dx ?? 0) + ii(n) * Math.max(0, ...p.map((e) => e.dx ?? 0)),
 			dy: Math.max(d.fit?.dy ?? -Infinity, ...p.map((e) => e.dy))
 		} : d.fit,
 		palette: {
@@ -15487,17 +15598,17 @@ function ii(e, t = "") {
 		}
 	};
 }
-function ai(e, t = {}) {
-	let n = q(ii(e, t.code), t), r = Xr[e.trim].wear;
+function oi(e, t = {}) {
+	let n = q(ai(e, t.code), t), r = Zr[e.trim].wear;
 	return r ? {
 		...n,
-		accessory: Lr(n, r)
+		accessory: Rr(n, r)
 	} : n;
 }
 //#endregion
 //#region src/engine/genes.ts
-var oi = (e, t) => (e % t + t) % t;
-function si(e) {
+var si = (e, t) => (e % t + t) % t;
+function ci(e) {
 	let t = 0, n = 1;
 	for (let [r, i] of e) {
 		for (; t % i !== r;) t += n;
@@ -15505,12 +15616,12 @@ function si(e) {
 	}
 	return t;
 }
-var ci = (e, t, n) => {
+var li = (e, t, n) => {
 	let r = 0;
-	for (; oi(t * r - e, n) !== 0;) r++;
+	for (; si(t * r - e, n) !== 0;) r++;
 	return r;
 };
-function li(e, t = 0) {
+function ui(e, t = 0) {
 	let n = 3735928559 ^ t, r = 1103547991 ^ t;
 	for (let t = 0; t < e.length; t++) {
 		let i = e.charCodeAt(t);
@@ -15518,10 +15629,10 @@ function li(e, t = 0) {
 	}
 	return n = Math.imul(n ^ n >>> 16, 2246822507) ^ Math.imul(r ^ r >>> 13, 3266489909), r = Math.imul(r ^ r >>> 16, 2246822507) ^ Math.imul(n ^ n >>> 13, 3266489909), 4294967296 * (2097151 & r) + (n >>> 0);
 }
-var ui = (e) => e.normalize("NFC").trim(), di = "0123456789abcdefghjkmnpqrstvwxyz", fi = (e) => di[li(e, 1) % 32];
-function pi({ prefix: e, sizes: t, stride: n, digits: r, mul: i, inv: a }) {
+var di = (e) => e.normalize("NFC").trim(), fi = "0123456789abcdefghjkmnpqrstvwxyz", pi = (e) => fi[ui(e, 1) % 32];
+function mi({ prefix: e, sizes: t, stride: n, digits: r, mul: i, inv: a }) {
 	let o = t.mood * t.eyes * t.mouth, s = t.body * t.trim * t.palette, c = o * s, l = 32 ** r, u = (e, t) => Number(BigInt(e) * BigInt(t) % BigInt(l)), d = RegExp(`^${e}([0-9a-hjkmnp-tv-z]{${r}})([0-9a-hjkmnp-tv-z])$`), f = (e, r) => {
-		let i = oi(e, o), a = oi(r, s);
+		let i = si(e, o), a = si(r, s);
 		return {
 			mood: i % t.mood,
 			eyes: i * n.eyes % t.eyes,
@@ -15531,15 +15642,15 @@ function pi({ prefix: e, sizes: t, stride: n, digits: r, mul: i, inv: a }) {
 			palette: (a * n.palette[0] + i * n.palette[1]) % t.palette
 		};
 	}, p = (e) => {
-		let r = si([
+		let r = ci([
 			[e.mood, t.mood],
-			[ci(e.eyes, n.eyes, t.eyes), t.eyes],
-			[ci(e.mouth, n.mouth, t.mouth), t.mouth]
+			[li(e.eyes, n.eyes, t.eyes), t.eyes],
+			[li(e.mouth, n.mouth, t.mouth), t.mouth]
 		]);
-		return [r, si([
-			[ci(e.body, n.body, t.body), t.body],
-			[ci(e.trim - r * n.trim[1], n.trim[0], t.trim), t.trim],
-			[ci(e.palette - r * n.palette[1], n.palette[0], t.palette), t.palette]
+		return [r, ci([
+			[li(e.body, n.body, t.body), t.body],
+			[li(e.trim - r * n.trim[1], n.trim[0], t.trim), t.trim],
+			[li(e.palette - r * n.palette[1], n.palette[0], t.palette), t.palette]
 		])];
 	}, m = (e) => f(Math.floor(e / s), e % s);
 	return {
@@ -15549,26 +15660,26 @@ function pi({ prefix: e, sizes: t, stride: n, digits: r, mul: i, inv: a }) {
 		variants: c,
 		genesAt: f,
 		cellOf: p,
-		ofId: (e) => m(li(ui(e)) % c),
+		ofId: (e) => m(ui(di(e)) % c),
 		encode(t) {
 			let [n, a] = p(t), o = u(n * s + a, i), c = "";
-			for (let e = 0; e < r; e++) c = di[o % 32] + c, o = Math.floor(o / 32);
-			return e + c + fi(c);
+			for (let e = 0; e < r; e++) c = fi[o % 32] + c, o = Math.floor(o / 32);
+			return e + c + pi(c);
 		},
 		decode(e) {
 			let t = d.exec(e.trim().toLowerCase());
-			if (!t || fi(t[1]) !== t[2]) return null;
+			if (!t || pi(t[1]) !== t[2]) return null;
 			let n = 0;
-			for (let e of t[1]) n = n * 32 + di.indexOf(e);
+			for (let e of t[1]) n = n * 32 + fi.indexOf(e);
 			let r = u(n, a);
 			return r < c ? m(r) : null;
 		}
 	};
 }
-var mi = {
-	1: pi({
+var hi = {
+	1: mi({
 		prefix: "jj1-",
-		sizes: Rr,
+		sizes: zr,
 		stride: {
 			eyes: 1,
 			mouth: 1,
@@ -15580,15 +15691,15 @@ var mi = {
 		mul: 20588653,
 		inv: 20455781
 	}),
-	2: pi({
+	2: mi({
 		prefix: "jj2-",
 		sizes: {
-			mood: zr.length,
-			eyes: Br.length,
-			mouth: Vr.length,
-			body: Jr.length,
-			trim: Xr.length,
-			palette: Zr.length
+			mood: Br.length,
+			eyes: Vr.length,
+			mouth: Hr.length,
+			body: Yr.length,
+			trim: Zr.length,
+			palette: Qr.length
 		},
 		stride: {
 			eyes: 7,
@@ -15601,43 +15712,43 @@ var mi = {
 		mul: 758734117,
 		inv: 84506285
 	})
-}, hi = /* @__PURE__ */ new Set([
+}, gi = /* @__PURE__ */ new Set([
 	"viewBox",
 	"gradientUnits",
 	"gradientTransform",
 	"clipPathUnits",
 	"preserveAspectRatio"
-]), gi = {
+]), _i = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#x27;"
-}, _i = (e) => e.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "").replace(/[\ud800-\udfff]/gu, "").replace(/[&<>"']/g, (e) => gi[e]), vi = (e) => e.replace(/[A-Z]/g, (e) => `-${e.toLowerCase()}`), yi = (e) => Object.keys(e).filter((t) => e[t] !== void 0 && e[t] !== "").map((t) => `${vi(t)}:${e[t]}`).join(";");
-function bi(e) {
+}, vi = (e) => e.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "").replace(/[\ud800-\udfff]/gu, "").replace(/[&<>"']/g, (e) => _i[e]), yi = (e) => e.replace(/[A-Z]/g, (e) => `-${e.toLowerCase()}`), bi = (e) => Object.keys(e).filter((t) => e[t] !== void 0 && e[t] !== "").map((t) => `${yi(t)}:${e[t]}`).join(";");
+function xi(e) {
 	if (e == null || typeof e == "boolean") return "";
-	if (typeof e == "string" || typeof e == "number") return _i(String(e));
-	if (Array.isArray(e)) return e.map(bi).join("");
+	if (typeof e == "string" || typeof e == "number") return vi(String(e));
+	if (Array.isArray(e)) return e.map(xi).join("");
 	let { type: t, props: n } = e;
-	if (typeof t == "symbol") return bi(n.children);
-	if (typeof t == "function") return bi(t(n));
+	if (typeof t == "symbol") return xi(n.children);
+	if (typeof t == "function") return xi(t(n));
 	let r = `<${t}`;
 	for (let e in n) {
 		let t = n[e];
 		if (e === "children" || e === "ref" || e === "key" || t == null || t === !1 && !e.startsWith("aria-")) continue;
 		if (e === "style") {
-			let e = yi(t);
-			e && (r += ` style="${_i(e)}"`);
+			let e = bi(t);
+			e && (r += ` style="${vi(e)}"`);
 			continue;
 		}
-		let i = e === "className" ? "class" : e.includes("-") || hi.has(e) ? e : vi(e);
-		r += ` ${i}="${_i(String(t))}"`;
+		let i = e === "className" ? "class" : e.includes("-") || gi.has(e) ? e : yi(e);
+		r += ` ${i}="${vi(String(t))}"`;
 	}
-	return `${r}>${bi(n.children)}</${t}>`;
+	return `${r}>${xi(n.children)}</${t}>`;
 }
 //#endregion
 //#region src/engine/core.ts
-var xi = [
+var Si = [
 	"idle",
 	"working",
 	"thinking",
@@ -15645,7 +15756,7 @@ var xi = [
 	"success",
 	"error",
 	"offline"
-], Si = {
+], Ci = {
 	idle: {
 		emotion: null,
 		status: "idle",
@@ -15681,17 +15792,17 @@ var xi = [
 		status: "offline",
 		label: "离线"
 	}
-}, Ci = (e) => typeof e == "string" && Object.prototype.hasOwnProperty.call(Si, e), wi = (e) => new Map(e.flatMap((e) => [
+}, wi = (e) => typeof e == "string" && Object.prototype.hasOwnProperty.call(Ci, e), Ti = (e) => new Map(e.flatMap((e) => [
 	e.id,
 	e.name.en,
 	e.name.zh
-].map((t) => [t.toLowerCase(), e]))), Ti = {
-	1: wi(an),
-	2: wi(rn)
-}, Ei = (e) => mi[an.includes(e) ? 1 : 2].prefix + e.name.en.toLowerCase();
-function Di(e) {
+].map((t) => [t.toLowerCase(), e]))), Ei = {
+	1: Ti(on),
+	2: Ti(an)
+}, Di = (e) => hi[on.includes(e) ? 1 : 2].prefix + e.name.en.toLowerCase();
+function Oi(e) {
 	return {
-		code: Ei(e),
+		code: Di(e),
 		kind: "classic",
 		name: e.name,
 		look: e.persona,
@@ -15700,16 +15811,16 @@ function Di(e) {
 		rest: "calm"
 	};
 }
-function Oi(e, t) {
+function ki(e, t) {
 	let n = (t, n) => [
-		Zr[e.palette],
-		zr[e.mood],
-		Br[e.eyes],
-		Vr[e.mouth],
-		Xr[e.trim]
-	].map((e) => e[t]).join(n), r = Jr[e.body];
+		Qr[e.palette],
+		Br[e.mood],
+		Vr[e.eyes],
+		Hr[e.mouth],
+		Zr[e.trim]
+	].map((e) => e[t]).join(n), r = Yr[e.body];
 	return {
-		code: mi[t].encode(e),
+		code: hi[t].encode(e),
 		kind: "variant",
 		name: {
 			zh: `${r.zh}的${r.mirrored ? "镜像" : ""}分身`,
@@ -15721,93 +15832,93 @@ function Oi(e, t) {
 		},
 		genes: e,
 		classic: null,
-		rest: zr[e.mood].emotion
+		rest: Br[e.mood].emotion
 	};
 }
-function ki(e) {
+function Ai(e) {
 	let t = e.trim().toLowerCase();
 	for (let e of [1, 2]) {
-		let { prefix: n, decode: r } = mi[e];
+		let { prefix: n, decode: r } = hi[e];
 		if (!t.startsWith(n)) continue;
-		let i = Ti[e].get(t.slice(n.length));
-		if (i && Ei(i) === t) return Di(i);
+		let i = Ei[e].get(t.slice(n.length));
+		if (i && Di(i) === t) return Oi(i);
 		let a = r(t);
-		return a && Oi(a, e);
+		return a && ki(a, e);
 	}
 	return null;
 }
-function Ai(e, t = 1) {
-	let n = ui(e), r = Ti[t].get(n.toLowerCase());
-	return r ? Di(r) : Oi(mi[t].ofId(n), t);
+function ji(e, t = 1) {
+	let n = di(e), r = Ei[t].get(n.toLowerCase());
+	return r ? Oi(r) : ki(hi[t].ofId(n), t);
 }
-function ji(e) {
+function Mi(e) {
 	if (e.code !== void 0) {
-		let t = ki(e.code);
+		let t = Ai(e.code);
 		if (t) return t;
 		if (e.agentId === void 0) throw RangeError(`[jojo] not a Jojo code: ${JSON.stringify(e.code)}`);
 	}
-	return Ai(e.agentId ?? "jojo", e.generation === 2 ? 2 : 1);
+	return ji(e.agentId ?? "jojo", e.generation === 2 ? 2 : 1);
 }
-var Mi = ({ code: e, kind: t, name: n, look: r }) => ({
+var Ni = ({ code: e, kind: t, name: n, look: r }) => ({
 	code: e,
 	kind: t,
 	name: n,
 	look: r
-}), Ni = (e) => Mi(typeof e == "string" ? ki(e) ?? Ai(e) : ji(e)), Pi = (e) => ki(e) !== null, Fi = an.map((e) => Mi(Di(e))), Ii = rn.map((e) => Mi(Di(e))), Li = mi[1].variants, Ri = mi[2].variants, zi = 400, Bi = /* @__PURE__ */ new Map(), Vi = /* @__PURE__ */ new Map();
-function Hi(e, t) {
+}), Pi = (e) => Ni(typeof e == "string" ? Ai(e) ?? ji(e) : Mi(e)), Fi = (e) => Ai(e) !== null, Ii = on.map((e) => Ni(Oi(e))), Li = an.map((e) => Ni(Oi(e))), Ri = hi[1].variants, zi = hi[2].variants, Bi = 400, Vi = /* @__PURE__ */ new Map(), Hi = /* @__PURE__ */ new Map();
+function Ui(e, t) {
 	if (e.classic) return e.classic;
-	let n = Vi.get(e.code);
+	let n = Hi.get(e.code);
 	if (n) return n;
-	let r = t ? Vi : Bi, i = r.get(e.code);
-	return i || (i = ai(e.genes, {
+	let r = t ? Hi : Vi, i = r.get(e.code);
+	return i || (i = oi(e.genes, {
 		signals: t,
 		code: e.code
-	}), r.size >= zi && r.delete(r.keys().next().value), r.set(e.code, i)), i;
+	}), r.size >= Bi && r.delete(r.keys().next().value), r.set(e.code, i)), i;
 }
-var Ui = "<metadata>Jojo &amp; Friends by Joye Huang, https://github.com/joyehuang/jojo-friends, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</metadata>";
-function Wi(e) {
+var Wi = "<metadata>Jojo &amp; Friends by Joye Huang, https://github.com/joyehuang/jojo-friends, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</metadata>";
+function Gi(e) {
 	if (e === void 0) return 96;
 	if (!Number.isFinite(e) || e <= 0) throw RangeError(`[jojo] size must be a positive number, got ${String(e)}`);
 	return e;
 }
-function Gi(e, t, n, r) {
-	let i = Si[Ci(t.state) ? t.state : "idle"], a = u(t.emotion) ? t.emotion : i.emotion ?? e.rest, o = Wi(t.size), s = i.status === "idle" || i.status === "error" || i.status === "offline";
-	return Wn({
-		character: Hi(e, o <= 40 || !s),
+function Ki(e, t, n, r) {
+	let i = Ci[wi(t.state) ? t.state : "idle"], a = u(t.emotion) ? t.emotion : i.emotion ?? e.rest, o = Gi(t.size), s = i.status === "idle" || i.status === "error" || i.status === "offline";
+	return Gn({
+		character: Ui(e, o <= 40 || !s),
 		emotion: a,
 		status: i.status,
 		size: o,
 		...n
 	}, r);
 }
-var Ki = (e, t) => t.title ?? `${t.agentId?.trim() || e.name.zh}，${Si[Ci(t.state) ? t.state : "idle"].label}`;
-function qi(e, t, n, r) {
-	let i = bi(Mr({
-		frame: Tr(t),
+var qi = (e, t) => t.title ?? `${t.agentId?.trim() || e.name.zh}，${Ci[wi(t.state) ? t.state : "idle"].label}`;
+function Ji(e, t, n, r) {
+	let i = xi(Nr({
+		frame: Er(t),
 		cfg: t,
-		ids: Or(r),
+		ids: kr(r),
 		decorative: n.decorative,
-		title: Ki(e, n)
+		title: qi(e, n)
 	}));
 	i = i.replace("<svg ", `<svg data-code="${e.code}" `);
 	let a = Math.min(.4, Math.max(0, n.padding ?? 0));
 	if (a > 0 || n.background) {
 		let [, e, t, r] = /viewBox="([-\d.]+) ([-\d.]+) ([-\d.]+)/.exec(i).map(Number), o = r / (1 - 2 * a), s = e - (o - r) / 2, c = t - (o - r) / 2;
-		i = i.replace(/viewBox="[^"]*"/, `viewBox="${s} ${c} ${o} ${o}"`), n.background && (i = i.replace("</defs>", `</defs><rect x="${s}" y="${c}" width="${o}" height="${o}" fill="${_i(n.background)}"/>`));
+		i = i.replace(/viewBox="[^"]*"/, `viewBox="${s} ${c} ${o} ${o}"`), n.background && (i = i.replace("</defs>", `</defs><rect x="${s}" y="${c}" width="${o}" height="${o}" fill="${vi(n.background)}"/>`));
 	}
-	return n.credit === !1 ? i : i.replace("<defs>", `${Ui}<defs>`);
+	return n.credit === !1 ? i : i.replace("<defs>", `${Wi}<defs>`);
 }
-function Ji(e = {}) {
-	let t = ji(e), n = Gi(t, e, { motion: "static" }, !0);
-	return qi(t, n, e, e.idPrefix ?? li([
+function Yi(e = {}) {
+	let t = Mi(e), n = Ki(t, e, { motion: "static" }, !0);
+	return Ji(t, n, e, e.idPrefix ?? ui([
 		t.code,
 		n.emotion,
 		n.status,
 		n.px
 	].join("|")).toString(36));
 }
-async function Yi(e = {}) {
-	let t = Wi(e.size), n = URL.createObjectURL(new Blob([Ji(e)], { type: "image/svg+xml" }));
+async function Xi(e = {}) {
+	let t = Gi(e.size), n = URL.createObjectURL(new Blob([Yi(e)], { type: "image/svg+xml" }));
 	try {
 		let e = new Image(t, t);
 		e.src = n, await e.decode();
@@ -15817,11 +15928,11 @@ async function Yi(e = {}) {
 		URL.revokeObjectURL(n);
 	}
 }
-var Xi = 0;
-function Zi(e, t = {}) {
-	let n = { ...t }, r = `live${(++Xi).toString(36)}`, i = typeof matchMedia == "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null, a = ji(n), o, s, c = "", l = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => s?.setVisible(e[e.length - 1].isIntersecting), { rootMargin: "64px" }) : null, u = () => {
-		a = ji(n);
-		let t = Gi(a, n, {
+var Zi = 0;
+function Qi(e, t = {}) {
+	let n = { ...t }, r = `live${(++Zi).toString(36)}`, i = typeof matchMedia == "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null, a = Mi(n), o, s, c = "", l = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => s?.setVisible(e[e.length - 1].isIntersecting), { rootMargin: "64px" }) : null, u = () => {
+		a = Mi(n);
+		let t = Ki(a, n, {
 			motion: n.motion,
 			gaze: n.gaze
 		}, i?.matches ?? !1), u = [
@@ -15830,16 +15941,16 @@ function Zi(e, t = {}) {
 			t.px,
 			t.motion === "static",
 			n.decorative,
-			Ki(a, n)
+			qi(a, n)
 		].join("|");
-		if (!s) e.innerHTML = qi(a, t, {
+		if (!s) e.innerHTML = Ji(a, t, {
 			...n,
 			credit: !1
-		}, r), o = e.firstElementChild, s = new Er(o, t, li(a.code) >>> 0), l?.observe(o);
+		}, r), o = e.firstElementChild, s = new Dr(o, t, ui(a.code) >>> 0), l?.observe(o);
 		else {
 			if (u !== c) {
 				let e = document.createElement("div");
-				e.innerHTML = qi(a, t, {
+				e.innerHTML = Ji(a, t, {
 					...n,
 					credit: !1
 				}, r);
@@ -15858,7 +15969,7 @@ function Zi(e, t = {}) {
 	let f = {
 		element: e,
 		get identity() {
-			return Mi(a);
+			return Ni(a);
 		},
 		update(e) {
 			if (!s) return;
@@ -15883,4 +15994,4 @@ function Zi(e, t = {}) {
 	return f;
 }
 //#endregion
-export { Fi as JOJO_CLASSICS, Ii as JOJO_FAMILY, xi as JOJO_STATES, Li as JOJO_VARIANTS, Ri as JOJO_VARIANTS_2, Zi as createJojoAvatar, Pi as isJojoCode, Yi as renderJojoPng, Ji as renderJojoSvg, Ni as resolveJojo };
+export { Ii as JOJO_CLASSICS, Li as JOJO_FAMILY, Si as JOJO_STATES, Ri as JOJO_VARIANTS, zi as JOJO_VARIANTS_2, Qi as createJojoAvatar, Fi as isJojoCode, Xi as renderJojoPng, Yi as renderJojoSvg, Pi as resolveJojo };

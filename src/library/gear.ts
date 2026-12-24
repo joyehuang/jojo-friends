@@ -321,6 +321,27 @@ function spanAt(ch: Wearer, y: number): [number, number] {
   return [x0, x1]
 }
 
+/** Solid horizontal intervals of the outline(s) at height y, merged across polygons. */
+function solidSpansAt(ch: Wearer, y: number): Array<[number, number]> {
+  const segs: Array<[number, number]> = []
+  for (const poly of outlines(ch)) {
+    const xs: number[] = []
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xa, ya] = poly[j], [xb, yb] = poly[i]
+      if ((ya <= y && yb > y) || (yb <= y && ya > y)) xs.push(xa + ((xb - xa) * (y - ya)) / (yb - ya))
+    }
+    xs.sort((a, b) => a - b)
+    for (let k = 0; k + 1 < xs.length; k += 2) segs.push([xs[k], xs[k + 1]])
+  }
+  segs.sort((a, b) => a[0] - b[0])
+  const merged: Array<[number, number]> = []
+  for (const [a, b] of segs) {
+    if (!merged.length || a > merged[merged.length - 1][1] + 1) merged.push([a, b])
+    else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], b)
+  }
+  return merged
+}
+
 export const SEAT_SCALE = 1.42
 const HALF = 62
 
@@ -484,20 +505,57 @@ const WARDROBE: Record<GearId, Cut> = {
   },
   goggles: (ch, _C, tone = '#ffb84a') => {
     const e = eyewear(ch)
-    const top0 = Math.max(ch.shell.box.y0, Math.min(...outlines(ch).map((p) => roofAt(p, e.cx))))
-    const R = clamp(e.R * 1.08, 58, 96)
-    const dx = Math.max(Math.abs(e.dx), R * 0.94)
-    const y = Math.min(e.cy - 24, top0 + R * 0.62)
-    const [x0, x1] = spanAt(ch, y + 4)
+    const idealR = clamp(e.R * 1.02, 58, 82)
+    const dot = ch.dot
+    const away = dot.cx < e.cx ? 1 : -1
+    const yTop = boundsOf(ch).y0
+    let fit: { cx: number; y: number; R: number; dx: number; span: [number, number] } | null = null
+    search: for (const scale of [1, 0.88, 0.78, 0.68, 0.58]) {
+      const R = Math.max(42, idealR * scale)
+      const rimR = R + 10
+      const dx = clamp(Math.abs(e.dx), R * 1.04, R * 1.28)
+      const yStart = yTop + R * 0.62
+      const yEnd = e.cy + 4
+      for (let step = 0; step <= 24; step++) {
+        const y = yStart + ((yEnd - yStart) * step) / 24
+        const spans = solidSpansAt(ch, y)
+        for (const shift of [0, 20, 40, 60, -20, -40]) {
+          const cx = e.cx + away * shift
+          const l1 = cx - dx, l2 = cx + dx
+          if (l1 - rimR < 210 || l2 + rimR > 1070 || y - rimR < 180 || y + rimR > 1040) continue
+          const d1 = Math.hypot(dot.cx - l1, dot.cy - y)
+          const d2 = Math.hypot(dot.cx - l2, dot.cy - y)
+          const db = Math.hypot(dot.cx - clamp(dot.cx, l1, l2), dot.cy - y)
+          if (d1 < rimR + dot.r + 12 || d2 < rimR + dot.r + 12 || db < 16 + dot.r + 10) continue
+          const span = spans.find(([a, b]) => a <= l1 + R * 0.35 && b >= l2 - R * 0.35)
+          if (!span) continue
+          fit = { cx, y, R, dx, span }
+          break search
+        }
+      }
+    }
+    const { cx, y, R, dx, span } = fit ?? {
+      cx: e.cx, y: e.cy, R: Math.max(42, idealR * 0.65), dx: Math.max(44, Math.min(Math.abs(e.dx), 56)),
+      span: [e.cx - Math.abs(e.dx), e.cx + Math.abs(e.dx)] as [number, number],
+    }
+    const l1 = cx - dx, l2 = cx + dx
+    const nearDot = Math.abs(dot.cy - y) < dot.r + 24
+    let leftEnd = span[0] + 12
+    let rightEnd = span[1] - 12
+    if (nearDot && dot.cx < l1) leftEnd = Math.max(leftEnd, dot.cx + dot.r + 16)
+    if (nearDot && dot.cx > l2) rightEnd = Math.min(rightEnd, dot.cx - dot.r - 16)
+    const straps: GearLayer[] = []
+    if (leftEnd < l1 - R + 6) straps.push({ d: `M${f(leftEnd)},${f(y)} L${f(l1 - R + 6)},${f(y)}`, stroke: NIGHT, strokeWidth: 26 })
+    if (rightEnd > l2 + R - 6) straps.push({ d: `M${f(l2 + R - 6)},${f(y)} L${f(rightEnd)},${f(y)}`, stroke: NIGHT, strokeWidth: 26 })
     const lens = (x: number): GearLayer[] => [
       { d: ellipse(x, y, R), fill: '#bfe9ff', opacity: 0.62 }, { d: ellipse(x, y, R), stroke: tone, strokeWidth: 20 },
       { d: `M${f(x - R * 0.5)},${f(y - R * 0.12)} A${f(R * 0.55)},${f(R * 0.55)} 0 0 1 ${f(x - R * 0.1)},${f(y - R * 0.52)}`, stroke: '#ffffff', strokeWidth: 12 },
     ]
     return [
-      { slot: 'front', act: 'drop', drop: e.cy - y, pivot: [e.cx, y], layers: [
-        { d: `M${f(x0 + 6)},${f(y)} L${f(x1 - 6)},${f(y)}`, stroke: NIGHT, strokeWidth: 30 },
-        ...lens(e.cx - dx), ...lens(e.cx + dx),
-        { d: box(e.cx - 14, y - 10, 28, 20, 10), fill: tone },
+      { slot: 'front', act: 'drop', drop: Math.max(0, e.cy - y), pivot: [cx, y], layers: [
+        ...straps,
+        ...lens(l1), ...lens(l2),
+        { d: box(cx - Math.max(14, dx - R + 6), y - 10, Math.max(28, (dx - R + 6) * 2), 20, 10), fill: tone },
       ] },
     ]
   },
@@ -652,7 +710,7 @@ const WARDROBE: Record<GearId, Cut> = {
 /** Room an item needs around the body: a size cap and a nudge down and away from the item (canvas units). */
 export const GEAR_ROOM: Partial<Record<GearId, { size: number; dy: number; dx?: number }>> = {
   cat: { size: 0.84, dy: 52 }, bunny: { size: 0.7, dy: 104 }, horns: { size: 0.84, dy: 56 }, puppy: { size: 0.84, dy: 14 },
-  helmet: { size: 0.7, dy: -4 }, headphones: { size: 0.78, dy: 44 }, goggles: { size: 1, dy: 0 }, buddy: { size: 0.78, dy: 66, dx: 34 },
+  helmet: { size: 0.7, dy: -4 }, headphones: { size: 0.78, dy: 44 }, buddy: { size: 0.78, dy: 66, dx: 34 },
   coffee: { size: 0.84, dy: 0, dx: 30 }, propeller: { size: 0.82, dy: 58 }, halo: { size: 0.8, dy: 62 }, nightcap: { size: 0.82, dy: 56 },
   beret: { size: 0.86, dy: 44 }, straw: { size: 0.82, dy: 52 }, grass: { size: 0.94, dy: 0 },
 }

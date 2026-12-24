@@ -32,6 +32,7 @@ export interface Wall {
   stroll(): void
   step(di: number, dj: number): void
   redraw(): void
+  destroy(): void
 }
 
 /* ---------------- fisheye ---------------- */
@@ -398,7 +399,7 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
     ev.onMoved()
   }
 
-  canvas.addEventListener('pointerdown', (e) => {
+  const onPointerDown = (e: PointerEvent) => {
     if (pid !== null || (e.pointerType === 'mouse' && e.button !== 0)) return
     pid = e.pointerId
     canvas.setPointerCapture(pid)
@@ -412,8 +413,8 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
     trail = [{ t: performance.now(), ...cam }]
     canvas.classList.add('grab')
     wake()
-  })
-  canvas.addEventListener('pointermove', (e) => {
+  }
+  const onPointerMove = (e: PointerEvent) => {
     const p = local(e)
     if (e.pointerType === 'mouse') mouse = p
     if (e.pointerId !== pid) {
@@ -434,7 +435,7 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
     trail.push({ t: now, ...cam })
     while (trail.length > 2 && now - trail[0].t > 80) trail.shift()
     wake()
-  })
+  }
 
   function release(e: PointerEvent, cancelled: boolean) {
     if (e.pointerId !== pid) return
@@ -482,15 +483,20 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
     vel.y = along * uy + ny
     go(t, 'spring')
   }
-  canvas.addEventListener('pointerup', (e) => release(e, false))
-  canvas.addEventListener('pointercancel', (e) => release(e, true))
-  canvas.addEventListener('pointerleave', () => {
+  const onPointerUp = (e: PointerEvent) => release(e, false)
+  const onPointerCancel = (e: PointerEvent) => release(e, true)
+  const onPointerLeave = () => {
     mouse = null
     if (hover) {
       hover = null
       wake()
     }
-  })
+  }
+  canvas.addEventListener('pointerdown', onPointerDown)
+  canvas.addEventListener('pointermove', onPointerMove)
+  canvas.addEventListener('pointerup', onPointerUp)
+  canvas.addEventListener('pointercancel', onPointerCancel)
+  canvas.addEventListener('pointerleave', onPointerLeave)
 
   /* ---------------- size ---------------- */
 
@@ -520,7 +526,8 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
   readColours()
   layout()
   live(true)
-  new ResizeObserver(layout).observe(canvas.parentElement!)
+  const ro = new ResizeObserver(layout)
+  ro.observe(canvas.parentElement!)
 
   const api: Wall = {
     get cell() {
@@ -563,6 +570,19 @@ export function createWall(canvas: HTMLCanvasElement, liveBox: HTMLElement, ev: 
     redraw() {
       readColours()
       wake()
+    },
+    destroy() {
+      epoch++
+      if (raf) cancelAnimationFrame(raf)
+      raf = 0
+      ro.disconnect()
+      canvas.removeEventListener('pointerdown', onPointerDown)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('pointerup', onPointerUp)
+      canvas.removeEventListener('pointercancel', onPointerCancel)
+      canvas.removeEventListener('pointerleave', onPointerLeave)
+      sprites.clear()
+      loading.clear()
     },
   }
   return api

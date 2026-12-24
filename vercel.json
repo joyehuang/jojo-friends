@@ -23,7 +23,7 @@
     },
     {
       "source": "/pick",
-      "destination": "/pick.html"
+      "destination": "/index.html"
     }
   ],
   "headers": [

@@ -1,6 +1,6 @@
-# The 26 characters
+# The 52 characters
 
-中文说明：26 位角色的名字、稳定 id、来源与造型要点。本文件由 `scripts/gen-manifest.ts` 从注册表生成，请勿手改。
+中文说明：全部角色的名字、稳定 id、来源与造型要点。No.27 起的第二批直接以矢量设计，没有位图来源。本文件由 `scripts/gen-manifest.ts` 从注册表生成，请勿手改。
 
 Generated from the registry by `scripts/gen-manifest.ts` — do not edit by hand. Machine ids are stable; display names may change. Personas are light fiction, not capabilities.
 
@@ -204,3 +204,185 @@ Generated from the registry by `scripts/gen-manifest.ts` — do not edit by hand
 - 造型：靛蓝壳体右侧开口托着信号点，壳的上半截比下半截窄一级；奶油脸板右缘向内收成一道弯，从上方绕开信号点再向右下鼓出。
 - Source: `reference/options-20/20.png` (options-20 20), identity mean IoU 0.970
 - Traits: side-by-side eyes (capsule + capsule), capsule mouth, notch 0°, plate poly
+
+## No.27 Stacky · 叠叠 — `n01`
+
+- 头顶住着一只小的。大的负责稳，小的负责看热闹。 / Has a smaller one living on its head. The big one keeps steady, the small one keeps watch.
+- 造型：双层叠叠乐：靛蓝宽身在下，头顶叠着一只蜜桃色小方块，小方块有自己的脸；信号点在左上缺口。
+- 小动作：工作时，头顶的小家伙会一蹦一蹦地催进度 / The little one on top hops while it works
+- Designed directly as vectors (no source image)
+
+## No.28 Miso · 味噌 — `n02`
+
+- 装作没听见，其实耳朵早就转过来了。 / Pretends not to hear you. The ears have already turned.
+- 造型：橘猫：两只尖耳夹着正中的缺口，青绿信号点像铃铛；猫嘴、胡须、额头虎斑，身后翘着尾巴。
+- 小动作：耳朵会突然抖一下；思考时一只耳朵耷下来 / Ears flick out of nowhere; one drops when it thinks
+- Designed directly as vectors (no source image)
+
+## No.29 Lapin · 折耳 — `n03`
+
+- 两只耳朵两种意见：一只在听，一只在走神。 / Two ears, two opinions: one listens, one daydreams.
+- 造型：玫瑰色长耳兔：左耳笔直、右耳对折，占掉近一半身高；信号点挂在左脸侧边。
+- 小动作：思考时，折着的那只耳朵会慢慢转过来 / The folded ear swings round when it thinks
+- Designed directly as vectors (no source image)
+
+## No.30 Impy · 小恶 — `n04`
+
+- 坏主意很多，执行力为零。 / Full of wicked plans, none of them carried out.
+- 造型：酒红小恶魔：一对弯角、一颗虎牙、箭头尾巴；内八斜眼，信号点在右侧边。
+- 小动作：一有活干，箭头尾巴就甩个不停 / The arrow tail lashes as soon as there is work
+- Designed directly as vectors (no source image)
+
+## No.31 Cosmo · 宇宇 — `n05`
+
+- 头盔从来不摘，因为“万一呢”。 / Never takes the helmet off. “Just in case.”
+- 造型：宇航员：圆身体装在一整只玻璃头盔里，白色颈环上有两颗按钮；信号点是头盔顶上的信标灯。
+- 小动作：一直在失重里慢慢飘；头盔上偶尔划过反光 / Always adrift in zero gravity; light slides over the visor
+- Designed directly as vectors (no source image)
+
+## No.32 Stampy · 邮邮 — `n06`
+
+- 一直在路上，明信片上总写“下周到”。 / Always in transit. The postcard says “arriving next week”.
+- 造型：邮票：四边一圈齿孔，信号点咬掉左上一段；朱红大脸板带细边框，右下角压着波浪邮戳。
+- 小动作：工作时，角上的邮戳会“咚”地盖下来 / The postmark thumps down while it works
+- Designed directly as vectors (no source image)
+
+## No.33 Dogear · 折角 — `n07`
+
+- 重要的那一页，它替你折好了。 / Folds down the page that matters, so you don’t have to.
+- 造型：便笺纸：右上角翻折下来露出背面，左上缺口托信号点；脸板像贴在纸上的薄荷标签，底下透出横线。
+- 小动作：折角自己会一掀一掀，像在翻页 / The folded corner lifts by itself, as if turning the page
+- Designed directly as vectors (no source image)
+
+## No.34 Beats · 节拍 — `n08`
+
+- 耳机里放什么，今天就是什么节奏。 / Today runs at whatever tempo is in the headphones.
+- 造型：头戴式大耳机：炭黑圆身、荧光黄绿脸；信号点就嵌在左耳罩的正中，像一盏录音灯。
+- 小动作：工作时音符越冒越快，耳机跟着点头 / Notes come faster and the cups nod while it works
+- Designed directly as vectors (no source image)
+
+## No.35 Rivet · 铆铆 — `n09`
+
+- 护目镜一戴，谁也别跟它说话。 / Goggles down means do not disturb.
+- 造型：小工匠：额头架着一副黄铜护目镜，黑色绑带绕过石青色身体；四角铆钉，信号点在右上缺口。
+- 小动作：开工（专注）时，护目镜会从额头滑下来罩住眼睛 / The goggles slide down over the eyes when it gets to work
+- Designed directly as vectors (no source image)
+
+## No.36 Luna · 月月 — `n10`
+
+- 自己就是半个月亮，还养了一颗小行星。 / Half a moon by itself, with a small planet for a pet.
+- 造型：圆月：深紫圆身露出一弯月牙，奶黄圆脸偏右；右上方浮着一颗带光环、会眨眼的迷你行星伴侣。
+- 小动作：小行星一直绕着它飘，干活时飘得更远 / The little planet drifts around it, further when busy
+- Designed directly as vectors (no source image)
+
+## No.37 Ace · 酷盖 — `n11`
+
+- 室内也戴墨镜。问就是“光线问题”。 / Shades indoors, always. Blames the lighting.
+- 造型：墨镜酷哥：整个身体向右斜切的平行四边形，大黑墨镜横穿出脸板，歪嘴一笑，胸前一条金链子。
+- 小动作：惊讶时墨镜滑到鼻尖，露出一双圆眼睛 / Startle it and the shades slip, showing very round eyes
+- Designed directly as vectors (no source image)
+
+## No.38 Dozy · 半半 — `n12`
+
+- 永远处在“刚醒”和“快睡”的正中间。 / Forever exactly halfway between just up and nearly asleep.
+- 造型：半睡眯眯眼：矮胖布丁形身体，睡帽歪到一边挂着绒球，眼皮只睁一半，鼻尖吹着泡泡。
+- 小动作：睡帽尖一直晃；鼻涕泡一鼓一缩，笑起来就破了 / The nightcap sways and a snooze bubble swells and shrinks
+- Designed directly as vectors (no source image)
+
+## No.39 Stella · 星仔 — `n13`
+
+- 看什么都“哇——”。 / Everything is a “whoa”.
+- 造型：胖五角星：圆润的星形剪影，圆脸上一对星星眼；信号点正好落在右上两个角之间的天然凹口里。
+- 小动作：星星眼一直亮着；身边的小星星会一闪一闪 / Stars in its eyes, and more of them twinkling around it
+- Designed directly as vectors (no source image)
+
+## No.40 Phew · 汗汗 — `n14`
+
+- 嘴上说“没问题没问题”，头巾已经湿了。 / Says “no problem, no problem”. The headband is soaked.
+- 造型：汗颜选手：上窄下宽的梯形身体，绑着写了红圆点的加油头带，尴尬波浪嘴，额角挂一滴大汗。
+- 小动作：越忙，额角那滴汗滑得越快 / The busier it gets, the faster that drop of sweat slides
+- Designed directly as vectors (no source image)
+
+## No.41 Pupu · 噗噗 — `n15`
+
+- 什么都没做错，但表情像做错了什么。 / Did nothing wrong, looks as if it did.
+- 造型：委屈小狗：两只大耳朵从头顶耷到腮边，泪汪汪的下垂眼和倒八眉；信号点挂在项圈上当狗牌。
+- 小动作：一思考，耷拉的耳朵就翘起来 / The droopy ears lift when it thinks
+- Designed directly as vectors (no source image)
+
+## No.42 Scribble · 涂涂 — `n16`
+
+- 草稿比成品多十倍，都舍不得扔。 / Ten drafts for every finished thing, and can’t bin any of them.
+- 造型：咬铅笔的画家：红贝雷帽歪戴，嘴里横叼一支黄铅笔，两头都伸出脸外；蓝紫色方身，脸上蹭了一道颜料。
+- 小动作：铅笔一直咬在嘴里，干活时上下乱晃 / Chews its pencil, and wags it hard while working
+- Designed directly as vectors (no source image)
+
+## No.43 Haru · 阿春 — `n17`
+
+- 急什么，先看看今天的云。 / What’s the rush. Look at the clouds first.
+- 造型：叼草的田园派：宽檐草帽系珊瑚色帽带，嘴角斜叼一根麦穗；抹茶绿圆身，信号点别在帽檐上。
+- 小动作：嘴里那根草随风摇；思考时会翘起来 / The stalk of grass sways, and tips up when it thinks
+- Designed directly as vectors (no source image)
+
+## No.44 Bit · 像素 — `n18`
+
+- 分辨率不高，但每一格都很认真。 / Low resolution, but every pixel means it.
+- 造型：像素复古机：轮廓是一阶一阶的锯齿台阶，液晶绿屏幕脸上一对像素方块眼；信号点落在左上的方形缺口里。
+- 小动作：光标一直在闪，等你下一条指令 / A cursor keeps blinking, waiting for the next line
+- Designed directly as vectors (no source image)
+
+## No.45 Latte · 拿铁 — `n19`
+
+- 早上不冒气之前，请不要跟它谈需求。 / No requirements before it steams, please.
+- 造型：咖啡杯：右侧一只圆把手，杯口盛着深色咖啡和一颗拉花爱心，热气往上飘；信号点浮在杯沿上。
+- 小动作：热气一直飘，忙起来冒得更凶 / Always steaming, harder when it’s busy
+- Designed directly as vectors (no source image)
+
+## No.46 Boo · 飘飘 — `n20`
+
+- 想吓你一跳，又怕真的吓到你。 / Wants to scare you, worries it might actually work.
+- 造型：小幽灵：圆拱头顶、波浪裙摆，两只小短手；深紫脸板上是空心猫头鹰圆眼，信号点在左上缺口。
+- 小动作：永远离地三寸，飘上飘下 / Hovers just off the ground, up and down, always
+- Designed directly as vectors (no source image)
+
+## No.47 Toasty · 吐司 — `n21`
+
+- 外酥内软，两面都很好说话。 / Crisp outside, soft inside, easy to talk to on both sides.
+- 造型：切片吐司：上宽下窄的面包轮廓，焦糖色吐司边，脸就是整片面包芯；额头一块正在融化的黄油，右上被咬了一口。
+- 小动作：头上的黄油一点点往下化 / The pat of butter on its head slowly melts
+- Designed directly as vectors (no source image)
+
+## No.48 Cumulo · 云朵 — `n22`
+
+- 心情预报：多云转晴。 / Mood forecast: cloudy, turning sunny.
+- 造型：一团云：八瓣蓬松轮廓，身后探出半个小太阳；白脸上一对大圆眼，工作时脚下会下雨。
+- 小动作：一开工就下小雨；想到点子时太阳会变大 / Drizzles while it works; the sun swells when it has an idea
+- Designed directly as vectors (no source image)
+
+## No.49 Telly · 电电 — `n23`
+
+- 只有三个台，每个台都是它自己。 / Gets three channels, all of them itself.
+- 造型：老式电视：横宽莓红机身、薄荷荧光屏脸、右侧两颗旋钮，头顶 V 字天线，信号点就是右边那根的天线头；两只小短脚。
+- 小动作：天线转来转去找信号；屏幕上有扫描线 / Swings its aerial around for a signal
+- Designed directly as vectors (no source image)
+
+## No.50 Gumi · 泡泡糖 — `n24`
+
+- 憋着一个大的。 / Working up to a really big one.
+- 造型：丸子头女孩：头顶两颗丸子夹着正中信号点，青绿菱形圆身，嘴里吹着一个粉色大泡泡。
+- 小动作：想得越久，泡泡吹得越大；一笑就瘪了 / The longer it thinks, the bigger the bubble; laughing deflates it
+- Designed directly as vectors (no source image)
+
+## No.51 Bulby · 灯灯 — `n25`
+
+- 灵感来的时候，整个房间都知道。 / When it has an idea, the whole room knows.
+- 造型：灯泡：大圆脑袋向下收成灯颈，底下是灰色螺口；身后一圈光晕，信号点在左上。
+- 小动作：一思考就发亮，光圈越来越大 / Lights up when it thinks
+- Designed directly as vectors (no source image)
+
+## No.52 Fishy · 缸缸 — `n26`
+
+- 记忆只有七秒，所以每次见你都很高兴。 / Seven-second memory, so it’s delighted to meet you every time.
+- 造型：金鱼缸：敞口圆底玻璃缸，额头那一截是水，一条小金鱼在里面来回游；信号点搭在缸沿左边。
+- 小动作：脑门上的小金鱼一直游来游去，忙时游得飞快 / A goldfish swims across its forehead, faster when busy
+- Designed directly as vectors (no source image)

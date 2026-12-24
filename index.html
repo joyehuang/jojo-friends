@@ -3,14 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Jojo & Friends：Joye 的个人角色 IP。同一家族的 26 位角色，每位都有 16 种表情与 6 种状态，可在线浏览和试玩。" />
+    <meta name="description" content="Jojo & Friends：Joye 的个人角色 IP。52 位家族角色图鉴与 9,667 万分身无限选角墙，支持试穿、浅色/深色双主题与 PNG/SVG/短码/接入代码导出。" />
     <meta name="theme-color" content="#f6f3ec" />
-    <title>Jojo & Friends · 26 位角色的家族</title>
+    <title>Jojo & Friends · 52 位角色家族与无限选角墙</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('jojo-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>这个页面需要 JavaScript 才能展示可互动的角色。</noscript>
+    <noscript>这个页面需要 JavaScript 才能展示可互动的角色图鉴与无限选角墙。</noscript>
     <script type="module" src="/src/site/main.tsx"></script>
   </body>
 </html>

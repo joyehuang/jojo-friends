@@ -80,7 +80,7 @@ export const EYES: readonly EyePair[] = [
   { zh: '发光面罩', en: 'glowing visor', l: { w: 0.4, h: 0.6 }, r: { w: 0.4, h: 0.6 }, wear: 'visor' },
   { zh: '爱心眼', en: 'heart eyes', l: { w: 0.7, h: 0.7 }, r: { w: 0.7, h: 0.7 }, glyph: 'heart', rest: { blush: 0.5 } },
   { zh: '海盗眼罩', en: 'eye patch', l: { w: 0.44, h: 0.8 }, r: { w: 0.44, h: 0.8 }, wear: 'patch' },
-  { zh: '闪光眼', en: 'sparkle eyes', l: { w: 0.74, h: 0.86 }, r: { w: 0.74, h: 0.86 }, glyph: 'spark' },
+  { zh: '闪光眼', en: 'sparkle eyes', l: { w: 0.66, h: 0.76 }, r: { w: 0.66, h: 0.76 }, glyph: 'spark' },
 ]
 
 /* ---------------- mouth ---------------- */
@@ -139,7 +139,9 @@ const DONORS = [
 const bodyOf = (id: string, mirrored: boolean): Body => {
   const ch = CHARACTERS[id]
   const own = id === 'jojo' ? { ...ch.spec, ...JOJO_OUTLINE } : ch.spec
-  const spec = mirrored ? mirrorSpec(own) : own
+  const base = mirrored ? mirrorSpec(own) : own
+  // mirrored Puri puts its side dot on the right, where clockwise tilt reaches the tight frame edge at 0.94
+  const spec = mirrored && id === 'o09' ? { ...base, fit: { ...base.fit, size: 0.9 } } : base
   return {
     from: id, mirrored, spec, shell: spec.shell, face: spec.face,
     ...ch.name,
