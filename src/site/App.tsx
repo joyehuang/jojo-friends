@@ -6,7 +6,7 @@ import { Home } from './pages/Home'
 import { About } from './pages/About'
 import { NotFound } from './pages/NotFound'
 import { Link, navigate, useLocation } from './router'
-import { AUTHOR } from './site-config'
+import { AUTHOR, LICENSE, REPO } from './site-config'
 
 function Header({ path }: { path: string }) {
   const on = (p: string) => (path === p || (p === '/' && path.startsWith('/c/')) ? 'page' : undefined)
@@ -19,6 +19,7 @@ function Header({ path }: { path: string }) {
       </Link>
       <nav aria-label='主导航'>
         <Link to='/' aria-current={on('/')}>角色</Link>
+        <a href='/pick'>选头像</a>
         <Link to='/about' aria-current={on('/about')}>关于</Link>
       </nav>
     </header>
@@ -29,8 +30,8 @@ function Footer() {
   return (
     <footer className='foot'>
       <p>
-        <strong>Jojo &amp; Friends</strong> 是 <a href={AUTHOR.url} rel='noopener'>{AUTHOR.name}</a> 的个人角色 IP 公开展示。欢迎浏览、试玩和分享角色页面；
-        目前不提供通用使用授权，也不提供素材或源码下载。
+        <strong>Jojo &amp; Friends</strong> 是 <a href={AUTHOR.url} rel='noopener'>{AUTHOR.name}</a> 的个人角色 IP。代码按 MIT、
+        角色形象按 <a href={LICENSE.url} rel='noopener'>CC BY 4.0</a> 开放，使用时请署名。
       </p>
       <p>
         表情和状态只是视觉表达，本站<strong>不连接任何真实 Agent、账号或个人任务</strong>，也没有登录、数据库或统计追踪。
@@ -38,6 +39,7 @@ function Footer() {
       </p>
       <p className='foot-links'>
         <Link to='/about'>关于与使用授权</Link>
+        <a href={REPO} rel='noopener'>源代码</a>
         <a href={AUTHOR.contact} rel='noopener'>联系 {AUTHOR.name}</a>
       </p>
     </footer>

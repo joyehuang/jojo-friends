@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode, Ref } from 'react'
+import type { AccessoryLayer } from './character'
 import type { ResolvedConfig } from './config'
 import { EMOTIONS } from './emotions'
 import { CONFETTI, CONFETTI_TONE, TEAR_PATH, type Attrs, type Frame } from './frame'
@@ -69,6 +70,12 @@ export interface JojoSvgProps {
    */
   legacy?: boolean
 }
+
+const worn = (layers: readonly AccessoryLayer[], where: string) => (
+  <g data-layer={`accessory-${where}`} strokeLinecap='round' strokeLinejoin='round'>
+    {layers.map((l, i) => <path key={i} d={l.d} fill={l.fill ?? 'none'} stroke={l.stroke} strokeWidth={l.strokeWidth} />)}
+  </g>
+)
 
 /**
  * The layered SVG. Every animated attribute carries `data-part`; in the
@@ -163,6 +170,7 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
       <path {...part(frame, 'shadow')} d={ch.silhouette} fill={C.shadow} data-layer='shadow' />
 
       <g {...part(frame, 'body')} data-layer='character'>
+        {ch.accessory?.behind.length ? worn(ch.accessory.behind, 'behind') : null}
         <path d={ch.shell.d} fill={shellFill} data-layer='shell' />
         <g clipPath={ch.faceClip ? `url(#${ids.shell})` : undefined}>
           {rotated(
@@ -227,6 +235,8 @@ export function JojoSvg({ frame, cfg, ids, decorative, title, className, style, 
             </g>,
           )}
         </g>
+
+        {ch.accessory?.front.length ? worn(ch.accessory.front, 'front') : null}
 
         {cfg.status === 'working' && (
           <g {...part(frame, 'gauge')} fill='none' strokeLinecap='round' data-layer='status-working'>

@@ -337,6 +337,22 @@ export interface Character {
   rig: Rig | null
   /** the solved placements (what scripts/gen-solved.ts caches); null for Jojo */
   solved: Solved | null
+  /** worn items, drawn on the body in shell space; none of the 26 characters has any */
+  accessory?: Accessory
+}
+
+export interface AccessoryLayer {
+  d: string
+  fill?: string
+  stroke?: string
+  strokeWidth?: number
+}
+
+/** `behind` sits under the shell, `front` over shell and plate but under the status shapes. */
+export interface Accessory {
+  id: string
+  behind: readonly AccessoryLayer[]
+  front: readonly AccessoryLayer[]
 }
 
 /* ------------------------------------------------------------------ */
@@ -529,8 +545,25 @@ function floorBelow(poly: readonly Pt[], x: number, y: number) {
 
 const round2 = (n: number) => Math.round(n * 100) / 100
 
-/** `opts.solve`: ignore the cache and run every placement solver (generator, tests). */
-export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean } = {}): Character {
+/** Stand-in for the solved status shapes: right for idle / error / offline above the small sizes, wrong for the rest. */
+const unsolvedSignal = (outward: number, inward: Pt): SolvedSignal => {
+  const bubble = { x: 0, y: 0, w: 0, h: 0, rx: 0, stroke: 0, glyph: 0 }
+  return {
+    outwardGauge: false,
+    gauge: { from: outward + 290, to: outward + 70, full: { gap: 20, width: 20 }, small: { gap: 34, width: 34 } },
+    bubble: { full: bubble, small: bubble, tail: 'left' },
+    checkBoostSmall: 0,
+    badgeDir: inward,
+    smallDot: 1,
+  }
+}
+
+/**
+ * `opts.solve`: ignore the cache and run every placement solver (generator, tests).
+ * `opts.signals: false`: skip the status-shape solver (tens of ms). Only for drawing
+ * a character above 40 px with a status that has no shape: idle, error, offline.
+ */
+export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean; signals?: boolean } = {}): Character {
   // --- normalise onto the shared canvas ----------------------------------
   const rawShell = buildShape(spec.shell)
   const rawFace = buildShape(spec.face)
@@ -979,7 +1012,7 @@ export function buildCharacter(spec: CharacterSpec, opts: { solve?: boolean } = 
       smallDot,
     }
   }
-  const solved = cached?.signal ?? solveSignals()
+  const solved = cached?.signal ?? (opts.signals === false ? unsolvedSignal(outward, inward) : solveSignals())
 
   const zz = spec.zzz ? { x: X(spec.zzz.x), y: Y(spec.zzz.y) } : { x: sb.x1 + 15, y: sb.y0 + 34 }
 

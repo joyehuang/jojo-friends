@@ -88,6 +88,7 @@ export function Home() {
             <li><b>{EMOTION_IDS.length}</b> 种表情</li>
             <li><b>{STATUS_IDS.length}</b> 种业务状态</li>
           </ul>
+          <p className='hero-act'><a className='btn' href='/pick'>给 Agent 挑一只 Jojo</a></p>
           <p className='hero-note'>这里是 Joye 个人角色 IP 的展厅，不连接任何真实 Agent 或任务；点开任意一位即可试玩全部表情与状态。</p>
         </div>
         <FamilyPhoto />

@@ -7,7 +7,8 @@ Attribution 4.0 International licence (CC BY 4.0), whose full text follows.
 "The character art" means the designs of the 26 characters (their shapes,
 faces, palettes, names and personas) and every picture of them: the files under
 reference/, everything rendered from src/library (SVG, PNG, WebP, the avatar
-pack of `pnpm export:pack`) and the pictures on the showcase site. The source
+pack of `pnpm export:pack`), the variants the avatar engine derives from them
+(packages/avatar-engine) and the pictures on the showcase site. The source
 code that draws them, including the character specs in src/library/characters/,
 is MIT licensed as code (see LICENSE); the designs those specs describe are
 CC BY 4.0.

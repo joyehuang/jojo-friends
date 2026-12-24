@@ -1,6 +1,6 @@
 import { AvatarStatic, CHARACTER_LIST, EMOTION_GROUPS, EMOTION_LIST, STATUS_LIST } from '../../library'
 import { Link } from '../router'
-import { AUTHOR } from '../site-config'
+import { AUTHOR, LICENSE, REPO } from '../site-config'
 
 const groups = ['daily', 'bright', 'swing', 'blue'] as const
 
@@ -19,10 +19,10 @@ export function About() {
       <section className='panel' aria-labelledby='use-title'>
         <h2 id='use-title'>使用与授权</h2>
         <ul className='bullets'>
-          <li>这里是个人角色 IP 的<b>公开展示</b>，不是开源组件库，也不是素材站。</li>
-          <li>目前<b>不提供通用使用授权</b>，也不提供源码、矢量母版或素材包下载。</li>
-          <li>欢迎分享本站的页面链接。想在别处使用这些角色，或有合作想法，请通过 <a href={AUTHOR.contact} rel='noopener'>{AUTHOR.name} 的联系页面</a>联系。</li>
-          <li>为了在浏览器里显示和播放动画，页面会把必要的前端代码和图形下载到你的浏览器；这是网站正常运行的一部分，不代表授予任何使用许可。</li>
+          <li><b>代码</b>按 MIT 开放，<b>角色形象</b>（26 位角色和选角墙上的所有分身）按 <a href={LICENSE.url} rel='noopener'>CC BY 4.0</a> 开放，可以商用，也可以修改。</li>
+          <li>使用形象时请<b>署名</b>「{LICENSE.credit}」，附上<a href={REPO} rel='noopener'>仓库链接</a>和许可证，并说明有没有改动。导出的 SVG 已经写入这段署名。</li>
+          <li>两份许可证都不授予名称和角色的商标权。</li>
+          <li>有合作想法，请通过 <a href={AUTHOR.contact} rel='noopener'>{AUTHOR.name} 的联系页面</a>联系。</li>
         </ul>
       </section>
 
@@ -31,6 +31,7 @@ export function About() {
         <ul className='bullets'>
           <li><b>认识每一位</b>：在<Link to='/'>角色目录</Link>里按名字或编号查找，每位都有自己的名字和个性。</li>
           <li><b>试玩</b>：点开任意一位，切换 {EMOTION_LIST.length} 种表情和 {STATUS_LIST.length} 种状态，调力度、尺寸、背景和动效，或点一下角色“戳一下”。</li>
+          <li><b>选头像</b>：在<a href='/pick'>选角墙</a>输入 Agent 的名字，飞到它专属的那一只，或者自己拖着挑；可以导出 PNG、SVG、短码和接入代码。</li>
           <li><b>分享</b>：角色页的地址会记住当前的表情和状态，复制链接发给别人，对方打开就能看到同一个样子。</li>
           <li><b>无障碍</b>：屏幕阅读器会读出角色当前的表情和状态；系统开启“减少动态效果”时，角色默认保持静止。</li>
         </ul>
